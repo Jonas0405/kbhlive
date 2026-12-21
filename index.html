@@ -192,6 +192,7 @@ ol.ev{list-style:none;margin:0;padding:0}
 .r{display:grid;grid-template-columns:var(--cols);grid-template-areas:"d a v g p x";gap:2px 16px;align-items:center;min-height:58px;padding:8px 8px;border-bottom:1px solid var(--line);background:var(--rowbg);color:var(--fg);scroll-margin-top:96px;scroll-margin-bottom:24px}
 @media(hover:hover){.r:hover{--fg:#000;--fg2:#000;--fg3:#3a3a3a;--ln:#000;--sig:#000;--rowbg:var(--inv);--tagc:#000}}
 .r:focus{outline:none}
+.r[data-id],.card[data-id]{cursor:pointer}
 .r.hl{outline:2px solid var(--signal);outline-offset:-2px}
 .dt{grid-area:d;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
 .dt b{display:block;font-size:13px;font-weight:700;color:var(--fg)}
@@ -214,6 +215,8 @@ ol.ev{list-style:none;margin:0;padding:0}
 .bd.deal{color:var(--sig);border-color:var(--sig)}
 .bd.out{color:var(--fg3);border-color:var(--ln)}
 .x{grid-area:x;display:flex;justify-content:flex-end;align-items:center}
+.r.past{opacity:.5}
+.r.past:hover,.r.past:focus-within{opacity:1}
 .r.out .an,.card.out h3{text-decoration:line-through;text-decoration-thickness:1px;color:var(--fg3)}
 .r.out .pv,.card.out .cp>span{text-decoration:line-through}
 .r.out .p,.card.out .cp{color:var(--fg3)}
@@ -17810,15 +17813,21 @@ const gattr=(g,e)=>`data-id="${esc(e.id)}" data-ids="${esc(g.events.map(x=>x.id)
 // Registerrække: TID · KUNSTNER · SPILLESTED · GENRE · PRIS + handlinger. På smalle skærme to linjer.
 // grouped: under en dagsoverskrift viser venstre kolonne klokkeslæt i stedet for dato.
 // g: gruppen (samme kunstner og sted); en valgt dato fra en anden dag vises med dato.
+// Startet for over en time siden i dag (tider før kl. 6 hører til natten og regnes ikke som overstået)
+function past(e){
+ if(e.date!==TODAY||!/^\d\d:\d\d$/.test(e.time||''))return false;
+ const m=t=>+t.slice(0,2)*60+ +t.slice(3,5),t=m(e.time);
+ return t>=360&&m(cphClock(new Date()))-t>60;
+}
 function row(e,grouped,g,withPic){
  g=g||{events:[e]};
- const tm=grouped&&e.date===g.events[0].date;
+ const tm=!!grouped&&e.date===(grouped===true?g.events[0].date:grouped);
  const d=pd(e.date),f=free(e),pr=e.price_min==null?'unk':'';
  const det=e.price_text&&!f&&e.price_text!==ptxt(e)&&!samePriceText(e.price_text,e.price_min)?`<small>${esc(e.price_text)}</small>`:'';
  const dt=tm?`<div class="dt tm">${e.time?`<b>${esc(e.time)}</b>`:'<b class="na" title="Tidspunkt ukendt">–</b><span class="sr">Tidspunkt ukendt</span>'}</div>`
   :`<div class="dt" title="${esc(longd(e.date))}"><b>${d.getDate()} ${MO[d.getMonth()].slice(0,3)}</b>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</div>`;
  const ds=dates(g,e);
- return `<li class="r${e.sold_out?' out':''}" ${gattr(g,e)} data-gr="${grouped?1:''}"${withPic?' data-pic="1"':''}>${dt}`+
+ return `<li class="r${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)} data-gr="${grouped===true?g.events[0].date:grouped||''}"${withPic?' data-pic="1"':''}>${dt}`+
   `<div class="a${withPic?' wp':''}">${withPic?pic(e,44):''}<h3><span class="an">${esc(e.artist)}</span>${badges(e)}</h3></div>`+
   `<div class="m"><div class="v">${esc(e.venue)}</div>${e.genre?`<div class="gn">${gtag(e.genre)}</div>`:''}<div class="p ${pr}"><span class="pv">${esc(ptxt(e))}</span>${det}</div></div>`+
   acts(e)+(ds?`<div class="dsw">${ds}</div>`:'')+`</li>`;
@@ -17913,14 +17922,14 @@ function draw(){
  const gs=groupRepeats(r).map(reg);
  if(sort==='p'){$('list').innerHTML=colh('Dato')+`<section class="day"><h2 class="dh"><span class="dmeta"><span class="drel">Billigste først</span></span>${dc(gs.length)}</h2><ol class="ev">${gs.map(g=>row(firstOpen(g),false,g)).join('')}</ol></section>`;return}
  // Et samlet kort står under dagen for sin første dato
- const by=new Map();for(const g of gs){const k=g.events[0].date;if(!by.has(k))by.set(k,[]);by.get(k).push(g)}
- $('list').innerHTML=colh('Tid')+[...by].map(([k,xs])=>`<section class="day">${dayHead(k,xs.length)}<ol class="ev">${xs.map(g=>row(firstOpen(g),true,g)).join('')}</ol></section>`).join('');
+ const by=new Map();for(const g of gs){const k=firstOpen(g).date;if(!by.has(k))by.set(k,[]);by.get(k).push(g)}
+ $('list').innerHTML=colh('Tid')+[...by].map(([k,xs])=>`<section class="day">${dayHead(k,xs.length)}<ol class="ev">${xs.map(g=>row(firstOpen(g),k,g)).join('')}</ol></section>`).join('');
 }
 // Tegn et kort eller en række om med en anden valgt dato
 function pickDate(li,id){
  const g=GBY.get(id),e=BYID.get(id);if(!g||!e)return li;
  const t=document.createElement('template');
- t.innerHTML=li.classList.contains('card')?card(g,e,li.dataset.big==='1'):row(e,li.dataset.gr==='1',g,li.dataset.pic==='1');
+ t.innerHTML=li.classList.contains('card')?card(g,e,li.dataset.big==='1'):row(e,li.dataset.gr||false,g,li.dataset.pic==='1');
  const n=t.content.firstElementChild;li.replaceWith(n);return n;
 }
 function reset(keepHash){
@@ -17944,7 +17953,10 @@ $('list').addEventListener('click',ev=>{
  const pk=ev.target.closest('[data-pick]');if(pk){const li=pk.closest('[data-ids]');if(li&&li.dataset.id!==pk.dataset.pick)pickDate(li,pk.dataset.pick).querySelector(`[data-pick="${CSS.escape(pk.dataset.pick)}"]`)?.focus();return}
  const mo=ev.target.closest('[data-more]');if(mo){!km.classList.contains('open')||kmBtn!==mo?openKm(mo):closeKm(true);return}
  const l=ev.target.closest('[data-lyt]');if(l){const e=BYID.get(l.dataset.lyt);if(e)openLp(e);return}
- const b=ev.target.closest('[data-fav]');if(!b)return;
+ const b=ev.target.closest('[data-fav]');
+ if(!b){
+  if(ev.target.closest('a,button,input,select,label')||String(getSelection()||''))return;
+  const li=ev.target.closest('.r[data-id],.card[data-id]'),e=li&&BYID.get(li.dataset.id);if(e)openLp(e);return}
  const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();
  if(st.favs){const i=[...$('list').querySelectorAll('[data-fav]')].indexOf(b);draw();($('list').querySelectorAll('[data-fav]')[i]||curChip()).focus()}
  else{for(const x of $('list').querySelectorAll(`[data-fav="${CSS.escape(id)}"]`))x.setAttribute('aria-pressed',favs.has(id));syncChips();shareUi()}
