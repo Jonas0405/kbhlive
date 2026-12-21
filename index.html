@@ -275,6 +275,8 @@ ol.ev{list-style:none;margin:0;padding:0}
  .top .tl{display:inline}
  body.lpo .top{left:calc((100vw - 396px)/2)}
 }
+/* Telefon: lille knap i højre side, så den ikke dækker dato og tid */
+@media(max-width:600px){.top{left:auto;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;translate:none;padding:0}.top .tl{display:none}}
 @media(max-width:767px){body.lpo .top{opacity:0;visibility:hidden;pointer-events:none}body.lpo .toast{bottom:calc(var(--lph,0px) + 12px)}}
 
 /* Lyt-panel */
@@ -403,6 +405,17 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 @media(max-width:820px){
  .panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:12px 10px}
 }
+/* Telefon: dato og knapper på én linje øverst, så kunstnernavnet får hele bredden */
+@media(max-width:600px){
+ .r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d x" "a a" "m m";gap:4px 8px;padding:10px 2px 14px}
+ .dt{align-self:center;padding-top:0}
+ .dt b{display:inline;margin-inline-end:6px;font-size:12px}
+ .dt.tm b{font-size:14px}
+ .x{margin:-8px -8px -8px 0}
+ .a h3{font-size:17px;line-height:1.22}
+ .m{margin-top:2px}
+ .dsw{grid-column:1/-1}
+}
 @media(max-width:480px){
  .chip,.gw{flex:1 1 auto}
  .chip{padding:0 12px}
@@ -419,7 +432,7 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
  .kh{display:none}
  .sech{flex-wrap:nowrap;align-items:flex-start}
  .sech h2{min-width:0}
- .sech .see{min-height:0;padding-top:2px}
+ .sech .see{flex:none;min-height:0;padding-top:2px}
  /* Rækkebilleder fylder for meget ved siden af tre knapper: navnet går forud */
  .a.wp .ph{display:none}
  .a.wp .ph{--ps:40px}
@@ -5985,6 +5998,27 @@ let D=[
 "area": "Amager"
 },
 {
+"artist": "Electro Werkz",
+"venue": "Råhuset",
+"date": "2027-01-29",
+"time": "19:30",
+"price_min": 100,
+"price_max": 100,
+"price_text": "100 kr.",
+"genre": "elektronisk",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/electro-werkz",
+"id": "8690b72c0f",
+"q": "Electro Werkz",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Vesterbro"
+},
+{
 "artist": "JUNO",
 "venue": "Basement",
 "date": "2027-01-29",
@@ -9744,27 +9778,6 @@ let D=[
 "area": "Vesterbro"
 },
 {
-"artist": "Marius Neset Quintet",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-13",
-"time": "20:00",
-"price_min": 375,
-"price_max": 375,
-"price_text": "375 DKK",
-"genre": "jazz",
-"sold_out": true,
-"url": "https://www.jazzhusmontmartre.dk/artists/marius-neset-quintet",
-"id": "6b9bc5f0d9",
-"q": "Marius Neset Quintet",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "Phil In Love",
 "venue": "Konservatoriets Koncertsal og Foyér",
 "date": "2027-02-13",
@@ -10542,27 +10555,6 @@ let D=[
 "area": "Amager"
 },
 {
-"artist": "Casper Hejlesen",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-17",
-"time": "20:00",
-"price_min": 250,
-"price_max": 250,
-"price_text": "Normal: 250 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/casper-hejlesen",
-"id": "40456b3326",
-"q": "Casper Hejlesen",
-"listeners": 81,
-"fans": 81,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 93935582,
-"area": "Indre By"
-},
-{
 "artist": "Five Finger Death Punch",
 "venue": "Royal Arena",
 "date": "2027-02-17",
@@ -10794,27 +10786,6 @@ let D=[
 "area": "Vesterbro"
 },
 {
-"artist": "Mario Bakuna - Brazil in my heart",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-18",
-"time": "20:00",
-"price_min": 350,
-"price_max": 350,
-"price_text": "350 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/mario-bakuna",
-"id": "0c7972a3ee",
-"q": "Mario Bakuna",
-"listeners": 24,
-"fans": 24,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 12344184,
-"area": "Indre By"
-},
-{
 "artist": "Mary Ocher (DE)",
 "venue": "RUST",
 "date": "2027-02-18",
@@ -11037,27 +11008,6 @@ let D=[
 "url": "https://www.christianskirke.dk/b/poul-krebs-send-lige-en-engel-68360211",
 "id": "53447f4559",
 "q": "Poul Krebs: Send lige en engel",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
-"artist": "Rosalia De Souza Quarteto 55°",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-19",
-"time": "20:00",
-"price_min": 375,
-"price_max": 375,
-"price_text": "375 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/rosalia-de-souza-quarteto-55%C2%B0",
-"id": "def4a473c9",
-"q": "Rosalia De Souza Quarteto 55°",
 "listeners": null,
 "fans": null,
 "pic": null,
@@ -11445,27 +11395,6 @@ let D=[
 "area": "Nørrebro"
 },
 {
-"artist": "Rosalia De Souza Quarteto 55°",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-20",
-"time": "20:00",
-"price_min": 375,
-"price_max": 375,
-"price_text": "375 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/rosalia-de-souza-quarteto-55%C2%B0",
-"id": "5f8dd17a68",
-"q": "Rosalia De Souza Quarteto 55°",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "SINNE EEG GROUP",
 "venue": "Kulturhuset Islands Brygge",
 "date": "2027-02-20",
@@ -11823,27 +11752,6 @@ let D=[
 "area": "Indre By"
 },
 {
-"artist": "Babykoncert med Malene Kjærgaard",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-22",
-"time": "10:00",
-"price_min": 260,
-"price_max": 260,
-"price_text": "Normal (En voksen og et barn: 260 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/babykoncert-med-malene-kj%C3%A6rgaard",
-"id": "1f16460762",
-"q": "Babykoncert med Malene Kjærgaard",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "The Tallest Man On Earth – ”Just Beyond Endless Mountain”",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-22",
@@ -11989,27 +11897,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager"
-},
-{
-"artist": "Veronika Rud",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-23",
-"time": "20:00",
-"price_min": 250,
-"price_max": 250,
-"price_text": "Normal: 250 DKK",
-"genre": "jazz",
-"sold_out": true,
-"url": "https://www.jazzhusmontmartre.dk/artists/veronika-rud",
-"id": "739e841b3f",
-"q": "Veronika Rud",
-"listeners": 69,
-"fans": 69,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 278393341,
-"area": "Indre By"
 },
 {
 "artist": "Vinterjazz: Colour Haze [DE] + Support: Smokemaster [DE]",
@@ -12159,27 +12046,6 @@ let D=[
 "area": "Amager"
 },
 {
-"artist": "Veronika Rud",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-24",
-"time": "20:00",
-"price_min": 250,
-"price_max": 250,
-"price_text": "Normal: 250 DKK",
-"genre": "jazz",
-"sold_out": true,
-"url": "https://www.jazzhusmontmartre.dk/artists/veronika-rud",
-"id": "bc6565a5a6",
-"q": "Veronika Rud",
-"listeners": 69,
-"fans": 69,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 278393341,
-"area": "Indre By"
-},
-{
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring…",
 "venue": "Drop Inn",
 "date": "2027-02-24",
@@ -12285,27 +12151,6 @@ let D=[
 "area": "Indre By"
 },
 {
-"artist": "Vinterjazz Jam Session 24/2",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-24",
-"time": "21:30",
-"price_min": 0,
-"price_max": 0,
-"price_text": "Gratis",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/vinterjazz-x-jam-session24-2",
-"id": "deca8c2eac",
-"q": "Vinterjazz Jam Session 24/2",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "Inventory Release Koncer + Pancho (UK)",
 "venue": "Råhuset",
 "date": "2027-02-25",
@@ -12402,27 +12247,6 @@ let D=[
 "url": "https://www.drkoncerthuset.dk/kalender/2027/himmelsk-lys/himmelsk-lys/",
 "id": "87681c4d37",
 "q": "Himmelsk lys",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
-"artist": "Jeff Ballard / Jesper Bodilsen / Niclas Knudsen - Transatlantic Power Trio",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-25",
-"time": "20:00",
-"price_min": 375,
-"price_max": 375,
-"price_text": "375 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/jeff-ballard-%2F-jesper-bodilsen-%2F-niclas-knudsen---transatlantic-power-trio",
-"id": "b57eeb22b3",
-"q": "Jeff Ballard / Jesper Bodilsen / Niclas Knudsen",
 "listeners": null,
 "fans": null,
 "pic": null,
@@ -12766,27 +12590,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": 5637407,
 "area": "Amager"
-},
-{
-"artist": "Jan Lundgren & Arild Andersen - Spring",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-26",
-"time": "20:00",
-"price_min": 420,
-"price_max": 420,
-"price_text": "420 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/jan-lundgren-arild-andersen-spring",
-"id": "7abe41c2f7",
-"q": "Jan Lundgren & Arild Andersen",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
 },
 {
 "artist": "OKAYNICO",
@@ -13242,27 +13045,6 @@ let D=[
 "url": "https://www.drkoncerthuset.dk/kalender/2027/himmelsk-lys/himmelsk-lys-4/",
 "id": "4580956276",
 "q": "Himmelsk lys",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
-"artist": "Jan Lundgren & Arild Andersen - Spring",
-"venue": "Jazzhus Montmartre",
-"date": "2027-02-27",
-"time": "20:00",
-"price_min": 420,
-"price_max": 420,
-"price_text": "420 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/jan-lundgren-arild-andersen-spring",
-"id": "2140ede48c",
-"q": "Jan Lundgren & Arild Andersen",
 "listeners": null,
 "fans": null,
 "pic": null,
@@ -13986,27 +13768,6 @@ let D=[
 "area": "Frederiksberg"
 },
 {
-"artist": "Club Coyote",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-03",
-"time": "20:00",
-"price_min": 250,
-"price_max": 250,
-"price_text": "Normal: 250 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/club-coyote",
-"id": "7ed5be4240",
-"q": "Club Coyote",
-"listeners": 10,
-"fans": 10,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 381397891,
-"area": "Indre By"
-},
-{
 "artist": "Cooper Alan",
 "venue": "Amager Bio",
 "date": "2027-03-03",
@@ -14154,27 +13915,6 @@ let D=[
 "area": "Indre By"
 },
 {
-"artist": "Jam Session 3/3",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-03",
-"time": "21:30",
-"price_min": 0,
-"price_max": 0,
-"price_text": "Gratis",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/",
-"id": "d33554b7a0",
-"q": "Jam Session 3/3",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "60 minutes of Mona Moroni",
 "venue": "Konservatoriets Koncertsal",
 "date": "2027-03-04",
@@ -14299,27 +14039,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": 6741503,
 "area": "Andet"
-},
-{
-"artist": "Bob Rockwell Quintet - Sonny Rollins Night",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-04",
-"time": "20:00",
-"price_min": 375,
-"price_max": 375,
-"price_text": "375 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/bob-rockwell-quintet-sonny-rollins-night",
-"id": "6babc3a2d0",
-"q": "Bob Rockwell Quintet",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
 },
 {
 "artist": "Brujeria [MX/US] + Special Guest: Criminal [CL]",
@@ -14572,27 +14291,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg"
-},
-{
-"artist": "Bob Rockwell Quintet - Sonny Rollins Night",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-05",
-"time": "20:00",
-"price_min": 375,
-"price_max": 375,
-"price_text": "375 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/bob-rockwell-quintet-sonny-rollins-night",
-"id": "7483d2a6e2",
-"q": "Bob Rockwell Quintet",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
 },
 {
 "artist": "KALEO",
@@ -14950,27 +14648,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": 281038,
 "area": "Frederiksberg"
-},
-{
-"artist": "Miriam Mandipira Quartet",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-06",
-"time": "20:00",
-"price_min": 325,
-"price_max": 325,
-"price_text": "325 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/miriam-mandipira-quartet",
-"id": "f24b23d091",
-"q": "Miriam Mandipira Quartet",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
 },
 {
 "artist": "REZN [US] + Special Guest: Coltaine [DE]",
@@ -15435,27 +15112,6 @@ let D=[
 "area": "Amager"
 },
 {
-"artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-10",
-"time": "20:00",
-"price_min": 675,
-"price_max": 675,
-"price_text": "675 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/chris-potter-trio-feat.-matt-brewer-kendrick-scott",
-"id": "cee0d0a853",
-"q": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "Dina Ögon",
 "venue": "VEGA – Store Vega",
 "date": "2027-03-10",
@@ -15643,27 +15299,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": 81648312,
 "area": "Vesterbro"
-},
-{
-"artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-11",
-"time": "20:00",
-"price_min": 675,
-"price_max": 675,
-"price_text": "675 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/chris-potter-trio-feat.-matt-brewer-kendrick-scott",
-"id": "4ec5862248",
-"q": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
 },
 {
 "artist": "Isam B – Institution (20-års jubilæumskoncert)",
@@ -15874,27 +15509,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": 346487391,
 "area": "Vesterbro"
-},
-{
-"artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-12",
-"time": "20:00",
-"price_min": 675,
-"price_max": 675,
-"price_text": "675 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/chris-potter-trio-feat.-matt-brewer-kendrick-scott",
-"id": "555edc7b0f",
-"q": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
 },
 {
 "artist": "Getdown Services",
@@ -16191,27 +15805,6 @@ let D=[
 "area": "Amager"
 },
 {
-"artist": "Kristin Korb / Jocelyn Gould / Kristian Leth",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-13",
-"time": "20:00",
-"price_min": 420,
-"price_max": 420,
-"price_text": "420 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/kristin-korb-jocelyn-gould-kristian-leth",
-"id": "e6de9f32a0",
-"q": "Kristin Korb / Jocelyn Gould / Kristian Leth",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "MOSHPIT MAYHEM 5: Social Decline + Terrorpy + Sola Mortem + Mite",
 "venue": "Ungdomshuset",
 "date": "2027-03-13",
@@ -16461,27 +16054,6 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
-},
-{
-"artist": "Babykoncert med Malene Kjærgaard",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-15",
-"time": "10:00",
-"price_min": 260,
-"price_max": 260,
-"price_text": "Normal (En voksen og et barn: 260 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/babykoncert-med-malene-kj%C3%A6rgaard",
-"id": "c97d7f8023",
-"q": "Babykoncert med Malene Kjærgaard",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
 "area": "Indre By"
 },
 {
@@ -16989,27 +16561,6 @@ let D=[
 "area": "Nørrebro"
 },
 {
-"artist": "Wolfgang Muthspiel Chamber Trio",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-18",
-"time": "20:00",
-"price_min": 350,
-"price_max": 350,
-"price_text": "350 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/wolfgang-muthspiel-chamber-trio",
-"id": "e195f4a539",
-"q": "Wolfgang Muthspiel Chamber Trio",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
 "artist": "John Carroll Kirby – Piano Works Europe Tour 2027",
 "venue": "DR Koncerthuset – Studie 3",
 "date": "2027-03-18",
@@ -17176,27 +16727,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": 201300177,
 "area": "Vesterbro"
-},
-{
-"artist": "Wolfgang Muthspiel Chamber Trio",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-19",
-"time": "20:00",
-"price_min": 350,
-"price_max": 350,
-"price_text": "350 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/wolfgang-muthspiel-chamber-trio",
-"id": "085e571f8c",
-"q": "Wolfgang Muthspiel Chamber Trio",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
 },
 {
 "artist": "Fimiguerrero",
@@ -17407,27 +16937,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro"
-},
-{
-"artist": "Søren Bebe Trio",
-"venue": "Jazzhus Montmartre",
-"date": "2027-03-20",
-"time": "20:00",
-"price_min": 350,
-"price_max": 350,
-"price_text": "350 DKK",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://www.jazzhusmontmartre.dk/artists/s%C3%B8ren-bebe-trio",
-"id": "238828e012",
-"q": "Søren Bebe Trio",
-"listeners": 677,
-"fans": 677,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 301564,
-"area": "Indre By"
 },
 {
 "artist": "Trentemøller",
@@ -17745,7 +17254,7 @@ let D=[
 "area": "Amager"
 }
 ];
-const SNAP="21. december 2026 kl. 22:08";
+const SNAP="21. december 2026 kl. 22:28";
 const START="2026-12-21",END="2027-03-22";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
