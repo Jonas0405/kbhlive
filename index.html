@@ -66,6 +66,12 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .more-btn:focus-visible{outline-offset:-4px}
 .more-btn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:99px;font-size:11px}
 .more-btn b:empty{display:none}
+#ft{margin-bottom:12px}
+.fb{padding:0 14px}
+.fb svg{fill:none;stroke:currentColor;stroke-width:2}
+.fb b{min-width:0;height:auto;padding:0;border:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.fb[aria-pressed=true]{background:var(--inv);color:var(--on-inv)}
+.fb[aria-pressed=true] svg{fill:currentColor}
 
 /* Filtre: panel under fanerne på brede skærme, bundark på telefon */
 .panel{margin-top:-1px;background:var(--bg);border:1px solid var(--rule)}
@@ -125,19 +131,16 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .d[disabled] b{color:var(--text-3);font-weight:500;opacity:.55}
 .d:focus-visible{outline-offset:-3px}
 
-/* Faner: én visning ad gangen. Otte ens felter, så de altid går op i en eller to rækker */
-.tabs{display:grid;grid-template-columns:repeat(8,auto);margin-top:14px;padding:1px 0 0 1px}
+/* Faner: én visning ad gangen, altid på én række. Resten ligger i filteret, og favoritter bag hjertet */
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px;padding:1px 0 0 1px}
 .tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;margin:-1px 0 0 -1px;padding:0 8px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--text);font:500 14px/1 var(--sans);white-space:nowrap}
 .tab:hover{background:var(--hover)}
 .tab:focus-visible{outline-offset:-4px}
 .tab[aria-pressed=true]{background:var(--inv);color:var(--on-inv);font-weight:700}
 .tab small{font-size:11px;font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
 .tab[aria-pressed=true] small{color:var(--on-inv)}
-.tab .ws{display:none}
-@media(max-width:1079px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:767px){
  .tab{padding:0 2px;font-size:14px;gap:5px}
- .tab .wl{display:none}.tab .ws{display:inline}
  .panel{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;max-height:min(88dvh,760px);display:flex;flex-direction:column;border-width:1px 0 0;transform:translateY(calc(100% + 24px));transition:transform .26s cubic-bezier(.2,.8,.2,1)}
  .panel.open{transform:none}
  .ph1{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line)}
@@ -359,7 +362,6 @@ body{--cpw:clamp(400px,40vw,580px)}
 body.cpside{padding-right:var(--cpw)}
 body.cpside .sum{display:none}
 body.cpside .bar{grid-template-columns:auto minmax(0,1fr)}
-body.cpside .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 body.cpside .km.fromrow .mob:not([hidden]){display:flex}
 /* I kanten ved siden af listen, så den ikke dækker et kort */
 body.cpside .top{left:auto;right:calc(var(--cpw) + 3px);translate:none;width:44px;height:44px;padding:0}
@@ -576,11 +578,12 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
    <div class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <label class="sr" for="q">Søg kunstner, spillested eller genre</label>
-    <input type="search" id="q" placeholder="Søg navn eller sted" autocomplete="off" aria-keyshortcuts="/">
+    <input type="search" id="q" placeholder="Søg" autocomplete="off" aria-keyshortcuts="/">
     <button class="qx" id="qx" type="button" aria-label="Ryd søgning" hidden><span aria-hidden="true">✕</span></button>
     <kbd class="kh" aria-hidden="true" title="Tryk / for at søge">/</kbd>
    </div>
    <button class="more-btn" id="mb" type="button" aria-expanded="false" aria-controls="more"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">Filtre</span><span class="sr" id="mbn"></span><b id="mbc" aria-hidden="true"></b></button>
+   <button class="more-btn fb" id="fb" type="button" aria-pressed="false" title="Favoritter"></button>
   </div>
   </div>
   <div>
@@ -596,6 +599,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
     </div>
     <div class="pc">
      <div class="fs" role="group" aria-labelledby="fh-m"><h3 id="fh-m">Hvornår</h3>
+      <div class="pls" id="ft"></div>
       <div class="cal" role="group" aria-labelledby="wkh">
        <div class="calh"><button class="nav" id="pw" type="button" aria-label="Forrige måned">‹</button><h4 id="wkh" aria-live="polite"></h4><button class="nav" id="nw" type="button" aria-label="Næste måned">›</button></div>
        <div class="wds" aria-hidden="true"><span>man</span><span>tir</span><span>ons</span><span>tor</span><span>fre</span><span>lør</span><span>søn</span></div>
@@ -732,10 +736,10 @@ function facetCounts(events, state, key, get, today, favs) {
   return { total, by };
 }
 
-// Antal aktive filtre i filterpanelet. Fanerne (I aften, Billige bud ...), søgning og sortering tæller ikke.
+// Antal aktive filtre i filterpanelet. Fanerne (I aften, Weekend, Nyt ...), søgning og sortering tæller ikke.
 function filterCount(s) {
   return (s.genres || []).length + (s.areas || []).length + (s.venues || []).length +
-    [s.month, s.day, s.maxPrice, s.hideSold, s.noKids, s.noChurch, s.noOther].filter(Boolean).length;
+    [s.month, s.day, s.time === 'week', s.deals, s.maxPrice, s.hideSold, s.noKids, s.noChurch, s.noOther].filter(Boolean).length;
 }
 
 // Gemte filtre ("Husk mine valg"). Ugyldigt indhold giver null; ukendte felter ignoreres.
@@ -19582,7 +19586,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="22. december 2026 kl. 21:22";
+const SNAP="22. december 2026 kl. 21:32";
 const START="2026-12-22",END="2027-03-23";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19647,28 +19651,36 @@ const view=()=>shared||favs;
 let sort='d';
 
 // Faner
-const VIEWS=[['home','Udvalgt'],['tonight','I aften'],['weekend','Weekend'],['week','7 dage'],['ann','Lige annonceret','Nyt'],['deals','God pris'],['favs','<span aria-hidden="true">♥</span> Favoritter','<span aria-hidden="true">♥</span> Gemt'],['all','Alle']];
+const VIEWS=[['home','Udvalgt'],['tonight','I aften'],['weekend','Weekend'],['ann','Nyt'],['all','Alle']];
+// Visninger uden egen fane: favoritter (hjertet) og to genveje til "Alle" med et filter sat. De har stadig deres eget link
+const HIDDEN=['favs','week','deals'];
+let hv='home'; // den visning, adressen peger på
 const TIMES=['tonight','weekend','week'];
-const viewFlags=v=>({time:TIMES.includes(v)?v:'',ann:v==='ann',deals:v==='deals',favs:v==='favs'});
+const viewFlags=v=>({time:TIMES.includes(v)?v:'',ann:v==='ann',favs:v==='favs'});
 const tabs=$('tabs');
-tabs.innerHTML=VIEWS.map(([v,l,s],i)=>`<button class="tab" type="button" data-view="${v}" aria-pressed="false" tabindex="${i?-1:0}">${s?`<span class="wl">${l}</span><span class="ws">${s}</span>`:`<span>${l}</span>`}${['tonight','ann','favs'].includes(v)?'<small></small>':''}</button>`).join('');
+tabs.innerHTML=VIEWS.map(([v,l],i)=>`<button class="tab" type="button" data-view="${v}" aria-pressed="false" tabindex="${i?-1:0}"><span>${l}</span>${['tonight','ann'].includes(v)?'<small></small>':''}</button>`).join('');
 const TABS=[...tabs.children];
-const curTab=()=>TABS.find(b=>b.dataset.view===shown());
+const curTab=()=>st.favs?$('fb'):TABS.find(b=>b.dataset.view===shown());
 // En søgning fra Udvalgt søger i hele programmet
 const shown=()=>st.view==='home'&&st.q.trim()?'all':st.view;
 function syncTabs(){
- for(const b of TABS){const v=b.dataset.view,on=v===shown(),n=b.querySelector('small');b.setAttribute('aria-pressed',on);b.tabIndex=on?0:-1;
-  if(n){const c=D.filter(e=>matches(e,{...st,...viewFlags(v),...(TIMES.includes(v)?{day:'',month:''}:{})},TODAY,v==='favs'?view():favs)).length;n.textContent=c||''}}
+ const fb=$('fb');fb.setAttribute('aria-pressed',st.favs);fb.innerHTML=HEART+`<span class="sr">Favoritter</span><b>${favs.size||''}</b>`;
+ for(const b of TABS){const v=b.dataset.view,on=v===shown(),n=b.querySelector('small');b.setAttribute('aria-pressed',on);b.tabIndex=on||st.favs&&b===TABS[0]?0:-1;
+  if(n){const c=D.filter(e=>matches(e,{...st,...viewFlags(v),...(TIMES.includes(v)?{day:'',month:''}:{})},TODAY,favs)).length;n.textContent=c||''}}
 }
 // Skift fane. push: læg den i historikken, så Tilbage går til forrige fane i stedet for væk fra siden
 function setView(v,push){
- st.view=v;Object.assign(st,viewFlags(v));if(st.time)st.day=st.month='';
+ if(hv==='deals'&&v!=='deals'||v==='home')st.deals=false;
+ st.view=v==='week'||v==='deals'?'all':v;Object.assign(st,viewFlags(v));if(v==='deals')st.deals=true;if(st.time)st.day=st.month='';hv=v;
  if(push){if(cpOpen()){cpPushed=false;hideCp(true)}shared=null;const h=v==='home'?location.pathname+location.search:'#v='+v;if(location.hash!==(v==='home'?'':'#v='+v))history.pushState(null,'',h)}
 }
-const viewFromHash=()=>{const m=/^#v=(\w+)$/.exec(location.hash);return m&&VIEWS.some(x=>x[0]===m[1])?m[1]:null};
+const viewFromHash=()=>{const m=/^#v=(\w+)$/.exec(location.hash);return m&&(HIDDEN.includes(m[1])||VIEWS.some(x=>x[0]===m[1]))?m[1]:null};
 tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(!b)return;const v=b.dataset.view;
  if(v==='home'&&st.q)setQ('');
  setView(v,true);draw();b.focus({preventScroll:true})});
+// Hjertet: vis favoritterne; et tryk til går tilbage til den fane, man kom fra
+let favFrom='home';
+$('fb').addEventListener('click',()=>{if(st.favs&&!shared)setView(favFrom,true);else{favFrom=st.favs?'home':hv;setView('favs',true)}draw();$('fb').focus({preventScroll:true})});
 tabs.addEventListener('keydown',ev=>{
  const i=TABS.indexOf(document.activeElement);if(i<0)return;
  const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:TABS.length-1}[ev.key];if(j==null)return;
@@ -19688,7 +19700,8 @@ $('fv').innerHTML=venues.map(v=>pill('venues',v,v,{n:1})).join('');
 const syncVenues=()=>{[...$('fv').children].forEach((b,i)=>{b.hidden=!vAll&&i>=VTOP&&!st.venues.includes(b.dataset.v)});
  $('fvm').hidden=venues.length<=VTOP;$('fvm').setAttribute('aria-expanded',vAll);$('fvm').textContent=vAll?'Vis færre':`Vis alle ${venues.length} spillesteder`};
 $('fvm').addEventListener('click',()=>{vAll=!vAll;syncVenues()});
-$('fp').innerHTML=PRICES.map(([v,l])=>pill('maxPrice',v,l)).join('');
+$('fp').innerHTML=PRICES.map(([v,l])=>pill('maxPrice',v,l)).join('')+pill('deals','1','God pris');
+$('ft').innerHTML=pill('time','week','De næste 7 dage');
 const isPhone=()=>matchMedia('(max-width:767px)').matches;
 const slide=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:260;
 let pT=0;
@@ -19724,7 +19737,10 @@ matchMedia('(max-width:767px)').addEventListener('change',()=>{if(panelOpen())se
 function filtered(){if(st.view==='home')setView('all',true);savePrefs();draw()}
 panel.addEventListener('click',ev=>{
  const b=ev.target.closest('.pl');if(!b)return;const k=b.dataset.f,v=b.dataset.v;
+ if(k==='time'){const on=st.time===v;setView(on?'all':v,true);savePrefs();draw();return}
+ if(k==='deals'&&st.deals){clearFilter(k);return}
  if(Array.isArray(st[k]))st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v];
+ else if(typeof st[k]==='boolean')st[k]=!st[k];
  else st[k]=st[k]===v?'':v;
  if(k==='month'){st.day='';if(st.time)setView('all',true);}
  filtered();if(k==='month')$('fm').querySelector(`[data-v="${v}"]`)?.focus();
@@ -19746,28 +19762,32 @@ function active(){
  const L=[];
  for(const g of st.genres)L.push(['genres',g,cap(g)]);
  if(st.maxPrice)L.push(['maxPrice','',PRICES.find(x=>x[0]===st.maxPrice)[1]]);
+ if(st.deals)L.push(['deals','','God pris']);
  for(const v of st.venues)L.push(['venues',v,v]);
+ if(st.time==='week')L.push(['time','','De næste 7 dage']);
  if(st.day)L.push(['day','',cap(longd(st.day))]);else if(st.month)L.push(['month','',mname(st.month)]);
  for(const [k,l] of [['hideSold','Uden udsolgte'],['noKids','Uden børnekoncerter'],['noChurch','Uden kirker'],['noOther','Kun med genre']])if(st[k])L.push([k,'',l]);
  return L;
 }
+// Fjernes filteret bag en genvej (7 dage, God pris), peger adressen på "Alle" i stedet
+function offShortcut(){if(hv==='week'&&!st.time||hv==='deals'&&!st.deals){hv='all';if(!cpOpen())history.replaceState(null,'','#v=all')}}
 function clearFilter(k,v){
  if(Array.isArray(st[k]))st[k]=st[k].filter(x=>x!==v);else st[k]=typeof st[k]==='boolean'?false:'';
  if(k==='day')st.month='';
- savePrefs();draw();
+ offShortcut();savePrefs();draw();
 }
 $('act').addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;const i=[...$('act').children].indexOf(b);
  if(b.dataset.clr!=null)clearFilters();else clearFilter(b.dataset.f,b.dataset.v);
  const L=$('act').children;(L[Math.min(i,L.length-1)]||mb).focus({preventScroll:true});
 });
-const NOF=()=>({genres:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false});
-function clearFilters(){Object.assign(st,NOF());calM=0;savePrefs();draw()}
+const NOF=()=>({deals:false,genres:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false});
+function clearFilters(){Object.assign(st,NOF());if(st.time==='week')st.time='';calM=0;offShortcut();savePrefs();draw()}
 $('rs').addEventListener('click',clearFilters);
 function syncFilters(total){
  const cnt={genres:facetCounts(D,st,'genres',e=>e.genre,TODAY,view()).by,venues:facetCounts(D,st,'venues',vb,TODAY,view()).by};
  for(const b of panel.querySelectorAll('.pl')){
-  const k=b.dataset.f,v=b.dataset.v,on=Array.isArray(st[k])?st[k].includes(v):k==='month'?!st.day&&st.month===v:st[k]===v;
+  const k=b.dataset.f,v=b.dataset.v,on=Array.isArray(st[k])?st[k].includes(v):k==='month'?!st.day&&st.month===v:k==='deals'?st.deals:st[k]===v;
   b.setAttribute('aria-pressed',on);
   if(cnt[k]){const n=cnt[k][v]||0;b.querySelector('small').textContent=n;b.disabled=!n&&!on}
  }
@@ -19948,7 +19968,7 @@ function drawList(){
  syncTabs();syncFilters(r.length);syncSort(!isHome()&&r.length>1);syncLay(isHome()?P.length>0:r.length>0);
  if(isHome()){drawHome(P,S);return}
  if(sort==='p')r=[...r].sort((a,b)=>(a.price_min??1e9)-(b.price_min??1e9)||a.date.localeCompare(b.date));
- $('count').innerHTML=(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':st.ann?' annonceret den seneste uge':'');
+ $('count').innerHTML=st.favs&&!shared?`<b>${r.length}</b> ${r.length===1?'favorit':'favoritter'}`:(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':st.ann?' annonceret den seneste uge':'');
  if(!r.length){$('list').innerHTML=emptyHtml();return}
  const gs=groupRepeats(r).map(reg);
  // Lige annonceret: det senest annoncerede først
@@ -20324,7 +20344,7 @@ function hideCp(now){
 }
 function closeCp(){
  if(cpPushed){cpPushed=false;history.back();return} // hashchange lukker
- history.replaceState(null,'',st.view==='home'?location.pathname+location.search:'#v='+st.view);hideCp();
+ history.replaceState(null,'',hv==='home'?location.pathname+location.search:'#v='+hv);hideCp();
 }
 function stepCp(d){
  const i=cpSeq.findIndex(x=>x.split(' ').includes(cpId)),x=cpSeq[i+d];if(i<0||!x)return;
@@ -20357,7 +20377,7 @@ document.addEventListener('keydown',ev=>{
 addEventListener('hashchange',()=>{
  const h=readHash();
  if(h.k){if(h.k!==cpId){if(!cpOpen())cpPushed=true;showCp(h.k,true)}return}
- const v=h.ids?'favs':viewFromHash()||'home',same=v===st.view&&(h.ids?!!shared&&h.ids.length===shared.size:!shared);
+ const v=h.ids?'favs':viewFromHash()||'home',same=v===hv&&(h.ids?!!shared&&h.ids.length===shared.size:!shared);
  cpPushed=false;
  if(!same){shared=h.ids?new Set(h.ids):null;setView(v);draw();if(h.ids)window.scrollTo({top:0})}
  hideCp();
@@ -20365,7 +20385,9 @@ addEventListener('hashchange',()=>{
 
 // Til toppen
 {const tb=$('totop');
- const upd=()=>{const on=scrollY>innerHeight;if(on!==tb.classList.contains('on')){tb.classList.toggle('on',on);tb.tabIndex=on?0:-1}};
+ // På telefon ligger knappen oven på kortene: den kommer kun frem, når man ruller opad, og går væk igen på vej ned
+ let y0=scrollY,up=false;
+ const upd=()=>{const y=scrollY,d=y-y0;if(Math.abs(d)>12){up=d<0;y0=y}const on=y>innerHeight&&(up||!isPhone());if(on!==tb.classList.contains('on')){tb.classList.toggle('on',on);tb.tabIndex=on?0:-1}};
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  tb.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('top').focus({preventScroll:true})});
 }
