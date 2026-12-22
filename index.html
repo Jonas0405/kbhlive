@@ -431,6 +431,9 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .tiles{list-style:none;margin:14px 0 0;border-top:1px solid var(--line);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-left:1px solid var(--line)}
 .sec .tiles{margin-top:0}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:0 0 13px;background:var(--bg);min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* Kort uden for skærmen tegnes først, når man når dertil: plakatteksten er dyr, og "Alle" har omkring 700 kort */
+.tiles .tile{content-visibility:auto;contain-intrinsic-size:auto 300px}
+.day .tiles .tile:only-child{contain-intrinsic-size:auto 204px}
 .tile .hero{border:0;border-bottom:1px solid var(--line)}
 /* Er der kun én koncert den dag, ligger kortet ned, så dagen ikke står halvtom */
 .day .tile:only-child{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:6px 0;min-height:204px;padding:0}
@@ -6538,6 +6541,29 @@ let D=[
 "img": null
 },
 {
+"artist": "JUNO",
+"venue": "Basement",
+"date": "2027-01-29",
+"time": "19:30",
+"price_min": 90,
+"price_max": 110,
+"price_text": "Forsalg 90 kr. Dørsalg 110 kr.",
+"genre": "pop",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/juno",
+"id": "519b6b4a23",
+"q": "Juno",
+"listeners": 9140,
+"fans": 9140,
+"pic": "https://cdn-images.dzcdn.net/images/artist/fc5b115a71c52940761f9b04461aac17/250x250-000000-80-0-0.jpg",
+"deal": true,
+"spotify_id": null,
+"deezer_id": 8499,
+"area": "Frederiksberg",
+"seen": "2026-12-01",
+"img": null
+},
+{
 "artist": "DR Big Band & Joyce Moreno - Jobim for evigt",
 "venue": "DR Koncerthuset – Studie 2",
 "date": "2027-01-29",
@@ -6764,6 +6790,29 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
+"seen": "2026-12-01",
+"img": null
+},
+{
+"artist": "Klassiske minikoncerter for små lyttere",
+"venue": "Kulturhuset Islands Brygge",
+"date": "2027-01-30",
+"time": "09:30",
+"price_min": 50,
+"price_max": 50,
+"price_text": "50 kr.",
+"genre": "børn",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter-for-smaa-lyttere",
+"id": "8c3504f994",
+"q": "Klassiske minikoncerter for små lyttere",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Amager",
 "seen": "2026-12-01",
 "img": null
 },
@@ -14220,6 +14269,29 @@ let D=[
 "img": "https://kbhallen.dk/site/assets/files/4879/design_uden_navn_27.1648x863.png"
 },
 {
+"artist": "Klassiske minikoncerter for små lyttere",
+"venue": "Kulturhuset Islands Brygge",
+"date": "2027-02-27",
+"time": "09:30",
+"price_min": 50,
+"price_max": 50,
+"price_text": "50 kr.",
+"genre": "børn",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter-for-smaa-lyttere",
+"id": "714ad96876",
+"q": "Klassiske minikoncerter for små lyttere",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Amager",
+"seen": "2026-12-01",
+"img": null
+},
+{
 "artist": "Toner fra Badehotellet",
 "venue": "Tivoli – Glassalen",
 "date": "2027-02-27",
@@ -15207,6 +15279,29 @@ let D=[
 "area": "Frederiksberg",
 "seen": "2026-12-01",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
+},
+{
+"artist": "DEEP TISSUE - Feel the sound. Move your body. Stay connected.",
+"venue": "Basement",
+"date": "2027-03-03",
+"time": "17:45",
+"price_min": 70,
+"price_max": 100,
+"price_text": "Standart 100 kr. Lavindkomst billet 70 kr.",
+"genre": "hiphop",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/deep-tissue-feel-the-sound-move-your-body-stay-connected",
+"id": "1d935a36e1",
+"q": "Deep Tissue",
+"listeners": 24,
+"fans": 24,
+"pic": null,
+"deal": true,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Frederiksberg",
+"seen": "2026-12-01",
+"img": null
 },
 {
 "artist": "Mike Andersen - Solo",
@@ -19487,7 +19582,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="22. december 2026 kl. 19:29";
+const SNAP="22. december 2026 kl. 21:22";
 const START="2026-12-22",END="2027-03-23";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19687,9 +19782,9 @@ function syncFilters(total){
 $('srt').addEventListener('click',ev=>{const b=ev.target.closest('[data-sort]');if(b){sort=b.dataset.sort;draw()}});
 function syncSort(on){$('srt').hidden=!on;for(const b of $('srt').children){b.setAttribute('aria-pressed',b.dataset.sort===sort);if(b.dataset.sort==='d')b.textContent=st.ann?'Nyeste':'Dato'}}
 // Liste eller billeder. Indtil man vælger, vises forsiden og Lige annonceret som billeder og resten som liste; derefter gælder valget overalt
-const LKEY='kbhlive-visning';
+const LKEY='kbhlive-visning-2';
 let lay=null;try{const v=localStorage.getItem(LKEY);if(v==='list'||v==='tiles')lay=v}catch(_){}
-const asTiles=()=>lay?lay==='tiles':st.ann||isHome();
+const asTiles=()=>lay!=='list'; // billeder er standard; listen er et aktivt valg
 function syncLay(on){$('lay').hidden=!on;for(const b of $('lay').children)b.setAttribute('aria-pressed',(b.dataset.lay==='tiles')===asTiles())}
 $('lay').addEventListener('click',ev=>{const b=ev.target.closest('[data-lay]');if(!b)return;lay=b.dataset.lay;try{localStorage.setItem(LKEY,lay)}catch(_){}draw();b.focus({preventScroll:true})});
 function toResults(){const y=tabs.getBoundingClientRect().top+scrollY-12;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}
@@ -20111,8 +20206,17 @@ const curLi=()=>cpOpen()?liOf(cpId):null;
 // Skift layout uden at listen hopper: li bliver stående samme sted på skærmen
 function keepPlace(li,fn){
  const y=li?.isConnected?li.getBoundingClientRect().top:null;fn();
- if(y!=null){const d=li.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'})}
+ if(y!=null)hold(()=>{const d=li.isConnected?li.getBoundingClientRect().top-y:0;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'})});
 }
+// Kort uden for skærmen har anslået højde, til de tegnes: gentag rettelsen et par billeder, så målet ikke flytter sig.
+// Stopper, så snart man selv ruller eller trykker, eller en ny rettelse tager over
+let holdN=0;
+for(const k of ['wheel','touchstart','pointerdown','keydown'])addEventListener(k,()=>{holdN++},{passive:true,capture:true});
+function hold(fix){
+ const me=++holdN;let n=6;
+ const f=()=>{if(me!==holdN)return;fix();if(--n)requestAnimationFrame(f)};f();
+}
+const showLi=(li,block)=>hold(()=>{if(li.isConnected)li.scrollIntoView({block,behavior:'instant'})});
 function cpMode(side){
  cpSide=side;cp.classList.toggle('side',side);cp.setAttribute('aria-modal',!side);$('cpxl').textContent=side?'Luk':'Tilbage';
  document.body.classList.toggle('cpside',side);document.body.classList.toggle('cpo',!side);
@@ -20187,7 +20291,7 @@ function showCp(id,play,li,step){
   const show=()=>{if(first){closeKm(false);closeLp();cpMode(play&&WIDE.matches)}cpId=id;cp.hidden=false;drawCp(e,play&&!step);cp.scrollTop=0};
   if(first)keepPlace(l,show);else show();
   cpSync();
-  if(cpSide&&step)curLi()?.scrollIntoView({block:'nearest'});
+  if(cpSide&&step){const c=curLi();if(c)showLi(c,'nearest')}
   $('cpt').focus({preventScroll:true});
  };
  if(!cpOpen())cpFrom=id;
@@ -20196,6 +20300,8 @@ function showCp(id,play,li,step){
  morph(h,go,()=>cpc.querySelector('.cpi'));
 }
 function openCp(id,li){
+ // Browseren må ikke selv rulle listen, når man går tilbage: den husker stedet fra før, siden skiftede bredde
+ if(!cpOpen())history.scrollRestoration='manual';
  if(cpOpen()){history.replaceState(null,'',kHash(id));showCp(id,true);return}
  history.pushState(null,'',kHash(id));cpPushed=true;showCp(id,true,li);
 }
@@ -20207,9 +20313,9 @@ function hideCp(now){
  const done=()=>{
   const side=cpSide;let l=liOf(id);
   keepPlace(l&&inView(l)||[...$('list').querySelectorAll('[data-ids]')].find(inView),()=>{cpId=null;cp.hidden=true;cpc.innerHTML='';document.title=TITLE;cpMode(true);document.body.classList.remove('cpside');cpSide=false});
-  cpSync();
+  cpSync();setTimeout(()=>{if(!cpOpen())history.scrollRestoration='auto'},300);
   // Bladrede man videre, eller kom man fra et link, rulles listen hen til den koncert, man sidst så
-  if(l&&!side&&(id!==cpFrom||!inView(l)))l.scrollIntoView({block:'center'});
+  if(l&&!side&&(id!==cpFrom||!inView(l)))showLi(l,'center');
   if(now)return;
   if(l)(l.querySelector('[data-open]')||l).focus({preventScroll:true});else curTab()?.focus({preventScroll:true});
  };
