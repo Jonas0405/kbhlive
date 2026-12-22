@@ -15,16 +15,16 @@
 <meta name="apple-mobile-web-app-title" content="KBH/LIVE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="KBH/LIVE. En koncertoversigt over koncerter i København de næste tre måneder, med dato, spillested, genre og billetpris. Sort-hvidt registerdesign med hvide streger, monospace-labels, genrefarvede tags og én orange signalfarve; et løbebånd øverst med aftenens bedste bud, faneblade til i aften, weekend, billige bud og favoritter, en genrevælger, et felt til søgning og flere filtre. Hver koncert har link til billetter og en Lyt-knap, der åbner et panel med kunstnerens Spotify-afspiller. Svarer til en gig-guide eller koncertkalender.">
+<meta name="claude:search" content="KBH/LIVE. En koncertoversigt over koncerter i København de næste tre måneder, med dato, spillested, genre og billetpris. Sort side med koncertplakater i genrefarver, hvor kunstnernavnet er sat i store linjer; aftenens hovednavn øverst, faneblade til i aften, weekend, billige bud og favoritter, en genrevælger, et felt til søgning og flere filtre. Hver koncert har link til billetter og en Lyt-knap, der åbner et panel med kunstnerens Spotify-afspiller. Svarer til en gig-guide eller koncertkalender.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-/* Register-stil: sort grund, hvide 1px-streger, mono-labels. Én signalfarve og genrefarver giver liv. */
-:root{color-scheme:dark;--bg:#000;--text:#fff;--text-2:#bdbdbd;--text-3:#9a9a9a;--rule:#fff;--line:#333;--line-2:#666;--hover:#141414;--inv:#fff;--on-inv:#000;--signal:#ff4d1f;--scrim:rgba(0,0,0,.72);--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+/* Sort grund, billeder og koncertplakater i genrefarver. Alt andet holdes roligt. */
+:root{color-scheme:dark;--bg:#000;--text:#fff;--text-2:#bdbdbd;--text-3:#9a9a9a;--rule:#fff;--line:#333;--line-2:#666;--hover:#141414;--inv:#fff;--on-inv:#000;--signal:#ff4d1f;--scrim:rgba(0,0,0,.72);--sans:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
  /* Farver i en række/et kort; byttes om, når rækken inverteres ved hover */
  --fg:var(--text);--fg2:var(--text-2);--fg3:var(--text-3);--ln:var(--line-2);--sig:var(--signal);--rowbg:transparent;
- --cols:76px minmax(0,2fr) minmax(0,1.35fr) 120px 112px 268px}
+ --cols:80px minmax(0,2fr) minmax(0,1.3fr) 112px 124px 264px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line-2) var(--bg)}
 .lp,.gp{scrollbar-color:var(--line-2) transparent}
@@ -36,38 +36,17 @@ button{cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Løbebånd: aftenens bedste bud */
-.mq{display:flex;align-items:stretch;min-height:38px;border-bottom:1px solid var(--rule);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.mq[hidden]{display:none}
-.mql{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 0 max(4vw,16px);border-right:1px solid var(--rule);color:var(--signal);font-weight:700}
-.mql::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal)}
-.mqv{flex:1;display:flex;overflow:hidden}
-.mqt{display:flex;flex:none;width:max-content;animation:mq var(--mqd,80s) linear infinite}
-.mq:hover .mqt,.mq:focus-within .mqt{animation-play-state:paused}
-.mqs{display:flex;flex:none}
-.mqs a{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:0 18px;border-right:1px solid var(--line);text-decoration:none;white-space:nowrap}
-.mqs a b{font-weight:700}
-.mqs a span{color:var(--text-3)}
-.mqs a:hover{background:var(--inv);color:var(--on-inv)}
-.mqs a:hover span{color:var(--on-inv)}
-.mqs a:focus-visible{outline-offset:-3px}
-/* Få koncerter i aften: stillestående, ingen gentagelser */
-.mq.st .mqt{animation:none}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.mqt{animation:none;width:auto;flex:1}.mqs{flex:1;flex-wrap:wrap}.mqs+.mqs,.mq .rep{display:none}}
-
 /* Header */
 header{padding-block:0}
-.bar{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:clamp(16px,3vw,24px)}
-h1{margin:0;font:600 14px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 28px;padding:20px 0 0}
+h1{margin:0;font-size:34px;font-weight:900;font-stretch:125%;line-height:1;letter-spacing:-.045em;white-space:nowrap}
 h1 .sl{color:var(--signal)}
-h1 .sub{color:var(--text-2);font-weight:500;letter-spacing:.12em;margin-left:.6em}
 h1:focus{outline:none}
-.sum{margin:0;font:500 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
-@media (max-width:480px){h1 .sub{display:none}}
+.sum{order:1;margin:0;font-size:15px;color:var(--text-2)}
+@media(max-width:767px){.bar{grid-template-columns:auto 1fr;gap:14px 16px;padding-top:14px}h1{font-size:28px}.sum{order:0;text-align:end}.ctl{grid-column:1/-1}}
 
 /* Søgning, Min smag og Flere filtre: én sammenhængende række */
-.ctl{display:flex;margin-top:22px}
+.ctl{display:flex}
 .search{flex:1;position:relative}
 .search svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--text-3);pointer-events:none}
 input[type=search]{width:100%;min-height:48px;padding:10px 48px 10px 42px;font-size:16px;background:var(--bg);border:1px solid var(--rule);border-radius:0;color:var(--text)}
@@ -78,10 +57,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .qx span{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line-2);font-size:11px;font-weight:800;line-height:1}
 .qx:hover span{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
 .qx[hidden]{display:none}
-.kh{position:absolute;right:12px;top:50%;translate:0 -50%;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px;border:1px solid var(--line-2);font:500 12px/1 var(--mono);color:var(--text-3);pointer-events:none;transition:opacity .15s}
+.kh{position:absolute;right:12px;top:50%;translate:0 -50%;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px;border:1px solid var(--line-2);font:500 14px/1 var(--sans);color:var(--text-3);pointer-events:none;transition:opacity .15s}
 input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opacity:0}
 @media(hover:none){.kh{display:none}}
-.more-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-left:-1px;padding:0 16px;background:var(--bg);border:1px solid var(--rule);border-radius:0;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.more-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-left:-1px;padding:0 16px;background:var(--bg);border:1px solid var(--rule);border-radius:0;font:500 14px/1 var(--sans);white-space:nowrap}
 .more-btn:hover{background:var(--hover)}
 .more-btn[aria-expanded=true]{background:var(--inv);color:var(--on-inv)}
 .more-btn:focus-visible{outline-offset:-4px}
@@ -97,22 +76,21 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .pc{padding:20px;min-width:0}
 .pc+.pc{border-left:1px solid var(--line)}
 .fs+.fs{margin-top:22px}
-.fs h3{margin:0 0 10px;font:600 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.fs h3 small{margin-left:6px;font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--text-3)}
+.fs h3{margin:0 0 10px;font:600 14px/1.2 var(--sans)}
+.fs h3 small{margin-left:6px;font-size:11px;font-weight:500;color:var(--text-3)}
 .pls{display:flex;flex-wrap:wrap;gap:8px}
 .pl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:0;background:var(--bg);color:var(--text);font-size:14.5px;font-weight:500}
+.pl[hidden]{display:none}
 .pl:hover:not([disabled]):not([aria-pressed=true]){border-color:var(--rule);background:var(--hover)}
-.pl small{font:500 12px/1 var(--mono);color:var(--text-3);font-variant-numeric:tabular-nums}
+.pl small{font:500 14px/1 var(--sans);color:var(--text-3);font-variant-numeric:tabular-nums}
 .pl .sw{flex:none;width:9px;height:9px;border-radius:50%;background:var(--gc,var(--text-3))}
 .pl[aria-pressed=true]{background:var(--inv);border-color:var(--inv);color:var(--on-inv);font-weight:700}
 .pl[aria-pressed=true] small{color:var(--on-inv)}
 .pl[disabled]{opacity:.4;cursor:default}
-select{min-height:44px;padding:8px 10px;font:15px/1.3 var(--sans);background:var(--bg);border:1px solid var(--line-2);border-radius:0;color:var(--text);width:100%}
-select:hover{border-color:var(--rule)}
 .chks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
 .chk input{flex:none;width:18px;height:18px;accent-color:var(--inv);margin:0}
-.reset{min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line-2);border-radius:0;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.reset{min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line-2);border-radius:0;font:500 14px/1 var(--sans)}
 .reset:hover{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
 .pf{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 .pf .chk{margin-right:auto}
@@ -126,18 +104,18 @@ select:hover{border-color:var(--rule)}
 .act button span{font-size:11px;color:var(--text-2)}
 .act .clr{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}
 .calh{display:flex;align-items:center;border:1px solid var(--line-2);border-bottom:0}
-.calh h4{margin:0;flex:1;text-align:center;font:600 13px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.calh h4{margin:0;flex:1;text-align:center;font:600 14.5px/1.3 var(--sans)}
 .nav{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;font-size:20px;line-height:1}
 .nav:hover:not([disabled]){background:var(--inv);color:var(--on-inv)}
 .nav[disabled]{opacity:.3;cursor:default}
 .nav:focus-visible{outline-offset:-3px}
 .wds,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .wds{border:1px solid var(--line-2);border-bottom:0}
-.wds span{padding:8px 0;text-align:center;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.wds span{padding:8px 0;text-align:center;font:500 12.5px/1 var(--sans);color:var(--text-3)}
 .days{border-top:1px solid var(--line-2);border-left:1px solid var(--line-2);margin-bottom:10px}
 .d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;border:0;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);border-radius:0;background:transparent;color:var(--text)}
 .d b{font-size:16px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.d em{font:500 11px/1 var(--mono);font-style:normal;color:var(--text-3)}
+.d em{font:500 12.5px/1 var(--sans);font-style:normal;color:var(--text-3)}
 .d.now b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .d:hover:not([disabled]):not([aria-pressed=true]){background:var(--hover)}
 .d.in{background:var(--hover)}
@@ -149,7 +127,7 @@ select:hover{border-color:var(--rule)}
 
 /* Faner: én visning ad gangen. Otte ens felter, så de altid går op i en eller to rækker */
 .tabs{display:grid;grid-template-columns:repeat(8,auto);margin-top:14px;padding:1px 0 0 1px}
-.tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;margin:-1px 0 0 -1px;padding:0 8px;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--text);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;margin:-1px 0 0 -1px;padding:0 8px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--text);font:500 14px/1 var(--sans);white-space:nowrap}
 .tab:hover{background:var(--hover)}
 .tab:focus-visible{outline-offset:-4px}
 .tab[aria-pressed=true]{background:var(--inv);color:var(--on-inv);font-weight:700}
@@ -158,12 +136,12 @@ select:hover{border-color:var(--rule)}
 .tab .ws{display:none}
 @media(max-width:1079px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:767px){
- .tab{padding:0 2px;font-size:11.5px;letter-spacing:.03em;gap:5px}
+ .tab{padding:0 2px;font-size:14px;gap:5px}
  .tab .wl{display:none}.tab .ws{display:inline}
  .panel{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;max-height:min(88dvh,760px);display:flex;flex-direction:column;border-width:1px 0 0;transform:translateY(calc(100% + 24px));transition:transform .26s cubic-bezier(.2,.8,.2,1)}
  .panel.open{transform:none}
  .ph1{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line)}
- .ph1 h2{margin:0;font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+ .ph1 h2{margin:0;font:600 14.5px/1 var(--sans)}
  .ph1 .btn{border:0;font-size:16px}
  .pb{display:block;overflow-y:auto;overscroll-behavior:contain;min-height:0}
  .pc{padding:18px 16px}
@@ -178,13 +156,14 @@ select:hover{border-color:var(--rule)}
  body.noscroll{overflow:hidden}
 }
 
+.cnt[hidden]{display:none}
 .cnt{display:flex;align-items:center;gap:6px 14px;min-height:44px;margin-top:8px}
-.count{margin:0;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.count{margin:0;font:500 14px/1.4 var(--sans);color:var(--text-3)}
 .count b{color:var(--text);font-weight:700}
 .count:focus{outline:none}
 .srt{display:flex;flex:none}
 .srt[hidden]{display:none}
-.srt button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--text-3);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.srt button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--text-3);font:500 14px/1 var(--sans)}
 .srt button:hover{color:var(--text)}
 .srt button[aria-pressed=true]{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .cnt .count{margin-right:auto}
@@ -199,37 +178,41 @@ select:hover{border-color:var(--rule)}
 
 /* Register */
 main{padding-bottom:56px}
-.colh{display:grid;grid-template-columns:var(--cols);gap:0 16px;margin-top:10px;padding:9px 8px;border-top:1px solid var(--rule);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.colh{display:grid;grid-template-columns:var(--cols);gap:0 20px;margin-top:10px;padding:12px 8px;border-top:1px solid var(--rule);font:500 12.5px/1 var(--sans);color:var(--text-3)}
 .colh span:nth-child(5){text-align:end}
 .day{margin-top:0}
-.dh{position:sticky;top:0;z-index:3;margin:0;padding:16px 8px 10px;background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;align-items:flex-end;gap:14px;font-weight:400;line-height:1}
+.dh{position:sticky;top:0;z-index:3;margin:0;padding:18px 8px 14px;background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;align-items:flex-end;gap:14px;font-weight:400;line-height:1}
 .dnum{font-size:44px;font-weight:800;line-height:.82;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.dmeta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.dmeta{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font:500 14px/1 var(--sans);color:var(--text-2)}
+.dtx{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.day .tiles{margin-top:0;border-top:0}
+.day+.day{margin-top:44px}
+.dmeta b{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;color:var(--text)}
 .drel{padding:3px 6px 2px;background:var(--inv);color:var(--on-inv);font-weight:700}
-.dc{margin-inline-start:auto;align-self:center;padding:3px 9px;border:1px solid var(--line-2);border-radius:99px;font:500 12px/1 var(--mono);color:var(--text-3);font-variant-numeric:tabular-nums}
+.dc{margin-inline-start:auto;font-size:14px;color:var(--text-3)}
 .colh+.day .dh{border-top:0}
 ol.ev{list-style:none;margin:0;padding:0}
-.r{display:grid;grid-template-columns:var(--cols);grid-template-areas:"d a v g p x";gap:2px 16px;align-items:center;min-height:58px;padding:8px 8px;border-bottom:1px solid var(--line);background:var(--rowbg);color:var(--fg);scroll-margin-top:96px;scroll-margin-bottom:24px}
+.r{display:grid;grid-template-columns:var(--cols);grid-template-areas:"d a v g p x";gap:8px 20px;align-items:center;min-height:76px;padding:15px 8px;border-bottom:1px solid var(--line);background:var(--rowbg);color:var(--fg);scroll-margin-top:96px;scroll-margin-bottom:24px}
 @media(hover:hover){.r:hover{--fg:#000;--fg2:#000;--fg3:#3a3a3a;--ln:#000;--sig:#000;--rowbg:var(--inv);--tagc:#000}}
 .r:focus{outline:none}
 .r[data-id],.card[data-id],.tile[data-id]{cursor:pointer}
-.dt{grid-area:d;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
+.dt{grid-area:d;font:500 12.5px/1.3 var(--sans);color:var(--fg2);white-space:nowrap}
 .dt b{display:block;font-size:13px;font-weight:700;color:var(--fg)}
-.dt.tm b{font-size:15px;letter-spacing:.02em}
+.dt.tm b{font-size:15px}
 .dt b.na{color:var(--fg3);font-weight:500}
 .a{grid-area:a}
-.a h3{margin:0;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.a h3{margin:0;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px}
 .m{display:contents}
 .v{grid-area:v;font-size:14px;line-height:1.3;color:var(--fg2);overflow-wrap:anywhere}
 .gn{grid-area:g}
-.gt{--tagc:var(--gc,var(--text-3));display:inline-flex;align-items:center;min-height:22px;padding:1px 9px 0;border:1px solid var(--tagc);border-radius:99px;color:var(--tagc);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.gt{--tagc:var(--gc,var(--text-3));display:inline-flex;align-items:center;min-height:22px;padding:1px 9px 0;border:1px solid var(--tagc);border-radius:99px;color:var(--tagc);font:500 12.5px/1 var(--sans);white-space:nowrap}
 @media(hover:hover){.r:hover .gt{--tagc:#000}}
-.p{grid-area:p;text-align:end;font:600 13px/1.3 var(--mono);text-transform:uppercase;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.p{grid-area:p;text-align:end;font:600 14.5px/1.3 var(--sans);color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
 .p.unk{white-space:normal}
-.p small{display:block;margin-inline-start:auto;max-width:15em;font:400 11px/1.3 var(--mono);text-transform:none;color:var(--fg3);white-space:normal}
+.p small{display:block;margin-top:4px;margin-inline-start:auto;max-width:15em;font:400 12.5px/1.3 var(--sans);text-transform:none;color:var(--fg3);white-space:normal}
 .p.unk{color:var(--fg3);font-weight:400}
 .dsw{grid-column:2/-1}
-.bd{display:inline-flex;align-items:center;gap:5px;padding:3px 7px 2px;border:1px solid;border-radius:99px;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.bd{display:inline-flex;align-items:center;gap:5px;padding:3px 7px 2px;border:1px solid;border-radius:99px;font:600 12px/1 var(--sans);white-space:nowrap}
 .bd.new{padding-inline:0;border:0;color:var(--sig)}
 .bd.new::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sig)}
 .bd.deal{color:var(--sig);border-color:var(--sig)}
@@ -242,7 +225,7 @@ ol.ev{list-style:none;margin:0;padding:0}
 .r.out .p,.card.out .cp{color:var(--fg3)}
 
 /* Knapper: kant, ingen fyld i hvile; hover inverterer */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:0;background:transparent;color:inherit;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:0;background:transparent;color:inherit;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap}
 .btn:hover{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
 .fav{padding:0}
 .fav svg{fill:none;stroke:currentColor;stroke-width:2}
@@ -270,7 +253,7 @@ ol.ev{list-style:none;margin:0;padding:0}
 .km{position:fixed;z-index:45;min-width:228px;background:var(--bg);border:1px solid var(--rule);opacity:0;transform:translateY(-4px);transition:opacity .12s ease-out,transform .14s ease-out}
 .km[hidden]{display:none}
 .km.open{opacity:1;transform:none}
-.km button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:0;background:transparent;color:var(--text);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:start}
+.km button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:0;background:transparent;color:var(--text);font:500 14px/1 var(--sans);text-align:start}
 .km button[hidden],.km .mob{display:none}
 @media(max-width:1079px){.km.fromrow .mob:not([hidden]){display:flex}}
 .km.fromtile .mob:not([hidden]){display:flex}
@@ -279,7 +262,7 @@ ol.ev{list-style:none;margin:0;padding:0}
 .km button:focus-visible{box-shadow:inset 0 0 0 2px var(--signal)}
 .km hr{margin:0;border:0;border-top:1px solid var(--line)}
 /* Besked nederst */
-.toast{position:fixed;z-index:50;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,460px);padding:8px 8px 8px 14px;background:var(--bg);color:var(--text);border:1px solid var(--rule);font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:opacity .16s,transform .2s;pointer-events:none}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,460px);padding:8px 8px 8px 14px;background:var(--bg);color:var(--text);border:1px solid var(--rule);font:600 14px/1.3 var(--sans);opacity:0;transform:translateY(10px);transition:opacity .16s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:none;pointer-events:auto}
 .toast:not(:has(button)){padding:12px 16px}
 .toast svg{flex:none}
@@ -287,7 +270,7 @@ ol.ev{list-style:none;margin:0;padding:0}
 .toast button{flex:none;width:40px;height:40px;border:0;border-radius:0;background:transparent;color:var(--text);font-size:15px}
 .toast button:hover{background:var(--inv);color:var(--on-inv)}
 /* Til toppen */
-.top{position:fixed;z-index:20;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--text);font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .2s,visibility 0s .2s}
+.top{position:fixed;z-index:20;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--text);font:600 14px/1 var(--sans);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .2s,visibility 0s .2s}
 .top.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .top:hover{background:var(--inv);color:var(--on-inv)}
 .top .tl{display:none}
@@ -307,19 +290,20 @@ ol.ev{list-style:none;margin:0;padding:0}
 .cpage:focus{outline:none}
 body.cpo{overflow:hidden}
 .cpbar{position:sticky;top:0;z-index:3;display:flex;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--rule)}
-.cpb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:52px;min-height:52px;padding:0 16px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;color:var(--text);font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cpb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:52px;min-height:52px;padding:0 16px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;color:var(--text);font:600 14px/1 var(--sans)}
 #cpx{border-left:0;border-right:1px solid var(--line)}
 #cpp,#cpq{padding:0;font-size:22px}
 .cpb:hover:not([disabled]){background:var(--inv);color:var(--on-inv)}
 .cpb[disabled]{opacity:.3;cursor:default}
 .cpb[hidden]{display:none}
 .cpb:focus-visible{outline-offset:-4px}
-.cpn{margin-left:auto;align-self:center;padding:0 16px;font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--text-3);font-variant-numeric:tabular-nums}
+.cpn{margin-left:auto;align-self:center;padding:0 16px;font:500 14px/1 var(--sans);color:var(--text-3);font-variant-numeric:tabular-nums}
 .cpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.cpage .cpi{position:sticky;top:53px;height:calc(100dvh - 53px);aspect-ratio:auto;border:0;border-right:1px solid var(--rule);font-size:clamp(140px,26vw,380px)}
-.cpage .cpi img{filter:none}
+.cpage .cpi{position:sticky;top:53px;height:calc(100dvh - 53px);aspect-ratio:auto;border:0;border-right:1px solid var(--rule)}
+.cpage .cpi .pst{padding:28px}
+.cpage .cpd.np h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cpd{padding:clamp(20px,4vw,56px);min-width:0}
-.cpw{margin:0;font:700 14px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cpw{margin:0;font:700 14px/1.4 var(--sans)}
 .cpw small{display:block;margin-top:4px;font-size:12px;font-weight:500;color:var(--signal)}
 .cpd h2{margin:18px 0 0;font-size:clamp(38px,5.4vw,84px);font-weight:800;line-height:.98;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
 .cpd h2.l{font-size:clamp(30px,3.6vw,54px);line-height:1.03}
@@ -328,8 +312,8 @@ body.cpo{overflow:hidden}
 .cpv{margin:16px 0 0;font-size:18px;color:var(--text-2)}
 .cpt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .cpt:empty{display:none}
-.cpr{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--rule);font:700 clamp(22px,2.4vw,32px)/1.15 var(--mono);letter-spacing:-.02em}
-.cpr small{display:block;margin-top:6px;font:400 13px/1.45 var(--mono);letter-spacing:0;color:var(--text-2)}
+.cpr{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--rule);font:700 clamp(22px,2.4vw,32px)/1.15 var(--sans);letter-spacing:-.02em}
+.cpr small{display:block;margin-top:6px;font:400 14.5px/1.45 var(--sans);letter-spacing:0;color:var(--text-2)}
 .cpr.unk{font-size:16px;color:var(--text-2);letter-spacing:0}
 .cpa{display:flex;flex-wrap:wrap;margin:18px 0 0;padding:1px 0 0 1px}
 .cpa .btn{min-height:52px;margin:-1px 0 0 -1px;padding:0 16px;border:1px solid var(--rule)}
@@ -340,21 +324,21 @@ body.cpo{overflow:hidden}
 .cpl{margin-top:24px}
 .cpl iframe{display:block;width:100%;height:352px;border:0;background:transparent}
 .cpl iframe.dz{height:300px}
-.cpl .play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border:1px solid var(--line-2);background:none;color:var(--text);font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cpl .play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border:1px solid var(--line-2);background:none;color:var(--text);font:600 14.5px/1 var(--sans)}
 .cpl .play:hover{background:var(--inv);color:var(--on-inv)}
 .cps{padding:clamp(28px,4vw,48px) clamp(16px,4vw,56px) calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);position:relative;background:var(--bg)}
-.cps h3.sh{margin:0;font:600 14px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.cps h3.sh{margin:0;font:600 14px/1.2 var(--sans)}
 .cps .mo{display:none}
 @media(max-width:899px){
  .cpg{display:block}
  .cpage .cpi{position:relative;top:0;height:min(48dvh,96vw);border-right:0;border-bottom:1px solid var(--rule)}
- .cpage .cpi:not(:has(img:not(.bad))){height:22dvh;font-size:110px}
+ .cpage .cpi:not(:has(img:not(.bad))){height:auto;aspect-ratio:1/.8}
+ .cpage .cpi .pst{padding:16px}
  .cpd{padding:20px 16px 32px}
  .cpr{margin-top:22px}
  .cpa .btn:not(.tix){flex:1 1 52px;justify-content:center}
  .cpa .tix{flex:1 0 100%}
 }
-@media(min-width:900px){.cpg:not(:has(img:not(.bad))) .cpi{font-size:clamp(200px,34vw,520px)}}
 /* Billedet vokser ud af kortet */
 ::view-transition-group(cpimg){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(cpimg),::view-transition-new(cpimg){height:100%;object-fit:cover;overflow:clip}
@@ -370,12 +354,12 @@ body.cpo{overflow:hidden}
 .grab::before{content:"";width:40px;height:3px;background:var(--line-2)}
 .lpi{flex:1}
 .lpi h2{margin:0;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
-.lpi p{margin:6px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);overflow-wrap:anywhere}
+.lpi p{margin:6px 0 0;font:500 12.5px/1.4 var(--sans);color:var(--text-3);overflow-wrap:anywhere}
 .lpx{padding:0;font-size:16px}
 .lpb{margin-top:12px}
 .lpb iframe{display:block;width:100%;height:clamp(152px,42vh,352px);border:0;background:transparent}
 .lpf{padding:18px;border:1px solid var(--line-2);color:var(--text-2);font-size:15px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.lpf .lps{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);text-decoration:underline;text-underline-offset:3px;padding:8px 0;margin:-8px 0}
+.lpf .lps{font:600 12.5px/1 var(--sans);color:var(--text-3);text-decoration:underline;text-underline-offset:3px;padding:8px 0;margin:-8px 0}
 .lpf .lps:hover{color:var(--text)}
 .lpb iframe.dz{height:clamp(152px,42vh,300px)}
 .lpa{margin-top:12px;display:flex;gap:8px}
@@ -390,32 +374,46 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
  .lpb iframe.dz{height:300px}
 }
 
-/* Forside: små registre med mono-overskrift */
+/* Forside */
 .sec{margin-top:40px}
-.sec:first-child{margin-top:18px}
-.sech{display:flex;align-items:flex-end;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-.sech h2{margin:0;font:700 13px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.sech h2 small{display:block;margin-top:5px;font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--text-3)}
-.see{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--text);font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.sec.first{margin-top:0}
+.sech{display:flex;align-items:flex-end;gap:4px 20px;padding-bottom:12px}
+.sech h2{margin:0 auto 0 0;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.sech h2 small{display:block;margin-top:6px;font-size:15px;font-weight:400;line-height:1.35;letter-spacing:0;color:var(--text-2)}
+.sec .ev{border-top:1px solid var(--line-2)}
+.more1.ev{border-top:0}
+.see{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--text);font:600 14px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.see{position:relative;flex:none}.see .sr{left:0}
 .see:hover{text-decoration-thickness:2px}
 .none{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
 .none .see{white-space:normal;text-align:start}
 .cards{list-style:none;margin:0;padding:0}
-/* Spillestedets billede. Gråtone i registerstilen, farve ved hover; på touch altid farve */
-.hero{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#111;border:1px solid var(--line)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .3s,transform .5s}
-.card:hover .hero img,.card:focus-within .hero img,.tile:hover .hero img,.tile:focus-within .hero img{filter:none;transform:scale(1.03)}
-@media(hover:none){.hero img{filter:saturate(1.05)}}
+/* Billede. Bag det (og i stedet for det, når der intet er) ligger en trykt plakat: navnet sat i linjer på genrens farve */
+.hero{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--pc);color:#000;border:1px solid var(--line)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover .hero img,.tile:focus-within .hero img{transform:scale(1.03)}
 .hero img.bad{display:none}
-.card .hero{margin:-18px -18px 10px;border:0;border-bottom:1px solid var(--line)}
+.pst{display:block;width:100%;height:100%;font-family:var(--sans);font-weight:900;fill:currentColor}
+.hero .pst{position:absolute;inset:0;padding:44px 12px 12px}
+/* Hver anden plakat er trykt omvendt, så en aften med ens genre ikke bliver én flade */
+.hero.neg{background:#000;color:var(--pc)}
 /* Billedvisning: plakatvæg */
-.tiles{list-style:none;margin:14px 0 0;border-top:1px solid var(--rule);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-left:1px solid var(--line)}
-.sec .tiles{margin-top:0;border-top:0}
+.tiles{list-style:none;margin:14px 0 0;border-top:1px solid var(--line);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-left:1px solid var(--line)}
+.sec .tiles{margin-top:0}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:0 0 13px;background:var(--bg);min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tile .hero{border:0;border-bottom:1px solid var(--line)}
-.card .hero:has(img.bad){display:none}
-.hero.none{display:grid;place-items:center;color:var(--gc,var(--text-3));font:800 clamp(44px,9vw,72px)/1 var(--mono);text-transform:uppercase;background:repeating-linear-gradient(135deg,#0b0b0b 0 10px,#000 10px 20px)}
-.tile .tdate{position:absolute;left:0;top:0;z-index:1;padding:6px 9px 5px;background:var(--bg);font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tile.np .hero{flex:1 1 auto;aspect-ratio:auto;min-height:220px}
+.tile.np h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tile.np:has(h3 button:focus-visible){outline:2px solid var(--signal);outline-offset:-2px}
+/* Er der kun én koncert den dag, ligger kortet ned, så dagen ikke står halvtom */
+.day .tile:only-child{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:6px 0;min-height:204px;padding:0}
+.day .tile:only-child .hero{grid-area:1/1/4/2;min-height:0;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+.day .tile:only-child>:not(.hero,.tdate,.btn){grid-column:2}
+.day .tile:only-child h3{margin-top:14px;margin-right:48px}
+.day .tile:only-child.np .tv{margin-top:14px;margin-right:48px}
+.day .tile:only-child h3{grid-row:1}.day .tile:only-child .tv{grid-row:2}.day .tile:only-child.np .tv{grid-row:1}
+.day .tile:only-child .tp{grid-row:3;align-self:end;margin-bottom:12px}
+.tile .tdate{position:absolute;left:0;top:0;z-index:1;padding:6px 9px 5px;background:var(--bg);font:700 14px/1 var(--sans)}
 .tile .tdate small{font-weight:500;color:var(--text-3)}
 .tile h3{margin:4px 12px 0;font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 h3 button[data-open]{all:unset;cursor:pointer;overflow-wrap:anywhere}
@@ -424,38 +422,50 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .tile .mo{position:absolute;right:0;bottom:0;border:0;background:none}
 .tile .mo:hover,.tile .mo[aria-expanded=true]{background:var(--inv);color:var(--on-inv)}
 .tile .tv{margin:0 12px;font-size:13.5px;color:var(--text-2);overflow-wrap:anywhere}
-.tile .tp{margin:auto 48px 0 12px;min-height:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 12.5px/1.3 var(--mono);text-transform:uppercase}
+.tile .tp{margin:auto 48px 0 12px;min-height:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 14.5px/1.3 var(--sans)}
 .tile .tp.unk{color:var(--text-3);font-weight:500}
 .tile.out h3{text-decoration:line-through;color:var(--text-3)}
-/* I aften: redaktionelle kort med store navne, adskilt af streger i stedet for flader */
-.cards.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--rule)}
-.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 10px;background:var(--bg);scroll-margin-top:84px}
-/* Kunstnerbillede fra Deezer: kvadratisk, gråtone, farve ved hover/fokus. Uden billede: tom ramme med forbogstav */
-.ph{position:relative;flex:none;display:grid;place-items:center;width:var(--ps,88px);height:var(--ps,88px);border:1px solid var(--line-2);background:var(--bg);color:var(--text-3);font:700 calc(var(--ps,88px)*.36)/1 var(--mono);text-transform:uppercase;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .25s}
-.ph img.bad{display:none}
-.card:hover .ph img,.card:focus-within .ph img,.r:hover .ph img,.r:focus-within .ph img{filter:none}
-.card .ph{margin-bottom:6px}
-.a.wp{display:flex;align-items:center;gap:12px}
-.a.wp .ph{--ps:44px;border-color:var(--ln);background:transparent;color:var(--fg3)}
-.card .when{margin:0;padding-inline-end:40px;font:700 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.card .when small{font-weight:500;color:var(--text-3)}
-.card h3{margin:6px 0 0;padding-inline-end:8px;font-size:clamp(28px,3.1vw,38px);font-weight:800;line-height:1;letter-spacing:-.04em;overflow-wrap:anywhere}
-.card .vn{margin:0;font-size:15px;color:var(--text-2);overflow-wrap:anywhere}
-.card .tg{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.card .ft{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.card .cp{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:700 14px/1.3 var(--mono);text-transform:uppercase;font-variant-numeric:tabular-nums}
-.card .cp.unk{color:var(--text-3);font-weight:500}
-.card .x{justify-content:flex-start}
-.card .ft{gap:10px}
-.card{padding-bottom:18px}
-.card .x .btn+.btn{margin-inline-start:-1px}
-.card .x .fav{position:absolute;top:6px;right:6px}
-.card .x [data-lyt],.card .x .tix,.card .x .mo{border-color:var(--line-2)}
+/* Forsidens hovednavn: billede og plakat side om side; uden billede fylder plakaten det hele */
+.cards.big{margin-top:14px}
+.lead{position:relative;overflow:clip;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--pc);color:#000;scroll-margin-top:16px;--fg:#000;--fg2:#000;--fg3:#000;--ln:#000}
+.lead .hero{aspect-ratio:auto;min-height:440px;border:0}
+.lead .hero .pst{display:none}
+.lt1{display:flex;flex-direction:column;padding:22px 24px 24px}
+.lead .when{margin:0;padding-inline-end:48px;font-size:20px;font-weight:700;line-height:1.2}
+.lead h3{margin:20px 0}
+.lead h3 button{display:block;width:100%}
+.lead h3 button:focus-visible{outline-color:#000}
+.lead h3 .pst{height:auto}
+.lead .pn{display:none}
+.lead .vn{margin:auto 0 0;font-size:19px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.lead .cp{margin:4px 0 0;font-size:19px;line-height:1.3}
+.lead .ds{margin-top:10px}
+.lead .x{justify-content:flex-start;margin:18px 0 0}
+.lead .x .btn{min-height:48px;padding:0 18px;border-color:#000;color:#000;font-size:16px;font-weight:700}
+.lead .x .btn+.btn{margin-inline-start:-1px}
+.lead .x .btn:hover,.lead .x .tix{background:#000;color:#fff}
+.lead .x .tix:hover{background:#fff;color:#000}
+.lead .x .fav{position:absolute;top:10px;right:10px;padding:0;border-color:transparent}
+.lead .x .mo{padding:0}
+.lead .btn:focus-visible,.lead .dch:focus-visible{outline-color:#000;outline-offset:3px}
+.lead .dch[aria-pressed=true]{color:#fff}
+.lead.np{grid-template-columns:minmax(0,1fr)}
+.lead.np .hero{display:none}
+.lead.np .pn{display:block}.lead.np .pw{display:none}
+@media(max-width:767px){
+ .lead,.lead.np{display:block;margin-inline:calc(-1*max(4vw,16px))}
+ .lead .hero{min-height:0;aspect-ratio:16/10}
+ .lead:not(.np) .x .fav{top:0;right:0;background:var(--pc)}
+ .lt1{padding:16px max(4vw,16px) 20px}
+ .lead h3{margin:14px 0 16px}
+ .lead.np .pw{display:block}.lead.np .pn{display:none}
+}
+.more1{margin-top:0}
+.nx{display:flex;justify-content:flex-end}
 /* Datoer i et samlet kort: hver dato kan vælges */
-.ds{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin:2px 0 -4px -2px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.ds{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin:2px 0 -4px -2px;font:500 12.5px/1 var(--sans);color:var(--fg3)}
 .ds>span{margin-inline-end:4px}
-.dch{position:relative;isolation:isolate;min-height:44px;min-width:44px;padding:0 10px;border:0;background:transparent;color:var(--fg2);font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.dch{position:relative;isolation:isolate;min-height:44px;min-width:44px;padding:0 10px;border:0;background:transparent;color:var(--fg2);font:600 12.5px/1 var(--sans);white-space:nowrap}
 .dch::before{content:"";position:absolute;z-index:-1;inset:9px 0;border:1px solid var(--ln)}
 .dch:hover::before{border-color:var(--fg)}
 .dch[aria-pressed=true]{color:var(--on-inv)}
@@ -466,7 +476,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .allp{margin-top:56px}
 .allb{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;width:100%;min-height:64px;padding:20px 8px;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:none;text-align:start;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .allb u{text-decoration-thickness:2px;text-underline-offset:5px}
-.allb small{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.allb small{letter-spacing:0;font:500 14px/1 var(--sans);color:var(--text-3)}
 .allb:hover{background:var(--inv);color:var(--on-inv)}
 .allb:hover small{color:var(--on-inv)}
 .allb:focus-visible{outline-offset:-3px}
@@ -474,15 +484,15 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .sec[aria-labelledby=h-deals] .bd.deal{display:none}
 /* Footer */
 /* Plads under teksten, så den faste Til toppen-knap (48px + 16px luft) aldrig dækker stregen eller teksten */
-.foot{border-top:1px solid var(--rule);padding-block:16px calc(96px + env(safe-area-inset-bottom));font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.foot{border-top:1px solid var(--rule);padding-block:16px calc(96px + env(safe-area-inset-bottom));font:500 12.5px/1.5 var(--sans);color:var(--text-3)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
 
 /* Mellembred og smal: hver koncert på to linjer (tid + kunstner; sted · genre · pris), ingen vandret scroll */
 @media(max-width:1079px){
  .colh{display:none}
  .colh+.day .dh{border-top:1px solid var(--rule)}
- .r{grid-template-columns:54px minmax(0,1fr) auto;grid-template-areas:"d a x" "d m m";gap:3px 12px;align-items:start;min-height:0;padding:10px 4px}
- .m{grid-area:m;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+ .r{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"d a x" "d m m";gap:8px 16px;align-items:start;min-height:0;padding:18px 4px}
+ .m{grid-area:m;display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}
  .v{font-size:13.5px}
  .p{text-align:start;font-size:12.5px}
  .p small{display:none}
@@ -493,55 +503,48 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  /* Lyt bliver som ikon på rækken, så man kan lytte med ét tryk */
  .r .x [data-lyt] .lt{display:none}
  .r .x .btn[data-lyt]{padding:0}
- /* Kortets knaprække må ikke trække sig op over prisen */
- .card .x{margin:0}
  .dsw{grid-column:2/-1}
 }
-/* Telefon: dato og knapper på én linje øverst, så kunstnernavnet får hele bredden */
+/* Telefon: tid, navn og to knapper på samme linje. Lyt ligger i ⋯ og på koncertsiden, så listen kan overskues */
 @media(max-width:600px){
- .r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d x" "a a" "m m";gap:4px 8px;padding:10px 2px 14px}
- .dt{align-self:center;padding-top:0}
- .dt b{display:inline;margin-inline-end:6px;font-size:12px}
- .dt.tm b{font-size:14px}
- .x{margin:-8px -8px -8px 0}
+ .r{grid-template-columns:62px minmax(0,1fr) auto;gap:8px 10px;padding:18px 0}
+ .r .x .btn[data-lyt]{display:none}
+ .r .x .btn{min-width:40px}
+ .x{margin:-10px -8px -10px 0}
  .a h3{font-size:17px;line-height:1.22}
- .m{margin-top:2px}
- .dsw{grid-column:1/-1}
+ .m{gap:7px 12px}
 }
 @media(max-width:480px){
  .more-btn{padding:0 14px}
  .dnum{font-size:38px}
- .a h3{font-size:16px}
  .sec{margin-top:40px}
- .card{padding:16px 16px 8px}
- .card .ph{--ps:72px}
  input[type=search]{padding-right:12px;font-size:15px}
  .kh{display:none}
- .sech{flex-wrap:nowrap;align-items:flex-start}
- .sech h2{min-width:0}
- .sech .see{flex:none;min-height:0;padding-top:2px}
+ .sech{gap:4px 14px}
  .tiles{grid-template-columns:1fr 1fr}
  .tile h3{font-size:15.5px;margin-inline:10px}
  .tile .tv{margin-inline:10px}
  .tile .tp{margin-left:10px;margin-right:44px}
  .tile .tp .gt{display:none}
- .card .hero{margin:-16px -16px 10px}
- /* Rækkebilleder fylder for meget ved siden af tre knapper: navnet går forud */
- .a.wp .ph{display:none}
- .a.wp .ph{--ps:40px}
+ .tile.np .hero{min-height:170px}
+ /* Ulige antal: dagens sidste kort fylder rækken ud */
+ .day .tile:last-child:nth-child(odd){grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:6px 0;min-height:136px;padding:0}
+ .day .tile:last-child:nth-child(odd) .hero{grid-area:1/1/4/2;min-height:0;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+ .day .tile:last-child:nth-child(odd)>:not(.hero,.tdate,.btn){grid-column:2}
+ .day .tile:last-child:nth-child(odd) h3{margin-top:14px;margin-right:48px}
+ .day .tile:last-child:nth-child(odd).np .tv{margin-top:14px;margin-right:48px}
+ .day .tile:last-child:nth-child(odd) h3{grid-row:1}.day .tile:last-child:nth-child(odd) .tv{grid-row:2}.day .tile:last-child:nth-child(odd).np .tv{grid-row:1}
+.day .tile:last-child:nth-child(odd) .tp{grid-row:3;align-self:end;margin-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="mq" id="mq" role="region" aria-label="I aften" hidden><span class="mql" aria-hidden="true">I aften</span><div class="mqv"><div class="mqt" id="mqt"></div></div></div>
 <header>
  <div class="wrap">
   <div class="bar">
-   <h1 id="top" tabindex="-1">KBH<span class="sl">/</span>LIVE<span class="sub">/ Koncerter i København</span></h1>
+   <h1 id="top" tabindex="-1">KBH<span class="sl">/</span>LIVE<span class="sr"> – koncerter i København</span></h1>
    <p class="sum" id="sum"></p>
-  </div>
-  <div class="ctlw">
   <div class="ctl" role="search">
    <div class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -552,6 +555,8 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
    </div>
    <button class="more-btn" id="mb" type="button" aria-expanded="false" aria-controls="more"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">Filtre</span><span class="sr" id="mbn"></span><b id="mbc" aria-hidden="true"></b></button>
   </div>
+  </div>
+  <div>
   <div class="tabs" id="tabs" role="toolbar" aria-label="Vælg visning"></div>
   <div class="scrim" id="ps" hidden></div>
   <section class="panel" id="more" aria-labelledby="moreh" tabindex="-1" hidden>
@@ -561,6 +566,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
      <div class="fs" role="group" aria-labelledby="fh-g"><h3 id="fh-g">Genre <small>vælg gerne flere</small></h3><div class="pls" id="fg"></div></div>
      <div class="fs" role="group" aria-labelledby="fh-p"><h3 id="fh-p">Pris</h3><div class="pls" id="fp"></div></div>
      <div class="fs" role="group" aria-labelledby="fh-a"><h3 id="fh-a">Bydel <small>vælg gerne flere</small></h3><div class="pls" id="fa"></div></div>
+     <div class="fs" role="group" aria-labelledby="fh-v"><h3 id="fh-v">Spillested <small>vælg gerne flere</small></h3><div class="pls" id="fv"></div><button class="see" id="fvm" type="button" aria-expanded="false" aria-controls="fv"></button></div>
     </div>
     <div class="pc">
      <div class="fs" role="group" aria-labelledby="fh-m"><h3 id="fh-m">Hvornår</h3>
@@ -570,7 +576,6 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
        <div class="days" id="days"></div>
        <div class="pls" id="fm"></div>
       </div></div>
-     <div class="fs"><h3><label for="v">Spillested</label></h3><select id="v"></select></div>
      <div class="fs" role="group" aria-labelledby="fh-h"><h3 id="fh-h">Skjul</h3>
       <div class="chks" id="fh"><label class="chk"><input type="checkbox" data-hide="hideSold">Udsolgte</label><label class="chk"><input type="checkbox" data-hide="noKids">Børnekoncerter</label><label class="chk"><input type="checkbox" data-hide="noChurch">Koncerter i kirker</label><label class="chk"><input type="checkbox" data-hide="noOther">Uden genre</label></div></div>
     </div>
@@ -630,7 +635,7 @@ function matches(e, state, today, favs) {
   if (q && !(e.artist + ' ' + e.venue + ' ' + e.genre).toLowerCase().includes(q)) return false;
   if (s.month && !e.date.startsWith(s.month)) return false;
   if (s.genres && s.genres.length && !s.genres.includes(e.genre)) return false;
-  if (s.venue && e.venue.split(' – ')[0] !== s.venue) return false;
+  if (s.venues && s.venues.length && !s.venues.includes(e.venue.split(' – ')[0])) return false;
   if (s.areas && s.areas.length && !s.areas.includes(e.area)) return false;
   if (s.maxPrice === '0' && !(e.price_min === 0 && !e.price_max)) return false;
   if (s.maxPrice && s.maxPrice !== '0' && !(e.price_min != null && e.price_min <= +s.maxPrice)) return false;
@@ -703,8 +708,8 @@ function facetCounts(events, state, key, get, today, favs) {
 
 // Antal aktive filtre i filterpanelet. Fanerne (I aften, Billige bud ...), søgning og sortering tæller ikke.
 function filterCount(s) {
-  return (s.genres || []).length + (s.areas || []).length +
-    [s.venue, s.month, s.day, s.maxPrice, s.hideSold, s.noKids, s.noChurch, s.noOther].filter(Boolean).length;
+  return (s.genres || []).length + (s.areas || []).length + (s.venues || []).length +
+    [s.month, s.day, s.maxPrice, s.hideSold, s.noKids, s.noChurch, s.noOther].filter(Boolean).length;
 }
 
 // Gemte filtre ("Husk mine valg"). Ugyldigt indhold giver null; ukendte felter ignoreres.
@@ -841,6 +846,48 @@ function samePriceText(text, priceMin) {
   return /^\d+$/.test(t) && +t === priceMin;
 }
 
+// Det, pristeksten siger ud over selve prisen: "340 kr. inkl. gebyr" ved 340 kr. bliver "inkl. gebyr". Intet nyt giver ''.
+function priceNote(text, priceMin) {
+  if (!text || samePriceText(text, priceMin)) return '';
+  const m = /^\s*(\d[\d.]*)\s*(?:kr\.?|dkk)\s*,?\s*((?:inkl|ekskl|\+).*)$/i.exec(text);
+  return m && +m[1].replace(/\./g, '') === priceMin ? m[2].trim() : text;
+}
+
+// Navnet sat som en koncertplakat: linjer, der hver fylder bredden 100, i en højde på højst maxH.
+// Bredderne er anslået (fed Archivo, versaler); siden retter dem til med textLength. wdth er skriftens breddeakse (62-125).
+function posterLines(name, maxH) {
+  const CAP = 0.72, GAP = 3, NARROW = 0.68, WIDE = 1.2, MAX_WORDS = 14;
+  const cw = (c) => (/[IÍ1.,:;'’!|]/.test(c) ? 0.36 : /[MW]/.test(c) ? 0.95 : /[&@%Æ]/.test(c) ? 0.88 : /[EFLJTZ/()"“”–-]/.test(c) ? 0.6 : c === ' ' ? 0.24 : 0.7);
+  const em = (s) => [...s].reduce((a, c) => a + cw(c), 0);
+  const tall = (s) => (/[ÅÄÖÜÉÈÊÁÀÂÍÓÒÔÚÑÇŠŽÃÕ]/.test(s) ? 0.2 : 0);
+  let words = String(name || '').toUpperCase().split(/\s+/).filter(Boolean);
+  if (words.length > MAX_WORDS) { words = words.slice(0, MAX_WORDS); words[MAX_WORDS - 1] += '…'; }
+  // Tegn som + og & må ikke stå alene på en linje: de følger ordet før
+  words = words.reduce((a, w) => { if (a.length && /^[^\p{L}\p{N}]+$/u.test(w)) a[a.length - 1] += ' ' + w; else a.push(w); return a; }, []);
+  if (!words.length) words = ['?'];
+  const wrap = (lim) => { const L = []; for (const w of words) { const c = L.length ? L[L.length - 1] + ' ' + w : ''; if (c && em(c) <= lim) L[L.length - 1] = c; else L.push(w); } return L; };
+  let top = null;
+  const seen = new Set();
+  // Hver mulig linjebredde giver én ombrydning; den, der dækker mest af plakaten, vinder
+  const full = em(words.join(' ')), least = Math.max(...words.map(em));
+  for (let i = 0; i <= 40; i++) {
+    const L = wrap(least + ((full - least) * i) / 40 + 1e-6);
+    if (seen.has(L.length)) continue;
+    seen.add(L.length);
+    const w = L.map(em), min = 100 / Math.max(...w), b = w.map((x) => Math.min(100 / x, min * 1.9));
+    const room = maxH - GAP * (L.length - 1);
+    if (room <= 0) continue;
+    const k = Math.min(room / b.reduce((a, x, j) => a + x * (CAP + tall(L[j])), 0), 1 / NARROW), f = Math.min(WIDE, Math.max(NARROW, 1 / k));
+    const len = w.map((x, j) => Math.min(100, x * b[j] * k * f));
+    const cover = b.reduce((a, x, j) => a + x * k * CAP * len[j], 0);
+    if (!top || cover > top.cover) top = { cover, L, sizes: b.map((x) => x * k), len, f };
+  }
+  const r = (x) => Math.round(x * 100) / 100;
+  let y = 0;
+  const lines = top.L.map((t, j) => { y += top.sizes[j] * (CAP + tall(t)) + (j ? GAP : 0); return { t, size: r(top.sizes[j]), y: r(y), len: r(top.len[j]), wdth: Math.round(top.f < 1 ? 100 - ((1 - top.f) / (1 - NARROW)) * 38 : 100 + ((top.f - 1) / (WIDE - 1)) * 25) }; });
+  return { h: r(y + 0.6), lines };
+}
+
 // ---- Overblik: Min smag, udvalgsscore, gentagelser og forsidens sektioner ----
 
 // Min smag: foretrukne genrer og tre fravalg. Gemmes som JSON i localStorage.
@@ -961,7 +1008,7 @@ function pickSections(events, today, taste, newIdSet, now) {
   const fr = newIdSet && newIdSet.size ? vis.filter((e) => newIdSet.has(e.id)) : [];
   const tonight = pick(tn, 3, 0, (e) => notStarted(e) && !e.sold_out);
   return {
-    tonight, week: pick(wk, 8, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null,
+    tonight, week: pick(wk, 9, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null,
     all: { total: vis.length }, hidden: events.filter((e) => e.date >= today).length - vis.length,
   };
 }
@@ -989,56 +1036,10 @@ function similar(events, e, today, max) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, facetCounts, filterCount, parsePrefs, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, firstOpen, pickSections, similar };
+if (typeof module !== 'undefined') module.exports = { upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, facetCounts, filterCount, parsePrefs, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, priceNote, posterLines, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, firstOpen, pickSections, similar };
 
 {
 let D=[
-{
-"artist": "Jul i Ramasjang – En musikalsk julefortælling",
-"venue": "DR Koncerthuset – Koncertsalen",
-"date": "2026-12-22",
-"time": "12:00",
-"price_min": null,
-"price_max": null,
-"price_text": null,
-"genre": "børn",
-"sold_out": false,
-"url": "https://www.drkoncerthuset.dk/kalender/2026/jul-i-ramasjang/jul-i-ramasjang-en-musikalsk-julefortaelling-2/",
-"id": "3caaa5bf46",
-"q": "Jul i Ramasjang",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Amager",
-"seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/1ecl2mxe/event_33732.jpg?mode=crop&width=1200&height=630&quality=80"
-},
-{
-"artist": "Jul i Ramasjang – En musikalsk julefortælling",
-"venue": "DR Koncerthuset – Koncertsalen",
-"date": "2026-12-22",
-"time": "16:00",
-"price_min": null,
-"price_max": null,
-"price_text": null,
-"genre": "børn",
-"sold_out": false,
-"url": "https://www.drkoncerthuset.dk/kalender/2026/jul-i-ramasjang/jul-i-ramasjang-en-musikalsk-julefortaelling-3/",
-"id": "e6f1f8c043",
-"q": "Jul i Ramasjang",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Amager",
-"seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/1ecl2mxe/event_33732.jpg?mode=crop&width=1200&height=630&quality=80"
-},
 {
 "artist": "ZIDIDADA",
 "venue": "Mojo Blues Bar",
@@ -3108,29 +3109,6 @@ let D=[
 "area": "Indre By",
 "seen": "2026-12-01",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/0901-ditlev-og-skiholdet.png"
-},
-{
-"artist": "Kamelen",
-"venue": "VEGA – Lille Vega",
-"date": "2027-01-09",
-"time": "21:00",
-"price_min": 305,
-"price_max": 305,
-"price_text": "305 kr. inkl. gebyr",
-"genre": "hiphop",
-"sold_out": false,
-"url": "https://vega.dk/event/kamelen-2027-01-09",
-"id": "53280c3e49",
-"q": "Kamelen",
-"listeners": 366,
-"fans": 366,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 8834312,
-"area": "Vesterbro",
-"seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_Kamelen_2027-1200x630.jpg"
 },
 {
 "artist": "Martin Schack – Tough Tenors",
@@ -6211,6 +6189,29 @@ let D=[
 "spotify_id": null,
 "deezer_id": 152385282,
 "area": "Indre By",
+"seen": "2026-12-01",
+"img": null
+},
+{
+"artist": "Balloh & Ajay7",
+"venue": "Råhuset",
+"date": "2027-01-28",
+"time": "19:30",
+"price_min": 100,
+"price_max": 120,
+"price_text": "Forsalg 100 kr. Dørsalg 120 kr.",
+"genre": "hiphop",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/balloh-ajay7",
+"id": "5384509675",
+"q": "Balloh & Ajay7",
+"listeners": 7,
+"fans": 7,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Vesterbro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -10723,7 +10724,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Vinterjazz: Causa Sui",
+"artist": "Vinterjazz: Causa Sui // Few Tickets Left",
 "venue": "Stengade",
 "date": "2027-02-13",
 "time": "20:00",
@@ -10733,8 +10734,8 @@ let D=[
 "genre": "rock",
 "sold_out": false,
 "url": "https://www.stengade.dk/show/2027/2/13/vinterjazz-causa-sui",
-"id": "90fe5bd08c",
-"q": "Vinterjazz: Causa Sui",
+"id": "578d727aa2",
+"q": "Vinterjazz: Causa Sui // Few Tickets Left",
 "listeners": null,
 "fans": null,
 "pic": null,
@@ -10742,7 +10743,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "2026-12-22",
 "img": null
 },
 {
@@ -19555,7 +19556,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="22. december 2026 kl. 13:53";
+const SNAP="22. december 2026 kl. 19:12";
 const START="2026-12-22",END="2027-03-23";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19569,6 +19570,7 @@ const kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
 const vb=e=>e.venue.split(' – ')[0];
 const free=e=>e.price_min===0&&!e.price_max;
 const ptxt=e=>free(e)?'Gratis':e.price_min!=null?(e.price_max&&e.price_max>e.price_min?'fra '+kr(e.price_min):kr(e.price_min)):'Pris kan ikke hentes';
+const pnote=e=>{const n=free(e)||e.price_text===ptxt(e)?'':priceNote(e.price_text,e.price_min);return n?`<small>${esc(n)}</small>`:''};
 const longd=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+'. '+MO[d.getMonth()]};
 // "I dag" regnes i København, uanset enhedens tidszone
 const TODAY=cphToday(new Date());
@@ -19583,7 +19585,8 @@ const CALI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 // Genrefarver til tags (kant og tekst, ingen fyld). Alle har kontrast ≥ 4,5:1 mod sort.
 const GCOL={jazz:'#4fd1c5',rock:'#ff8a3d',hiphop:'#c58bff',pop:'#ff7ab6',elektronisk:'#6aa8ff',klassisk:'#e8d28a',folk:'#a3d977',blues:'#7fb2ff',metal:'#ff5c5c','soul/funk':'#ffb84d','børn':'#f5f5f5',verdensmusik:'#5fe0a0',andet:'#9a9a9a'};
 const gcol=g=>GCOL[g]||GCOL.andet;
-const gtag=g=>g?`<span class="gt" style="--gc:${gcol(g)}">${esc(g)}</span>`:'';
+// "andet" siger intet og vises ikke
+const gtag=g=>g&&g!=='andet'?`<span class="gt" style="--gc:${gcol(g)}">${esc(cap(g))}</span>`:'';
 const ARR='<span aria-hidden="true">↗</span>';
 const PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 
@@ -19594,16 +19597,15 @@ const gc={};for(const e of D)if(e.genre)gc[e.genre]=(gc[e.genre]||0)+1;
 const genres=Object.keys(gc).sort((a,b)=>(a==='andet')-(b==='andet')||gc[b]-gc[a]||a.localeCompare(b,'da'));
 const MONTHS=[];for(let d=new Date(pd(FROM).getFullYear(),pd(FROM).getMonth(),1);iso(d)<=END;d.setMonth(d.getMonth()+1))MONTHS.push(iso(d).slice(0,7));
 const mname=k=>{const[y,m]=k.split('-').map(Number);return cap(MO[m-1])+' '+y};
-const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
 // Bydele i fast rækkefølge; kun dem, der har koncerter
 const AREAS=['Indre By','Nørrebro','Vesterbro','Østerbro','Amager','Frederiksberg','Nordvest','Brønshøj','Refshaleøen'];
 const areaSet=new Set(D.map(e=>e.area).filter(Boolean));
 const areas=[...AREAS.filter(a=>areaSet.has(a)),...[...areaSet].filter(a=>!AREAS.includes(a)&&a!=='Andet').sort((a,b)=>a.localeCompare(b,'da')),...(areaSet.has('Andet')?['Andet']:[])];
-$('sum').textContent=WD[pd(TODAY).getDay()].slice(0,3)+' '+TODAY.slice(8,10)+'.'+TODAY.slice(5,7)+' · '+D.length+' koncerter';
+$('sum').textContent=cap(longd(TODAY));
 $('snap').textContent='Opdateret '+SNAP;$('copy').textContent='KBH/LIVE © '+TODAY.slice(0,4);
 
 // Fanen (view) bestemmer, hvad man ser; de øvrige felter er filtre, der snævrer ind i alle faner.
-const st={view:'home',time:'',deals:false,favs:false,ann:false,q:'',genres:[],areas:[],venue:'',month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false};
+const st={view:'home',time:'',deals:false,favs:false,ann:false,q:'',genres:[],areas:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false};
 const favs=new Set();
 const KNOWN=new Set(D.map(e=>e.id));
 const FKEY='koncert-favs';
@@ -19657,6 +19659,14 @@ const PRICES=[['','Alle priser'],['0','Gratis'],['150','Op til 150 kr.'],['250',
 const pill=(k,v,l,o={})=>`<button class="pl" type="button" data-f="${k}" data-v="${esc(v)}" aria-pressed="false">${o.gc?`<i class="sw" style="--gc:${gcol(v)}" aria-hidden="true"></i>`:''}<span>${esc(l)}</span>${o.n?'<small></small>':''}</button>`;
 $('fg').innerHTML=genres.map(g=>pill('genres',g,cap(g),{gc:1,n:1})).join('');
 $('fa').innerHTML=areas.map(a=>pill('areas',a,a==='Andet'?'Andre steder':a,{n:1})).join('');
+// Spillesteder efter antal. De største vises; resten foldes ud. Valgte steder er altid synlige
+const vc={};for(const e of D)vc[vb(e)]=(vc[vb(e)]||0)+1;
+const VTOP=12;let vAll=false;
+venues.sort((a,b)=>vc[b]-vc[a]||a.localeCompare(b,'da'));
+$('fv').innerHTML=venues.map(v=>pill('venues',v,v,{n:1})).join('');
+const syncVenues=()=>{[...$('fv').children].forEach((b,i)=>{b.hidden=!vAll&&i>=VTOP&&!st.venues.includes(b.dataset.v)});
+ $('fvm').hidden=venues.length<=VTOP;$('fvm').setAttribute('aria-expanded',vAll);$('fvm').textContent=vAll?'Vis færre':`Vis alle ${venues.length} spillesteder`};
+$('fvm').addEventListener('click',()=>{vAll=!vAll;syncVenues()});
 $('fp').innerHTML=PRICES.map(([v,l])=>pill('maxPrice',v,l)).join('');
 const isPhone=()=>matchMedia('(max-width:767px)').matches;
 const slide=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:260;
@@ -19683,7 +19693,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&panelOpen()&&(isP
 // Bundarket er modalt: Tab bliver i panelet
 panel.addEventListener('keydown',ev=>{
  if(ev.key!=='Tab'||!isPhone())return;
- const L=[...panel.querySelectorAll('button:not([disabled]),select,input')].filter(x=>x.getClientRects().length),a=document.activeElement;
+ const L=[...panel.querySelectorAll('button:not([disabled]),input')].filter(x=>x.getClientRects().length),a=document.activeElement;
  if(ev.shiftKey&&(a===L[0]||a===panel)){ev.preventDefault();L[L.length-1].focus()}
  else if(!ev.shiftKey&&a===L[L.length-1]){ev.preventDefault();L[0].focus()}
 });
@@ -19698,7 +19708,6 @@ panel.addEventListener('click',ev=>{
  if(k==='month'){st.day='';if(st.time)setView('all',true);}
  filtered();if(k==='month')$('fm').querySelector(`[data-v="${v}"]`)?.focus();
 });
-$('v').addEventListener('change',()=>{st.venue=$('v').value;filtered()});
 $('fh').addEventListener('change',ev=>{st[ev.target.dataset.hide]=ev.target.checked;savePrefs();draw()});
 
 // Husk mine valg: genre, bydel, pris og Skjul gemmes i browseren. Dato, spillested og søgning gør ikke.
@@ -19717,7 +19726,7 @@ function active(){
  for(const g of st.genres)L.push(['genres',g,cap(g)]);
  if(st.maxPrice)L.push(['maxPrice','',PRICES.find(x=>x[0]===st.maxPrice)[1]]);
  for(const a of st.areas)L.push(['areas',a,a==='Andet'?'Andre steder':a]);
- if(st.venue)L.push(['venue','',st.venue]);
+ for(const v of st.venues)L.push(['venues',v,v]);
  if(st.day)L.push(['day','',cap(longd(st.day))]);else if(st.month)L.push(['month','',mname(st.month)]);
  for(const [k,l] of [['hideSold','Uden udsolgte'],['noKids','Uden børnekoncerter'],['noChurch','Uden kirker'],['noOther','Kun med genre']])if(st[k])L.push([k,'',l]);
  return L;
@@ -19732,17 +19741,17 @@ $('act').addEventListener('click',ev=>{
  if(b.dataset.clr!=null)clearFilters();else clearFilter(b.dataset.f,b.dataset.v);
  const L=$('act').children;(L[Math.min(i,L.length-1)]||mb).focus({preventScroll:true});
 });
-const NOF=()=>({genres:[],areas:[],venue:'',month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false});
+const NOF=()=>({genres:[],areas:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false});
 function clearFilters(){Object.assign(st,NOF());calM=0;savePrefs();draw()}
 $('rs').addEventListener('click',clearFilters);
 function syncFilters(total){
- const cnt={genres:facetCounts(D,st,'genres',e=>e.genre,TODAY,view()).by,areas:facetCounts(D,st,'areas',e=>e.area,TODAY,view()).by,venue:facetCounts(D,st,'venue',vb,TODAY,view()).by};
+ const cnt={genres:facetCounts(D,st,'genres',e=>e.genre,TODAY,view()).by,areas:facetCounts(D,st,'areas',e=>e.area,TODAY,view()).by,venues:facetCounts(D,st,'venues',vb,TODAY,view()).by};
  for(const b of panel.querySelectorAll('.pl')){
   const k=b.dataset.f,v=b.dataset.v,on=Array.isArray(st[k])?st[k].includes(v):k==='month'?!st.day&&st.month===v:st[k]===v;
   b.setAttribute('aria-pressed',on);
   if(cnt[k]){const n=cnt[k][v]||0;b.querySelector('small').textContent=n;b.disabled=!n&&!on}
  }
- $('v').innerHTML=opt('','Alle spillesteder')+venues.filter(v=>cnt.venue[v]||v===st.venue).map(v=>opt(v,`${v} (${cnt.venue[v]||0})`)).join('');$('v').value=st.venue;
+ syncVenues();
  for(const i of $('fh').querySelectorAll('input'))i.checked=st[i.dataset.hide];
  const n=filterCount(st);$('mbc').textContent=n||'';$('mbn').textContent=n?`, ${n} aktive`:'';$('rs').disabled=!n;
  $('pgo').textContent=st.view==='home'?'Vis udvalget':total===1?'Vis 1 koncert':`Vis ${total} koncerter`;
@@ -19752,12 +19761,12 @@ function syncFilters(total){
 // Sortering ligger ved listen
 $('srt').addEventListener('click',ev=>{const b=ev.target.closest('[data-sort]');if(b){sort=b.dataset.sort;draw()}});
 function syncSort(on){$('srt').hidden=!on;for(const b of $('srt').children){b.setAttribute('aria-pressed',b.dataset.sort===sort);if(b.dataset.sort==='d')b.textContent=st.ann?'Nyeste':'Dato'}}
-// Liste eller billeder. Indtil man vælger, vises Lige annonceret som billeder og resten som liste; derefter gælder valget overalt
+// Liste eller billeder. Indtil man vælger, vises forsiden og Lige annonceret som billeder og resten som liste; derefter gælder valget overalt
 const LKEY='kbhlive-visning';
 let lay=null;try{const v=localStorage.getItem(LKEY);if(v==='list'||v==='tiles')lay=v}catch(_){}
-const asTiles=()=>lay?lay==='tiles':st.ann;
+const asTiles=()=>lay?lay==='tiles':st.ann||isHome();
 function syncLay(on){$('lay').hidden=!on;for(const b of $('lay').children)b.setAttribute('aria-pressed',(b.dataset.lay==='tiles')===asTiles())}
-$('lay').addEventListener('click',ev=>{const b=ev.target.closest('[data-lay]');if(!b)return;lay=b.dataset.lay;try{localStorage.setItem(LKEY,lay)}catch(_){}draw()});
+$('lay').addEventListener('click',ev=>{const b=ev.target.closest('[data-lay]');if(!b)return;lay=b.dataset.lay;try{localStorage.setItem(LKEY,lay)}catch(_){}draw();b.focus({preventScroll:true})});
 function toResults(){const y=tabs.getBoundingClientRect().top+scrollY-12;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}
 
 // Kalender: én måned ad gangen, uger fra mandag. Pilene bladrer kun; et tryk på en dag eller "Hele måneden" filtrerer.
@@ -19817,97 +19826,89 @@ function past(e){
  const m=t=>+t.slice(0,2)*60+ +t.slice(3,5),t=m(e.time);
  return t>=360&&m(cphClock(new Date()))-t>60;
 }
-function row(e,grouped,g,withPic){
+function row(e,grouped,g){
  g=g||{events:[e]};
  const tm=!!grouped&&e.date===(grouped===true?g.events[0].date:grouped);
  const d=pd(e.date),f=free(e),pr=e.price_min==null?'unk':'';
- const det=e.price_text&&!f&&e.price_text!==ptxt(e)&&!samePriceText(e.price_text,e.price_min)?`<small>${esc(e.price_text)}</small>`:'';
+ const det=pnote(e);
  const dt=tm?`<div class="dt tm">${e.time?`<b>${esc(e.time)}</b>`:'<b class="na" title="Tidspunkt ukendt">–</b><span class="sr">Tidspunkt ukendt</span>'}</div>`
   :`<div class="dt" title="${esc(longd(e.date))}"><b>${d.getDate()} ${MO[d.getMonth()].slice(0,3)}</b>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</div>`;
  const ds=dates(g,e);
- return `<li class="r${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)} data-gr="${grouped===true?g.events[0].date:grouped||''}"${withPic?' data-pic="1"':''}>${dt}`+
-  `<div class="a${withPic?' wp':''}">${withPic?pic(e,44):''}<h3><button class="an" type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${esc(e.artist)}</button>${badges(e)}</h3></div>`+
-  `<div class="m"><div class="v">${esc(e.venue)}</div>${e.genre?`<div class="gn">${gtag(e.genre)}</div>`:''}<div class="p ${pr}"><span class="pv">${esc(ptxt(e))}</span>${det}</div></div>`+
+ return `<li class="r${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)} data-gr="${grouped===true?g.events[0].date:grouped||''}">${dt}`+
+  `<div class="a"><h3><button class="an" type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${esc(e.artist)}</button>${badges(e)}</h3></div>`+
+  `<div class="m"><div class="v">${esc(e.venue)}</div>${gtag(e.genre)?`<div class="gn">${gtag(e.genre)}</div>`:''}<div class="p ${pr}"><span class="pv">${esc(ptxt(e))}</span>${det}</div></div>`+
   acts(e)+(ds?`<div class="dsw">${ds}</div>`:'')+`</li>`;
 }
-// Kunstnerbillede (kun forsiden). Pynt: alt="" og aria-hidden; forbogstavet ses, hvis der intet billede er.
-const PH_INI=e=>(String(e.q||e.artist||'').trim().match(/[\p{L}\p{N}]/u)||[''])[0];
-function pic(e,size){
- const img=e.pic&&/^https:\/\//.test(e.pic)?`<img src="${esc(e.pic)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
- return `<span class="ph" aria-hidden="true">${esc(PH_INI(e))}${img}</span>`;
+// Billeder, der ikke kan hentes, skjules, så plakaten bagved står tilbage
+document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('hero'))t.classList.add('bad')},true);
+// Plakat: navnet sat i linjer, der fylder bredden (posterLines i logic.js). h: højde i forhold til bredden 100.
+const POSTER=new Map();
+function poster(e,h,cls){
+ const key=e.artist+'|'+h;let s=POSTER.get(key);
+ if(!s){const p=posterLines(e.artist,h);
+  s=`viewBox="0 0 100 ${p.h}" preserveAspectRatio="xMinYMin meet" aria-hidden="true">`+p.lines.map(l=>`<text y="${l.y}" font-size="${l.size}" textLength="${l.len}" lengthAdjust="spacingAndGlyphs" style="font-stretch:${l.wdth}%">${esc(l.t)}</text>`).join('')+'</svg>';POSTER.set(key,s)}
+ return `<svg class="pst${cls?' '+cls:''}" `+s;
 }
-// Billeder, der ikke kan hentes, skjules, så rammen med forbogstavet står tilbage
-document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList&&(t.parentNode.classList.contains('ph')||t.parentNode.classList.contains('hero')))t.classList.add('bad')},true);
-// Spillestedets billede (pynt: alt="" og aria-hidden). Uden billede: genrefarvet forbogstav på stribet flade.
-function hero(e,fallback){
- const src=e.img&&/^https:\/\//.test(e.img)?e.img:e.pic&&/^https:\/\//.test(e.pic)?e.pic:''; // ellers Deezer-billedet (kun ved sikkert match)
- // Bogstavet ligger bag billedet, så feltet aldrig står tomt, mens billedet hentes, eller hvis det fejler
- const im=src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
- return im||fallback?`<span class="hero none" aria-hidden="true" style="--gc:${gcol(e.genre||'andet')}">${esc(PH_INI(e))}${im}</span>`:'';
+const pcol=e=>gcol(e.genre||'andet')===GCOL.andet?'#dcdcdc':gcol(e.genre);
+const isUrl=u=>/^https:\/\//.test(u||'');
+const hasImg=e=>isUrl(e.img)||isUrl(e.pic); // spillestedets billede, ellers Deezers (kun ved sikkert match)
+// Pynt: aria-hidden. Plakaten ligger bag billedet, så feltet aldrig står tomt, mens det hentes, eller hvis det fejler
+function hero(e,cls,h){
+ const src=isUrl(e.img)?e.img:isUrl(e.pic)?e.pic:'',neg=!src&&parseInt(e.id.slice(-2),16)%5<2;
+ return `<span class="hero${neg?' neg':''}${cls?' '+cls:''}" aria-hidden="true" style="--pc:${pcol(e)}">${poster(e,h||62)}${src?`<img src="${esc(src)}" alt="" ${cls==='cpi'?'':'loading="lazy" '}decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
 }
 // Plakatkort til billedvisningen: billede, dato og hjerte i hjørnerne, navn, sted og pris. Tryk åbner koncerten.
-function tile(g,e){
+// day: står kortet under en dagsoverskrift, vises kun klokkeslættet
+function tile(g,e,day){
  const d=pd(e.date),n=esc(e.artist),more=g.events.length-1;
- return `<li class="tile${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)}>${hero(e,true)}<span class="tdate">${d.getDate()} ${MO[d.getMonth()].slice(0,3)} <small>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</small></span>`+
+ return `<li class="tile${hasImg(e)?'':' np'}${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)}>${hero(e)}${day===e.date?(e.time?`<span class="tdate">${esc(e.time)}</span>`:''):`<span class="tdate">${d.getDate()}. ${MO[d.getMonth()].slice(0,3)} <small>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</small></span>`}`+
   `<button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit: ${n}">${HEART}</button>`+
   `<h3><button type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${n}</button></h3><p class="tv">${esc(vb(e))}${more?` · +${more} ${more===1?'dato':'datoer'}`:''}</p>`+
   `<p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span>${e.deal&&!st.deals?'<span class="bd deal">Billigt bud</span>':''}${e.sold_out?'<span class="bd out">Udsolgt</span>':''}</p>`+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></li>`;
 }
-// Kort på forsiden ("I aften"): klokkeslæt i mono, stort kunstnernavn, streger i stedet for flader.
-function card(g,e,big){
- const l=dayLabel(e.date,TODAY);
- const dd=pd(e.date),day=e.date===TODAY?'I aften':l.sub?l.main:cap(WD[dd.getDay()].slice(0,3))+' '+dshort(e.date);
- const when=e.date===TODAY?(e.time?esc(e.time):'I aften <small>· tidspunkt ukendt</small>'):esc(day)+(e.time?' · '+esc(e.time):'');
+// Forsidens hovednavn: billede og navnet som plakat
+function card(g,e){
+ const l=dayLabel(e.date,TODAY),day=e.date===TODAY?'I aften':l.main;
  const meta=vb(e)+(e.area&&e.area!=='Andet'?', '+e.area:'');
- return `<li class="card${e.sold_out?' out':''}" ${gattr(g,e)} data-big="${big?1:''}">${big?(e.img?hero(e,false):e.pic?pic(e,88):''):''}<p class="when">${when}</p><h3><button class="an" type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${esc(e.artist)}</button></h3><p class="vn">${esc(meta)}</p>${e.genre?`<p class="tg">${gtag(e.genre)}</p>`:''}${dates(g,e)}`+
-  `<div class="ft"><p class="cp ${e.price_min==null?'unk':''}"><span>${esc(ptxt(e))}</span>${badges(e)}</p>${acts(e)}</div></li>`;
+ return `<li class="card lead${hasImg(e)?'':' np'}${e.sold_out?' out':''}" style="--pc:${pcol(e)}" ${gattr(g,e)}>${hasImg(e)?hero(e):''}<div class="lt1"><p class="when">${esc(day)}${e.time?' kl. '+esc(e.time):''}</p>`+
+  `<h3><button type="button" data-open="${esc(e.id)}" aria-haspopup="dialog" aria-label="${esc(e.artist)}">${poster(e,62,'pw')}${hasImg(e)?'':poster(e,24,'pn')}</button></h3>`+
+  `<p class="vn">${esc(meta)}</p><p class="cp">${esc(ptxt(e))}</p>${dates(g,e)}${acts(e)}</div></li>`;
 }
 // Bedste dato i en gruppe: højeste score, tidligste ved lighed (udsolgte havner bagest)
 const best=g=>g.events.reduce((a,b)=>score(b,null)>score(a,null)?b:a);
 const isHome=()=>shown()==='home'&&!shared;
-// Løbebånd øverst med aftenens udvalg. Gentages, så én halvdel er bredere end skærmen; to ens halvdele giver en sømløs løkke.
-const mq=$('mq'),mqt=$('mqt');let mqKey='';
-function drawMq(items){
- const xs=items.map(best).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
- const key=xs.map(e=>e.id).join();if(key===mqKey)return;mqKey=key;
- mq.hidden=!xs.length;if(!xs.length){mqt.innerHTML='';return}
- const one=(e,rep)=>`<a href="${esc(kHash(e.id))}"${rep?' class="rep" tabindex="-1" aria-hidden="true"':''}><b>${esc(e.time||'I aften')}</b>${esc(e.artist)}<span>${esc(vb(e))}</span></a>`;
- if(xs.length<3){mq.classList.add('st');mqt.innerHTML=`<div class="mqs">${xs.map(e=>one(e,false)).join('')}</div>`;return}
- mq.classList.remove('st');
- const n=Math.max(1,Math.ceil(8/xs.length));
- let a='',b='';for(let i=0;i<n;i++){a+=xs.map(e=>one(e,i>0)).join('');b+=xs.map(e=>one(e,true)).join('')}
- mqt.innerHTML=`<div class="mqs">${a}</div><div class="mqs" aria-hidden="true">${b}</div>`;
- mqt.style.setProperty('--mqd',Math.max(40,n*xs.length*7)+'s');
-}
-// Samme link igen giver ingen hashchange: vis koncerten direkte
-mq.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#k="]');if(a&&location.hash===a.getAttribute('href')){ev.preventDefault();const k=parseKHash(location.hash,KNOWN);if(k)showCp(k,true)}});
 function drawHome(P,S){
- $('count').innerHTML=`Udvalgt fra <b>${P.length}</b> koncerter`;
- const see=(k,n,what)=>n?`<button class="see" type="button" data-see="${k}">Se alle (${n})<span class="sr"> ${what}</span> <span aria-hidden="true">→</span></button>`:'';
+ $('count').innerHTML='';
+ const see=(k,n,what)=>n?`<button class="see" type="button" data-see="${k}">Se alle (${n})<span class="sr"> ${what}</span></button>`:'';
  const sec=(k,title,sub,body,n,what)=>`<section class="sec" aria-labelledby="h-${k}"><div class="sech"><h2 id="h-${k}">${title}${sub?`<small>${sub}</small>`:''}</h2>${see(k,n,what)}</div>${body}</section>`;
  // Udvalget er valgt efter score, men vises i tidsorden, så det læses som et program
  const when=g=>{const e=best(g);return e.date+(e.time||'99')};
  const byWhen=items=>[...items].sort((a,b)=>when(a).localeCompare(when(b)));
- const cards=items=>`<ol class="cards big">${byWhen(items).map(g=>card(reg(g),best(g),true)).join('')}</ol>`;
  const rows=items=>asTiles()?tiles(items.map(reg),best):`<ol class="ev">${items.map(g=>row(best(reg(g)),false,g)).join('')}</ol>`;
- const wEnd=add(pd(TODAY),7);
+ // Hovednavnet: aftenens stærkeste bud. Er der intet tilbage i aften, ugens stærkeste.
+ const T=S.tonight.items,own=T.length>0,led=T[0]||S.week.items[0],week=(own?S.week.items:S.week.items.slice(1)).slice(0,8);
  let h='';
- // Alt i aften er gået i gang: en linje videre til i morgen i stedet for en tom sektion
- if(S.tonight.items.length)h+=sec('tonight','I aften',esc(cap(longd(TODAY))),cards(S.tonight.items),S.tonight.total,'koncerter i aften');
- else if(S.tonight.total)h+=sec('tonight','I aften',esc(cap(longd(TODAY))),`<p class="none"><button class="see" type="button" data-see="tomorrow">Intet mere i aften – se i morgen <span aria-hidden="true">→</span></button></p>`,0,'');
- if(S.week.items.length)h+=sec('week','Denne uge','I morgen til og med '+esc(longd(iso(wEnd)).replace(/^\S+ /,'')),rows(byWhen(S.week.items)),S.week.total,'koncerter de næste 7 dage');
- if(S.deals.items.length)h+=sec('deals','Billige bud','Populære navne til lav pris og billige aftener på små scener',rows(byWhen(S.deals.items)),S.deals.total,'billige bud');
+ if(led){
+  h+=`<section class="sec first" aria-labelledby="h-tonight"><h2 class="sr" id="h-tonight">${own?'I aften':'Næste store navn'}</h2><ol class="cards big">${card(reg(led),best(led))}</ol>`;
+  if(T.length>1)h+=`<ol class="ev more1">${byWhen(T.slice(1)).map(g=>row(best(reg(g)),TODAY,g)).join('')}</ol>`;
+  if(own&&S.tonight.total>T.length)h+=`<div class="nx">${see('tonight',S.tonight.total,'koncerter i aften').replace('Se alle (','Hele aftenen (')}</div>`;
+  h+='</section>';
+ }
+ if(week.length)h+=sec('week','Denne uge','',rows(byWhen(week)),S.week.total,'koncerter de næste 7 dage');
+ if(S.deals.items.length)h+=sec('deals','Billige bud','Kendte navne til lav pris og billige aftener på små scener',rows(byWhen(asTiles()?S.deals.items.slice(0,4):S.deals.items)),S.deals.total,'billige bud');
  if(!h&&!P.length){$('list').innerHTML=emptyHtml();return}
- h+=`<div class="allp"><button class="allb" type="button" data-see="all"><span><span aria-hidden="true">→ </span><u>Hele programmet</u></span><small>${S.all.total} koncerter efter dato</small></button></div>`;
+ h+=`<div class="allp"><button class="allb" type="button" data-see="all"><u>Hele programmet</u><small>${S.all.total} koncerter efter dato</small></button></div>`;
  $('list').innerHTML=h;
+ // Skiftet mellem liste og billeder står ved den første liste, det gælder for
+ const hd=$('list').querySelector('[aria-labelledby=h-week] .sech,[aria-labelledby=h-deals] .sech');if(hd)hd.append($('lay'));else $('lay').hidden=true;
 }
 // Kolonneoverskrift og dagsoverskrift med stort dagstal
 const colh=t=>`<div class="colh" aria-hidden="true"><span>${t}</span><span>Kunstner</span><span>Spillested</span><span>Genre</span><span>Pris</span></div>`;
-const dc=n=>`<span class="dc" title="${n} ${n===1?'koncert':'koncerter'}">${n}<span class="sr"> ${n===1?'koncert':'koncerter'}</span></span>`;
+const dc=n=>`<span class="dc">${n} ${n===1?'koncert':'koncerter'}</span>`;
 function dayHead(k,n){
  const d=pd(k),diff=Math.round((d-pd(TODAY))/864e5),rel=diff===0?'I dag':diff===1?'I morgen':'';
- return `<h2 class="dh"><span class="sr">${rel?rel+', ':''}${esc(longd(k))}</span><span class="dnum" aria-hidden="true">${d.getDate()}</span><span class="dmeta" aria-hidden="true">${rel?`<span class="drel">${rel}</span>`:''}<span>${WD[d.getDay()]} · ${MO[d.getMonth()].slice(0,3)}</span></span>${dc(n)}</h2>`;
+ return `<h2 class="dh"><span class="sr">${rel?rel+', ':''}${esc(longd(k))}</span><span class="dnum" aria-hidden="true">${d.getDate()}</span><span class="dmeta" aria-hidden="true"><b>${cap(WD[d.getDay()])}${rel?`<span class="drel">${rel}</span>`:''}</b><span>${MO[d.getMonth()]}</span></span>${dc(n)}</h2>`;
 }
 // Tomme lister siger, hvad der står i vejen, og tilbyder den vej ud, der hjælper
 function emptyHtml(){
@@ -19918,6 +19919,7 @@ function emptyHtml(){
 }
 function draw(){
  closeKm(false);cal();shareUi();GBY.clear();
+ const cnt=$('count').parentNode;cnt.append($('lay'));cnt.hidden=isHome();
  const F={...st,...viewFlags('all'),day:'',month:''}; // filtrene uden fane og dato: grundlaget for Udvalgt
  const P=D.filter(e=>matches(e,F,TODAY,favs));
  const S=pickSections(P,TODAY,{genres:st.genres,noKids:false,noChurch:false,noOther:false},null,cphClock(new Date()));
@@ -19929,24 +19931,34 @@ function draw(){
  if(!r.length){$('list').innerHTML=emptyHtml();return}
  const gs=groupRepeats(r).map(reg);
  // Lige annonceret: det senest annoncerede først
- if(st.ann&&sort!=='p'){const seen=g=>g.events.reduce((m,e)=>e.seen>m?e.seen:m,'');gs.sort((a,b)=>seen(b).localeCompare(seen(a))||firstOpen(a).date.localeCompare(firstOpen(b).date))}
- if(asTiles()){
-  // Kortet viser første ledige dato, så det er den, der sorteres efter
-  const k=g=>{const e=firstOpen(g);return e.date+(e.time||'99')};
-  if(sort==='d'&&!st.ann)gs.sort((a,b)=>k(a).localeCompare(k(b)));
-  $('list').innerHTML=tiles(gs,firstOpen);return}
- if(sort==='p'||st.ann){$('list').innerHTML=colh('Dato')+`<section class="day"><h2 class="dh"><span class="dmeta"><span class="drel">${sort==='p'?'Billigste':'Nyeste'} først</span></span>${dc(gs.length)}</h2><ol class="ev">${gs.map(g=>row(firstOpen(g),false,g)).join('')}</ol></section>`;return}
- // Et samlet kort står under dagen for sin første dato
- const by=new Map();for(const g of gs){const k=firstOpen(g).date;if(!by.has(k))by.set(k,[]);by.get(k).push(g)}
- $('list').innerHTML=colh('Tid')+[...by].map(([k,xs])=>`<section class="day">${dayHead(k,xs.length)}<ol class="ev">${xs.map(g=>row(firstOpen(g),k,g)).join('')}</ol></section>`).join('');
+ const seenOn=g=>g.events.reduce((m,e)=>e.seen>m?e.seen:m,'');
+ if(st.ann&&sort!=='p'){gs.sort((a,b)=>seenOn(b).localeCompare(seenOn(a))||firstOpen(a).date.localeCompare(firstOpen(b).date))}
+ const T=asTiles(),k=g=>{const e=firstOpen(g);return e.date+(e.time||'99')};
+ // Rækker eller billeder under samme overskrift; day: datoen, som overskriften allerede viser
+ const body=(xs,day)=>T?tiles(xs,firstOpen,day):`<ol class="ev">${xs.map(g=>row(firstOpen(g),day||false,g)).join('')}</ol>`;
+ const text=(s,n)=>`<h2 class="dh"><span class="dtx">${s}</span>${dc(n)}</h2>`;
+ const day=(head,b)=>`<section class="day">${head}${b}</section>`;
+ let h=T?'':colh(sort==='p'||st.ann?'Dato':'Tid');
+ if(sort==='p')h+=day(text('Billigste først',gs.length),body(gs));
+ else if(st.ann){
+  // Lige annonceret deles efter, hvornår koncerten dukkede op
+  const by=Map.groupBy?Map.groupBy(gs,seenOn):gs.reduce((m,g)=>m.set(seenOn(g),[...(m.get(seenOn(g))||[]),g]),new Map());
+  for(const [d,xs] of by)h+=day(text('Annonceret '+(d===TODAY?'i dag':d===iso(add(pd(TODAY),-1))?'i går':esc(longd(d))),xs.length),body(xs));
+ }else{
+  // Et samlet kort står under dagen for sin første ledige dato
+  if(T)gs.sort((a,b)=>k(a).localeCompare(k(b)));
+  const by=new Map();for(const g of gs){const d=firstOpen(g).date;if(!by.has(d))by.set(d,[]);by.get(d).push(g)}
+  for(const [d,xs] of [...by].sort((a,b)=>a[0].localeCompare(b[0])))h+=day(dayHead(d,xs.length),body(xs,d));
+ }
+ $('list').innerHTML=h;
 }
 // Billedvæg: pick vælger den dato, kortet viser
-const tiles=(gs,pick)=>`<ol class="tiles">${gs.map(g=>tile(g,pick(g))).join('')}</ol>`;
+const tiles=(gs,pick,day)=>`<ol class="tiles">${gs.map(g=>tile(g,pick(g),day)).join('')}</ol>`;
 // Tegn et kort eller en række om med en anden valgt dato
 function pickDate(li,id){
  const g=GBY.get(id),e=BYID.get(id);if(!g||!e)return li;
  const t=document.createElement('template');
- t.innerHTML=li.classList.contains('card')?card(g,e,li.dataset.big==='1'):li.classList.contains('tile')?tile(g,e):row(e,li.dataset.gr||false,g,li.dataset.pic==='1');
+ t.innerHTML=li.classList.contains('card')?card(g,e):li.classList.contains('tile')?tile(g,e):row(e,li.dataset.gr||false,g);
  const n=t.content.firstElementChild;li.replaceWith(n);return n;
 }
 function setQ(v){$('q').value=st.q=v;$('qx').hidden=!v}
@@ -20139,7 +20151,7 @@ function addToCal(e){
 // Alle favoritter i én kalenderfil, i datoorden
 function favsToCal(){
  const xs=D.filter(e=>favs.has(e.id));if(!xs.length)return;
- dlIcs('hvad-spiller-favoritter.ics',icsCalendar(xs,icsStamp(new Date())));
+ dlIcs('kbhlive-favoritter.ics',icsCalendar(xs,icsStamp(new Date())));
  say(CHECK+`<span>Kalenderfil med ${xs.length} ${xs.length===1?'koncert':'koncerter'} hentet</span>`);
 }
 function shareK(e){
@@ -20177,10 +20189,10 @@ function player(e){
 function drawCp(e,play){
  const g=groupOf(e),n=esc(e.artist),L=e.artist.length,has=spotifyEmbedUrl(e.spotify_id)||deezerEmbedUrl(e.deezer_id);
  const tix=/^https?:\/\//i.test(e.url||''),unk=e.price_min==null;
- const det=e.price_text&&!free(e)&&e.price_text!==ptxt(e)&&!samePriceText(e.price_text,e.price_min)?`<small>${esc(e.price_text)}</small>`:'';
+ const det=pnote(e);
  const place=e.venue+(e.area&&e.area!=='Andet'?', '+e.area:'');
  const sim=similar(D,e,TODAY,6);
- cpc.innerHTML=`<div class="cpg">${hero(bigImg(e),true).replace('class="hero none"','class="hero none cpi"').replace('loading="lazy"','')}<div class="cpd">`+
+ cpc.innerHTML=`<div class="cpg">${hero(bigImg(e),'cpi',isPhone()?80:110)}<div class="cpd${hasImg(e)?'':' np'}">`+
   `<p class="cpw">${esc(cap(longd(e.date)))}${e.time?' kl. '+esc(e.time):''}<small>${past(e)?'Er gået i gang':inDays(e.date)}</small></p>`+
   `<h2 id="cpt" tabindex="-1"${L>60?' class="xl"':L>26?' class="l"':''}>${n}</h2><p class="cpv">${esc(place)}</p>`+
   `<p class="cpt">${gtag(e.genre)}${badges(e)}</p>${dates(g,e)}`+
@@ -20261,14 +20273,14 @@ cp.addEventListener('click',ev=>{
 document.addEventListener('keydown',ev=>{
  if(!cpOpen()||ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey)return;
  if(ev.key==='Escape'){ev.preventDefault();closeCp()}
- else if((ev.key==='ArrowRight'||ev.key==='ArrowLeft')&&!ev.target.closest('input,select')){ev.preventDefault();stepCp(ev.key==='ArrowRight'?1:-1)}
+ else if((ev.key==='ArrowRight'||ev.key==='ArrowLeft')&&!ev.target.closest('input')){ev.preventDefault();stepCp(ev.key==='ArrowRight'?1:-1)}
 });
 // Stryg til siden på telefon. Skærmkanten er telefonens egen tilbage-bevægelse
 {let x0=null,y0=0;
  cp.addEventListener('touchstart',ev=>{const t=ev.touches[0];x0=ev.touches.length===1&&t.clientX>28&&t.clientX<innerWidth-28?t.clientX:null;y0=t.clientY},{passive:true});
  cp.addEventListener('touchend',ev=>{if(x0==null)return;const t=ev.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45)stepCp(dx<0?1:-1)},{passive:true});
 }
-// Løbebåndets links og delte links skifter #k= direkte
+// Delte links skifter #k= direkte
 addEventListener('hashchange',()=>{
  const h=readHash();
  if(h.k){if(h.k!==cpId){if(!cpOpen())cpPushed=true;showCp(h.k,true)}return}
@@ -20289,8 +20301,6 @@ if(H0.ids){shared=new Set(H0.ids);setView('favs')}
 else if(H0.k)setView('all');
 else setView(viewFromHash()||'home');
 addEventListener('claude:export',ev=>ev.detail.setRows('#list',D.map(e=>({Dato:longd(e.date),Tid:e.time||'',Kunstner:e.artist,Spillested:e.venue,Bydel:e.area||'',Genre:e.genre||'',Pris:ptxt(e),Prisdetaljer:e.price_text||'','Billigt bud':e.deal?'Ja':'Nej',Udsolgt:e.sold_out?'Ja':'Nej',Link:e.url||''}))));
-// Løbebåndet viser altid aftenens program, uanset filtre
-drawMq(pickSections(D,TODAY,null,null,cphClock(new Date())).tonight.items);
 draw();
 if(H0.k)showCp(H0.k,false);
 }
