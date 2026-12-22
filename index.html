@@ -571,8 +571,12 @@ function matches(e, state, today, favs) {
   if (s.deals && !e.deal) return false;
   if (s.favs && !(favs && favs.has(e.id))) return false;
   if (s.fresh && !(s.newIds && s.newIds.has(e.id))) return false;
+  if (s.ann && !(e.seen && e.seen >= weekAgo(today))) return false;
   return true;
 }
+
+// "Lige annonceret": dukket op på siden inden for de sidste 7 dage
+function weekAgo(today) { const d = lgParse(today); d.setDate(d.getDate() - 7); return lgIso(d); }
 
 function upcoming(events, today) { return events.filter((e) => e.date >= today); }
 
@@ -620,7 +624,7 @@ function genreCounts(events, state, today, favs) {
 // Er mindst ét filter aktivt (knaprække, søgning eller Flere filtre)? Sortering tæller ikke.
 function anyFilter(s) {
   return !!(s.time || s.deals || s.favs || s.genre || (s.q || '').trim() || s.venue || s.month ||
-    s.maxPrice || s.hideSold || s.hideUnknown || s.day || s.fresh || s.area || s.all);
+    s.maxPrice || s.hideSold || s.hideUnknown || s.day || s.fresh || s.ann || s.area || s.all);
 }
 
 // Relative dagnavne til dagsoverskrifter. today og date er 'YYYY-MM-DD'.
@@ -863,8 +867,12 @@ function pickSections(events, today, taste, newIdSet, now) {
   const wk = vis.filter((e) => e.date > today && e.date <= wEnd);
   const dl = vis.filter((e) => e.deal);
   const fr = newIdSet && newIdSet.size ? vis.filter((e) => newIdSet.has(e.id)) : [];
+  const an = vis.filter((e) => e.seen && e.seen >= weekAgo(today));
+  // Rækkefølgen bestemmer, hvilken sektion der får en koncert: nyheder før ugens program
+  const tonight = pick(tn, 3, 0, (e) => notStarted(e) && !e.sold_out);
+  const announced = pick(an, 6);
   return {
-    tonight: pick(tn, 3, 0, (e) => notStarted(e) && !e.sold_out), week: pick(wk, 8, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null,
+    tonight, announced, week: pick(wk, 8, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null,
     all: { total: vis.length }, hidden: events.filter((e) => e.date >= today).length - vis.length,
   };
 }
@@ -873,90 +881,6 @@ if (typeof module !== 'undefined') module.exports = { upcoming, weekendRange, ma
 
 {
 let D=[
-{
-"artist": "Lysets tøven – en koncertperformance i den historiske Sneglegang",
-"venue": "Rundetaarn",
-"date": "2026-12-21",
-"time": "16:30",
-"price_min": null,
-"price_max": null,
-"price_text": "Indgår i entréen til Rundetaarn",
-"genre": "andet",
-"sold_out": false,
-"url": "https://www.rundetaarn.dk/event/lysets-toeven-en-koncertperformance-i-den-historiske-sneglegang/",
-"id": "59b0f23506",
-"q": "Lysets tøven",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
-"artist": "Legendernes Aften",
-"venue": "Drop Inn",
-"date": "2026-12-21",
-"time": "20:00",
-"price_min": 130,
-"price_max": 130,
-"price_text": "130 kr.",
-"genre": "rock",
-"sold_out": false,
-"url": "https://drop-inn.dk/event/legendernes-aften-3/",
-"id": "6741ca539d",
-"q": "Legendernes Aften",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By"
-},
-{
-"artist": "Anton Westerlin",
-"venue": "VEGA – Store Vega",
-"date": "2026-12-21",
-"time": "21:00",
-"price_min": 460,
-"price_max": 460,
-"price_text": "460 kr. inkl. gebyr",
-"genre": "hiphop",
-"sold_out": true,
-"url": "https://vega.dk/event/anton-westerlin-2026-12-21",
-"id": "668c5aa8b2",
-"q": "Anton Westerlin",
-"listeners": 987,
-"fans": 987,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 14543311,
-"area": "Vesterbro"
-},
-{
-"artist": "Ray Weaver",
-"venue": "Mojo Blues Bar",
-"date": "2026-12-21",
-"time": "21:00",
-"price_min": 0,
-"price_max": 0,
-"price_text": "Gratis",
-"genre": "folk",
-"sold_out": false,
-"url": "https://mojo.dk/comming-events/ray-weaver-13",
-"id": "d38a816006",
-"q": "Ray Weaver",
-"listeners": 3,
-"fans": 3,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 1102174,
-"area": "Indre By"
-},
 {
 "artist": "Jul i Ramasjang – En musikalsk julefortælling",
 "venue": "DR Koncerthuset – Koncertsalen",
@@ -976,7 +900,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jul i Ramasjang – En musikalsk julefortælling",
@@ -997,7 +922,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "ZIDIDADA",
@@ -1018,7 +944,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 95296,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Anton Westerlin",
@@ -1039,7 +966,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 14543311,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Night Before Christmas Concert - Jake Green Band",
@@ -1060,7 +988,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Christmas Blues Jam w/ Alain Apaloo",
@@ -1081,7 +1010,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Delta Blues Band opv Jake Green",
@@ -1102,7 +1032,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "FUNKERIET",
@@ -1123,7 +1054,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Østerbro Jazzklub: Creole Catz",
@@ -1144,7 +1076,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Pil – Ekstrakoncert",
@@ -1165,7 +1098,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 802612,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Den Tid På Året vol: 1",
@@ -1186,7 +1120,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "PHOENIX DOWN TAPE RELEASE: PHOENIX DOWN + SCIMITAR + BANSHEE + RYAN",
@@ -1207,7 +1142,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Pil – Ekstrakoncert",
@@ -1228,7 +1164,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 802612,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Andreas Toftemark organ quartet",
@@ -1249,7 +1186,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Aske Jacoby Trio",
@@ -1270,7 +1208,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Funky Crime",
@@ -1291,7 +1230,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårsbrag: Hess, Lumholt, Mandipira, Rud & Seidelin",
@@ -1312,7 +1252,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Pil",
@@ -1333,7 +1274,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 802612,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bobo Moreno / Ole Kock Hansen / Bo Stief",
@@ -1354,7 +1296,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kind mod Kind",
@@ -1375,7 +1318,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 158528882,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Magtens Korridorer",
@@ -1396,7 +1340,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 185923,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Pil",
@@ -1417,7 +1362,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 802612,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sort Sol",
@@ -1438,7 +1384,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 167558,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "DEPECHE MODE TRIBUTE",
@@ -1459,7 +1406,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Claus Waidtløw, Rune Fog-Nielsen & Jacob Lindberg",
@@ -1480,7 +1428,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lunn og Vang",
@@ -1501,7 +1450,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "noisefest 2026",
@@ -1522,7 +1472,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bobo Moreno & The Soul Shakers",
@@ -1543,7 +1494,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "PEDE B",
+"venue": "Falkonersalen",
+"date": "2026-12-28",
+"time": "20:00",
+"price_min": 390,
+"price_max": 390,
+"price_text": "390 kr. inkl. gebyr",
+"genre": "andet",
+"sold_out": false,
+"url": "https://falkonersalen.dk/events/pede-b/",
+"id": "49dff05ab1",
+"q": "Pede B",
+"listeners": 2675,
+"fans": 2675,
+"pic": "https://cdn-images.dzcdn.net/images/artist/9670b74ce475074c8440c3ec899cef1d/250x250-000000-80-0-0.jpg",
+"deal": false,
+"spotify_id": null,
+"deezer_id": 123293,
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sort Sol - Ekstrakoncert",
@@ -1564,7 +1538,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 167558,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "ALAIN APALOO",
@@ -1585,7 +1560,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6290716,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fini Sings With Friends",
@@ -1606,28 +1582,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
-},
-{
-"artist": "PEDE B",
-"venue": "Falkonersalen",
-"date": "2026-12-28",
-"time": null,
-"price_min": null,
-"price_max": null,
-"price_text": null,
-"genre": "andet",
-"sold_out": false,
-"url": "https://falkonersalen.dk/events/pede-b/",
-"id": "ccc87ba008",
-"q": "Pede B",
-"listeners": 2675,
-"fans": 2675,
-"pic": "https://cdn-images.dzcdn.net/images/artist/9670b74ce475074c8440c3ec899cef1d/250x250-000000-80-0-0.jpg",
-"deal": false,
-"spotify_id": null,
-"deezer_id": 123293,
-"area": "Frederiksberg"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bobo Moreno & The Soul Shakers",
@@ -1648,7 +1604,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Christian Brøns",
@@ -1669,7 +1626,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1571847,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Outlandish",
@@ -1690,7 +1648,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 715,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Søren Høst Kvartet",
@@ -1711,7 +1670,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tuesday Night Brass Band",
@@ -1732,7 +1692,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5918889,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårsgalla 2026",
@@ -1753,7 +1714,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårsgalla 2026",
@@ -1774,7 +1736,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårskoncert i Operaen 2026",
@@ -1795,7 +1758,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytaarskoncert",
@@ -1816,7 +1780,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bobo Moreno / Ole Kock Hansen / Bo Stief",
@@ -1837,7 +1802,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Magtens Korridorer",
@@ -1858,7 +1824,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 185923,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Drop Inn Jazz Jam – The NYE Session",
@@ -1879,7 +1846,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jacob Fischer Quartet feat. Rosa Salamon",
@@ -1900,7 +1868,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sahra da Silva, Hans Knudsen og Laust Nielsen",
@@ -1921,7 +1890,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårskoncert i Operaen 2026",
@@ -1942,7 +1912,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytaarskoncert",
@@ -1963,7 +1934,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårsgalla 2026",
@@ -1984,7 +1956,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "DJ Betty B i Hikari",
@@ -2005,7 +1978,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytaarskoncert",
@@ -2026,7 +2000,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårsgalla 2026",
@@ -2047,7 +2022,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårskoncert i Operaen 2026",
@@ -2068,7 +2044,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "NEW YEAR PARTY with Jake Green Band",
@@ -2089,7 +2066,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "ALAIN APALOO",
@@ -2110,7 +2088,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6290716,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Malene Kjærgård – A La Fontaine Celebration",
@@ -2131,7 +2110,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476701,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Wild Wax Five",
@@ -2152,7 +2132,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Børnenes Nytårskoncert",
@@ -2173,7 +2154,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Børnenes Nytårskoncert",
@@ -2194,7 +2176,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårsjamsession – Rasmus Sørensen, Anders Fjeldsted & Andreas Svendsen",
@@ -2215,7 +2198,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kammermusikforeningen af 1887: Nytårskoncert med Niklas Walentin og Snorre Kirk Trio",
@@ -2236,7 +2220,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Peter Ingemann, Henrik Strube, Peer Frost, Hans Fagt & Jens Haack",
@@ -2257,7 +2242,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ray Weaver",
@@ -2278,7 +2264,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1102174,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Original Schönbrunn Slottsfilharmonikere",
@@ -2299,7 +2286,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nitschky and the Sugarfoot",
@@ -2320,7 +2308,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "PIANO BLUES NIGHT",
@@ -2341,7 +2330,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert - 2. Ekstrakoncert",
@@ -2362,7 +2352,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 997,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -2383,7 +2374,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Gunde on Garner",
@@ -2404,7 +2396,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 385173,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert - Ekstrakoncert",
@@ -2425,7 +2418,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 997,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "MOJO BLUES JAM w/Simon & Co.",
@@ -2446,7 +2440,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "DAVID BOWIE – EN HYLDESTKONCERT PÅ DROP INN",
@@ -2467,7 +2462,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 997,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårskoncert",
@@ -2488,7 +2484,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert",
@@ -2509,7 +2506,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 997,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: Sweet Sessions",
@@ -2530,7 +2528,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "SYL",
@@ -2551,7 +2550,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6310248,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "the BOWIE tribute",
@@ -2572,7 +2572,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alice Carreri kvartet",
@@ -2593,7 +2594,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "JOACHIM SVENSMARK Plays HENDRIX",
@@ -2614,7 +2616,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Wesmo",
@@ -2635,7 +2638,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8645926,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Out Of Season",
@@ -2656,7 +2660,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 301804,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sallys Far",
@@ -2677,7 +2682,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårskoncert",
@@ -2698,7 +2704,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sallys Far",
@@ -2719,7 +2726,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "SNOWFOX - FOXTAIL PREPARTY",
@@ -2740,7 +2748,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1010509,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårskoncert – Ekstrakoncert",
@@ -2761,7 +2770,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Bands nytårskoncert – Med Miho Hazama, Cécile McLorin Salvant & Sullivan Fortner",
@@ -2782,7 +2792,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Holly Humberstone",
@@ -2803,7 +2814,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 83527112,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Iceage",
@@ -2824,7 +2836,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1150958,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: Ozzy Jam",
@@ -2845,7 +2858,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Rådne Lunger + Beskidt Service + Mussepunk + NATFEST: DJ luk røven",
@@ -2866,7 +2880,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 141976472,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ditlev & Skiholdet",
@@ -2887,7 +2902,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kamelen",
@@ -2908,7 +2924,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8834312,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Martin Schack – Tough Tenors",
@@ -2929,7 +2946,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4663896,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -2950,7 +2968,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sallys Far",
@@ -2971,7 +2990,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -2992,7 +3012,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sallys Far",
@@ -3013,7 +3034,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Music House Brønshøj: Trio From Hell (+nytårsbord)",
@@ -3034,7 +3056,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Bands nytårskoncert – Med Miho Hazama, Cécile McLorin Salvant & Sullivan Fortner",
@@ -3055,7 +3078,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "EKSTRAKONCERT: Dylan i kirken: Dissing & Las feat. Hemmer",
@@ -3076,7 +3100,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mama’s Broke (CA)",
@@ -3097,7 +3122,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nytårskoncert: Dylan i kirken, Dissing & Las feat. Hemmer",
@@ -3118,7 +3144,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Jan Harbeck, Ida Hvid & Janus Templeton",
@@ -3139,7 +3166,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tina Dickow – Live 2027",
@@ -3160,7 +3188,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4529,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Bowie 80 – En Hyldestkoncert",
@@ -3181,7 +3210,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "New Orleans Jam Session",
@@ -3202,7 +3232,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tina Dickow – Live 2027 - 1. ekstrakoncert",
@@ -3223,7 +3254,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4529,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "SLIM TUESDAY - Copenhagen Slim and Heidi Lindahl",
@@ -3244,7 +3276,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Absalon Rieper (support: Kamille Molano)",
@@ -3265,7 +3298,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 201718257,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -3286,7 +3320,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tina Dickow – Live 2027 - 2. ekstrakoncert",
@@ -3307,7 +3342,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4529,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kasper Sundby Trio",
@@ -3328,7 +3364,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Orden Ogan",
@@ -3349,7 +3386,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 179904,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Honeck & Beethovens 3.",
@@ -3370,7 +3408,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Genom Natten (SE)",
@@ -3391,7 +3430,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 297573221,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kvadrillers",
@@ -3412,7 +3452,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 214384135,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "MOJO BLUES JAM w/Jake Green, Marvin Radford, Laust Krudtmejer & Carsten Milner",
@@ -3433,7 +3474,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Barselskoncert – Musikalsk nærvær for forælder og baby",
@@ -3454,7 +3496,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "ANTI CIMEX \"JAWBREAKER\" DOCUMENTARY + Q&A WITH MEMBERS / KONCERT: URIN 3000 + PRISÃO + TACTICAL SURVIVAL UNIT + SVART LÄDER",
@@ -3475,7 +3518,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Folkets Festival 2027",
@@ -3496,7 +3540,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterbyhaven 2027",
@@ -3517,7 +3562,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Honeck & Beethovens 3.",
@@ -3538,7 +3584,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Legit X Råhuset",
@@ -3559,7 +3606,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ébène Kvartetten: Beethovens strygekvartetter (1:6)",
@@ -3580,7 +3628,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bras Live ft. Betongkeps + Bjørg + Philip Dominique",
@@ -3601,7 +3650,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: Big Game Hunter + QAISOR + Red King Cult",
@@ -3622,7 +3672,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Rigmor",
@@ -3643,7 +3694,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 396197,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Stillborn",
@@ -3664,7 +3716,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 197756,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Johnny Burgin Band",
@@ -3685,7 +3738,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Schantz Segment",
@@ -3706,7 +3760,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 102046,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fuglen Pippin og den musikalske samling",
@@ -3727,7 +3782,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lyt til himlen (3-9 år)",
@@ -3748,7 +3804,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lyt til himlen (3-9 år)",
@@ -3769,7 +3826,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Beatles For Børn",
@@ -3790,7 +3848,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ébène Kvartetten: Beethovens strygekvartetter (2:6)",
@@ -3811,7 +3870,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Folkets Festival 2027",
@@ -3832,7 +3892,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ébène Kvartetten: Beethovens strygekvartetter (3:6)",
@@ -3853,7 +3914,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "FEMMES TO THE FRONT!: ALVILDA + BIG TEARS + SMOOCH!",
@@ -3874,7 +3936,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "He Who Saw The Abyss + Nothing Noble + Support: Enchiridion",
@@ -3895,7 +3958,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 268448482,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter",
@@ -3916,7 +3980,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Slagger Lund (support: ROXY JULES)",
@@ -3937,7 +4002,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 53433642,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "BIG CREEK SLIM - BAND",
@@ -3958,7 +4024,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 54180592,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "FABRÄK",
@@ -3979,7 +4046,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 126352122,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Snorre Kirk Quartet",
@@ -4000,7 +4068,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Åbningskoncert: SVIN DK",
@@ -4021,7 +4090,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lyt til himlen (3-9 år)",
@@ -4042,7 +4112,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lyt til himlen (3-9 år)",
@@ -4063,7 +4134,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sebastian og Lis Sørensen",
@@ -4084,7 +4156,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sebastian og Lis Sørensen",
@@ -4105,7 +4178,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bond Live With Orchestra - The Music of 007",
@@ -4126,7 +4200,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Science & Cocktails: Inside Your Inner Voice",
@@ -4147,7 +4222,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bryan Bielanski",
@@ -4168,7 +4244,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 163422817,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Andreas Fryland, Per Møllehøj & Richard Andersson",
@@ -4189,7 +4266,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert - 4. Ekstrakoncert",
@@ -4210,7 +4288,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 997,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Live Nights",
@@ -4231,7 +4310,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert - 3. Ekstrakoncert",
@@ -4252,7 +4332,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 997,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Inge Andersen Trio",
@@ -4273,7 +4354,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Music House Brønshøj: Bjørn Berge (NO)",
@@ -4294,7 +4376,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "AFRICAN NIGHT",
@@ -4315,7 +4398,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Black Dahlia Murder",
@@ -4336,7 +4420,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12784,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 8. Ekstrakoncert",
@@ -4357,7 +4442,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -4378,7 +4464,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tiffi M (SE) (support: T.K Meadows)",
@@ -4399,7 +4486,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 288993901,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Søren Baun",
@@ -4420,7 +4508,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Joyce DiDonato & DR Symfoniorkestret",
@@ -4441,7 +4530,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "ROXY JULES // Robot // Carbon Atlas",
@@ -4462,7 +4552,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Els Pets",
@@ -4483,7 +4574,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 16803,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Godt Gået Frej - Release Koncert",
@@ -4504,7 +4596,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 136406182,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Knitting (CA)",
@@ -4525,7 +4618,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 119806292,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lukas Graham",
@@ -4546,7 +4640,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1563138,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "True Crime",
@@ -4567,7 +4662,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 13754689,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "ivy be kind",
@@ -4588,7 +4684,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 253871962,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "BLUES JAM w/ Chris Copen, Laust Krudtmejer & Carsten Milner",
@@ -4609,7 +4706,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 7. Ekstrakoncert",
@@ -4630,7 +4728,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sibelius: Den Sidste Rejse",
@@ -4651,7 +4750,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band Sessions – Ny dansk jazz",
@@ -4672,7 +4772,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jacquot, Skæbnesymfonien og Schönberg",
@@ -4693,7 +4794,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Punks Undead vol. 131 - Carry the Fire // X-teenage Rebels // Ramones tribute band",
@@ -4714,7 +4816,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Splay",
@@ -4735,7 +4838,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 14312685,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
@@ -4756,7 +4860,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Krøyer + St. Digue",
@@ -4777,7 +4882,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6155028,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lukas Graham",
@@ -4798,7 +4904,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1563138,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: PITCHBLACK (support: At The Beach)",
@@ -4819,7 +4926,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "wicky",
@@ -4840,7 +4948,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 7810760,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Souled on Funk",
@@ -4861,7 +4970,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alain Apaloo Trio",
@@ -4882,7 +4992,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Boesen & Gaardmand: A Saxophone Masterclass Live",
@@ -4903,7 +5014,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mala",
@@ -4924,7 +5036,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 65201,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "THOR FARLOV",
@@ -4945,7 +5058,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8141048,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Krudt&Klang: Martinis For Børn",
@@ -4966,7 +5080,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Joyce DiDonato & DR Symfoniorkestret",
@@ -4987,7 +5102,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lifesick",
@@ -5008,7 +5124,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9365064,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "CORNAMUSA – World of Pipe Rock and Irish Dance",
@@ -5029,7 +5146,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 151748,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Night Expo, Dusk Rituals, Last Lorenzo",
@@ -5050,7 +5168,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Elektro Shock Therapy: NEOTEK, MONOSPORE & BIONIC BITCH",
@@ -5071,7 +5190,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kaya Brüel - Synger Jomfru Ane Band",
@@ -5092,7 +5212,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 128728,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lukas Graham",
@@ -5113,7 +5234,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1563138,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Marstein",
@@ -5134,7 +5256,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 183268547,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Stygg",
@@ -5155,7 +5278,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 10138238,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "1-2-The Groove",
@@ -5176,7 +5300,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Baba Stiltz SE/US + mori ES",
@@ -5197,7 +5322,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4613742,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Babylove and The Van Dangos",
@@ -5218,7 +5344,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Calby - Band",
@@ -5239,7 +5366,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 68762982,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jacob Fischer Quartet feat. Zier Romme Larsen",
@@ -5260,7 +5388,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "SONIC SALIVA",
@@ -5281,7 +5410,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 245719082,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "THE MUSIC OF STAR WARS",
@@ -5302,7 +5432,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dubaduba: Leg med musikken for hele familien",
@@ -5323,7 +5454,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Familiekoncert med Musiksanseriet (0-6 år)",
@@ -5344,7 +5476,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Halv12: Nielsen og Arbejdersangbogen",
@@ -5365,7 +5498,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "CORNAMUSA – World of Pipe Rock and Irish Dance",
@@ -5386,7 +5520,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 151748,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 5. Ekstrakoncert",
@@ -5407,7 +5542,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 4. Ekstrakoncert",
@@ -5428,7 +5564,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "aespa LIVE TOUR – SYNK : COMPLæXITY – in COPENHAGEN",
@@ -5449,7 +5586,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Rolf Thofte, Matthias Flemming Petri & Henrik Lund Holst Hansen",
@@ -5470,7 +5608,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Phil Awake: Naturen",
@@ -5491,7 +5630,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Music House Brønshøj: John Jones, Ray Cooper & Al Scott",
@@ -5512,7 +5652,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Testmann Jazz",
@@ -5533,7 +5674,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bryggen Synger Sammen",
@@ -5554,7 +5696,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -5575,7 +5718,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1520665,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "MOJO MØDER KLUBB - bigbandmusik med kant, energi og nærvær",
@@ -5596,7 +5740,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-21"
 },
 {
 "artist": "Jazz Jam Sessions",
@@ -5617,7 +5762,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "MICO",
@@ -5638,7 +5784,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 334988,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Moyka (NO)",
@@ -5659,7 +5806,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 60769052,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sourdure FR + Tropico del Cancer DK",
@@ -5680,7 +5828,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12903471,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bo Møller Hammond trio",
@@ -5701,7 +5850,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "GILLA BAND",
@@ -5722,7 +5872,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 152385282,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Balloh & Ajay7",
@@ -5743,7 +5894,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 148221752,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -5764,7 +5916,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1520665,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "VEX + Slyngel",
@@ -5785,7 +5938,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 375706891,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Adéla",
@@ -5806,7 +5960,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 306607671,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "FLAIR – EP RELEASE (support: Altid.Marcus)",
@@ -5827,7 +5982,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 86180,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "T.K MEADOWS",
@@ -5848,7 +6004,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 371727901,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Albertslund Terror Korps",
@@ -5869,7 +6026,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Elsked",
@@ -5890,7 +6048,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 216175795,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Caleb Caudle (USA)",
@@ -5911,7 +6070,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1015455,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Stjernedirigenten og Mozart",
@@ -5932,7 +6092,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "KØBENHAVN FOR ET FRIT PALÆSTINA: ELIAS RØNNENFELT + MYKKI BLANCO + DANA ALSHIHABY + ILLIYEEN ORCHESTRA + LEIZURE + DJ GORILLAFAR + DJ ATUSA + + MORE TBA",
@@ -5953,7 +6114,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Purpur",
@@ -5974,7 +6136,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 134693,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -5995,7 +6158,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1520665,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Electro Werkz",
@@ -6016,28 +6180,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
-},
-{
-"artist": "JUNO",
-"venue": "Basement",
-"date": "2027-01-29",
-"time": "19:30",
-"price_min": 90,
-"price_max": 110,
-"price_text": "Forsalg 90 kr. Dørsalg 110 kr.",
-"genre": "pop",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/juno",
-"id": "519b6b4a23",
-"q": "Juno",
-"listeners": 9140,
-"fans": 9140,
-"pic": "https://cdn-images.dzcdn.net/images/artist/fc5b115a71c52940761f9b04461aac17/250x250-000000-80-0-0.jpg",
-"deal": true,
-"spotify_id": null,
-"deezer_id": 8499,
-"area": "Frederiksberg"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band & Joyce Moreno - Jobim for evigt",
@@ -6058,7 +6202,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Klub Geyser: Aell!ot, The Branches og Late North",
@@ -6079,7 +6224,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: Celebrating DIO",
@@ -6100,7 +6246,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Undergang – ERDM Vol. 34",
@@ -6121,7 +6268,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 372336,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "VEGAs Udvalgte 2027",
@@ -6142,7 +6290,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Debre Damo Dining Orchestra + Support: Landet + NATFEST: DJ Dingo Tracks + Circle-Work",
@@ -6163,7 +6312,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Elsked",
@@ -6184,7 +6334,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 216175795,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "LOUISE BRÜEL BAND",
@@ -6205,7 +6356,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mads Hansen/Henrik Gunde kvartet",
@@ -6226,7 +6378,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "UNDER THE SPELL",
@@ -6247,7 +6400,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 277267321,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Klassiske minikoncerter for små lyttere",
@@ -6268,7 +6422,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -6289,7 +6444,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1520665,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band & Joyce Moreno - Jobim for evigt",
@@ -6310,7 +6466,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bullet For My Valentine",
@@ -6331,7 +6488,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 327,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "ARSENIK FESTIVAL VOL II: G-ANX + DETESTATION + SKITSYSTEM + VICIOUS IRENE + AGRIMONIA + PISTOL PISTOL PISTOL + HEAVY BLEEDING",
@@ -6352,7 +6510,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "When COPENHELL Freezes Over 2027",
@@ -6373,7 +6532,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Part Time Records præsenterer: Pleaser / Bubbling Well / Pelts",
@@ -6394,7 +6554,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "RELOAD RAP BATTLES",
@@ -6415,7 +6576,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Natural Disasters + Drone of the Dragonfly",
@@ -6436,7 +6598,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 7045997,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dawn Of Demise",
@@ -6457,7 +6620,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 152537,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
+},
+{
+"artist": "PATINA",
+"venue": "Falkonersalen",
+"date": "2027-01-30",
+"time": "20:00",
+"price_min": 400,
+"price_max": 400,
+"price_text": "400 kr. inkl. gebyr",
+"genre": "pop",
+"sold_out": false,
+"url": "https://falkonersalen.dk/events/patina/",
+"id": "6f0a02128c",
+"q": "Patina",
+"listeners": 385,
+"fans": 385,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 1105894,
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: Wasted (support: Exelerate)",
@@ -6478,7 +6664,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: De to Flade Mænd af Staal",
@@ -6499,7 +6686,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Elsked",
@@ -6520,7 +6708,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 216175795,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jeppe Zacho Quartet",
@@ -6541,7 +6730,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Julian Maraboto Trio",
@@ -6562,7 +6752,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Shuffle Syndicate",
@@ -6583,7 +6774,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "TOO MANY ZOOZ",
@@ -6604,28 +6796,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 5894192,
-"area": "Indre By"
-},
-{
-"artist": "PATINA",
-"venue": "Falkonersalen",
-"date": "2027-01-30",
-"time": null,
-"price_min": null,
-"price_max": null,
-"price_text": null,
-"genre": "pop",
-"sold_out": false,
-"url": "https://falkonersalen.dk/events/patina/",
-"id": "7c4cca61eb",
-"q": "Patina",
-"listeners": 385,
-"fans": 385,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 1105894,
-"area": "Frederiksberg"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Syng og leg med Silja Okking",
@@ -6646,7 +6818,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kammermusik fra tre århundreder",
@@ -6667,7 +6840,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter – 2. Ekstrakoncert",
@@ -6688,7 +6862,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Pumpegris (NO)",
@@ -6709,7 +6884,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 286674421,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter – Ekstrakoncert",
@@ -6730,7 +6906,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Claus Waidtløw, Daniel Franck & Jacob Lindberg",
@@ -6751,7 +6928,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bootleg Beatles",
@@ -6772,7 +6950,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Magnus Carlson & The Moon Ray Quintet",
@@ -6793,7 +6972,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Peter Ingemann, Henrik Strube, Peer Frost, Hans Fagt & Jens Haack",
@@ -6814,7 +6994,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ray Weaver",
@@ -6835,7 +7016,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1102174,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Music of Hans Zimmer",
@@ -6856,7 +7038,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Magnus Carlson & The Moon Ray Quintet",
@@ -6877,7 +7060,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Scientist JM – EKSTRA",
@@ -6898,7 +7082,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1714,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Ugly Beauty (SE, NO, DK, ES, PL, US)",
@@ -6919,7 +7104,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Barselskoncert med Lydens Hule",
@@ -6940,7 +7126,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "DEEP TISSUE - Feel the sound. Move your body. Stay connected.",
@@ -6961,7 +7148,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 10927080,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Palmspree x HUSET præsenterer: Omasta (PL)",
@@ -6982,7 +7170,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Rumpistol Ensemble - Piano Trilogy Revisited",
@@ -7003,7 +7192,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Saint Just",
@@ -7024,7 +7214,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 319319,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Scientist JM",
@@ -7045,7 +7236,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1714,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
+},
+{
+"artist": "TWO DOOR CINEMA CLUB",
+"venue": "Falkonersalen",
+"date": "2027-02-03",
+"time": "20:00",
+"price_min": 480,
+"price_max": 480,
+"price_text": "480 kr. inkl. gebyr",
+"genre": "rock",
+"sold_out": false,
+"url": "https://falkonersalen.dk/events/two-door-cinema-club/",
+"id": "f4fc8ab427",
+"q": "Two Door Cinema Club",
+"listeners": 611745,
+"fans": 611745,
+"pic": "https://cdn-images.dzcdn.net/images/artist/fdda4a6426606458b5ad22d5cf4a7f24/250x250-000000-80-0-0.jpg",
+"deal": false,
+"spotify_id": null,
+"deezer_id": 173612,
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Mary Wallopers",
@@ -7066,7 +7280,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 74582192,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Timm Mehli",
@@ -7087,7 +7302,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 173710687,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring….",
@@ -7108,7 +7324,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: ''Remembering Stan Getz' Christina von Bülow Quartet",
@@ -7129,7 +7346,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "DA GOOGIE + CARA TIVEY",
@@ -7150,7 +7368,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 243326081,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Michael Bladt",
@@ -7171,7 +7390,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4719204,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz Jam Session 3/2",
@@ -7192,28 +7412,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
-},
-{
-"artist": "TWO DOOR CINEMA CLUB",
-"venue": "Falkonersalen",
-"date": "2027-02-03",
-"time": null,
-"price_min": null,
-"price_max": null,
-"price_text": null,
-"genre": "rock",
-"sold_out": false,
-"url": "https://falkonersalen.dk/events/two-door-cinema-club/",
-"id": "c5bbf5836a",
-"q": "Two Door Cinema Club",
-"listeners": 611745,
-"fans": 611745,
-"pic": "https://cdn-images.dzcdn.net/images/artist/fdda4a6426606458b5ad22d5cf4a7f24/250x250-000000-80-0-0.jpg",
-"deal": false,
-"spotify_id": null,
-"deezer_id": 173612,
-"area": "Frederiksberg"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Movement Shaped Like a Heart præsenterer: Simple Shoes + European Music Collective + Raek Indover",
@@ -7234,7 +7434,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kashmirr",
@@ -7255,7 +7456,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 149282252,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Popelka & Missa Solemnis",
@@ -7276,7 +7478,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Upupayāma [IT] + Support: Undulathund [SE]",
@@ -7297,7 +7500,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Beaks",
@@ -7318,7 +7522,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5483662,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Damkapellet DK",
@@ -7339,7 +7544,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 197970117,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ken Norris Quartet",
@@ -7360,7 +7566,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Music House Brønshøj: B-Joe – En aften i Lades Kælder",
@@ -7381,7 +7588,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Schæfer",
@@ -7402,7 +7610,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4849444,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Bird Experience (NL)",
@@ -7423,7 +7632,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 369856962,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Yegor Zabelov + Gemini Duo",
@@ -7444,7 +7654,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "almost monday – THANK GOD IT’S ALMOST MONDAY TOUR",
@@ -7465,7 +7676,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 14252125,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "eee gee",
@@ -7486,7 +7698,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 130746632,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "SKLOSS",
@@ -7507,7 +7720,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 163243187,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "ROCK SENSATION – THE CONTRACT",
@@ -7528,7 +7742,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "mini SPOILR",
@@ -7549,7 +7764,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Phil Closer – ny lyd, gamle rødder",
@@ -7570,7 +7786,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kullervo: Den Unge Sibelius",
@@ -7591,7 +7808,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Popelka & Missa Solemnis",
@@ -7612,7 +7830,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Tribute - Inspired by ABBA Voyage London",
@@ -7633,7 +7852,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1029585,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vennefestival",
@@ -7654,7 +7874,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Boy With Apple",
@@ -7675,7 +7896,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 83835702,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Miilmann Group",
@@ -7696,7 +7918,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 139925532,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Metro-Line: Prompte + David Atlander + 4Gramz",
@@ -7717,7 +7940,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sinne Eeg & Thomas Fonnesbæk",
@@ -7738,7 +7962,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Chris Andersen Quartet Featuring Joanna Wojtkiewicz (DK/PL)",
@@ -7759,7 +7984,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Pa Lo Santo",
@@ -7780,7 +8006,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Young Gun Silver Fox",
@@ -7801,7 +8028,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9079614,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "eee gee",
@@ -7822,7 +8050,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 130746632,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Madra Salach",
@@ -7843,7 +8072,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 294001461,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "PRIMITIVE RING",
@@ -7864,7 +8094,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 298127861,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sara Oschlag",
@@ -7885,7 +8116,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5937023,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -7906,7 +8138,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "SKUNKHASH BURIAL: EVIL BONG WIZARD + BANSHEE + GREEN BACKED",
@@ -7927,7 +8160,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Øyunn (DK/NO) + Blister Pearl (NO)",
@@ -7948,7 +8182,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 13620329,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Subterranean Street Society + The VP",
@@ -7969,7 +8204,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 11023842,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band & Joe Lovano",
@@ -7990,7 +8226,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kakkmaddafakka",
@@ -8011,7 +8248,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 420337,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Maria Dybbroe // Caktus",
@@ -8032,7 +8270,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mork [NO] + Support: Gluttony [SE]",
@@ -8053,7 +8292,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nana Jacobi m. band",
@@ -8074,7 +8314,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sinne Eeg & Thomas Fonnesbæk",
@@ -8095,7 +8336,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Still of the Night – A Whitesnake Experience",
@@ -8116,7 +8358,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Lyonne",
@@ -8137,7 +8380,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "eee gee",
@@ -8158,7 +8402,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 130746632,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Carlina de Place",
@@ -8179,7 +8424,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 118739692,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "AFSKUM",
@@ -8200,7 +8446,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 209742547,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jan Harbeck Live Jive Jungle",
@@ -8221,7 +8468,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12243040,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mazaher EG",
@@ -8242,7 +8490,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 7108289,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Boesen City (4tet)",
@@ -8263,7 +8512,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "EKSTRA: Bo Stief's Den Evige Drøm",
@@ -8284,7 +8534,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "FOUR GIANTS Waidtløw/Kristiansen kvartet",
@@ -8305,7 +8556,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Enslaved & Solstafir",
@@ -8326,7 +8578,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Signs of the Swarm",
@@ -8347,7 +8600,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 10285590,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Original: Wiener Johann Strauss Konzert-Gala",
@@ -8368,7 +8622,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: New Age Doom [CA] + Special Guests: Nightmaries",
@@ -8389,7 +8644,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Chris Brain (UK)",
@@ -8410,7 +8666,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 73946122,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Etenesh Wassié ET/FR",
@@ -8431,7 +8688,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 83894,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Svart Ridå",
@@ -8452,7 +8710,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 150576902,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Andreas Toftemark, Rune Fog-Nielsen & Andreas Svendsen",
@@ -8473,7 +8732,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vanishing Twin",
@@ -8494,7 +8754,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 10259260,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Angry Cat Præsenterer: Johnny Dynamite",
@@ -8515,7 +8776,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert - 5. Ekstrakoncert",
@@ -8536,7 +8798,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 997,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dirty Honey",
@@ -8557,7 +8820,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 14452019,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Catch Your Breath",
@@ -8578,7 +8842,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12893803,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jesse Welles – Red Tour",
@@ -8599,7 +8864,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 65777342,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Meltt",
@@ -8620,7 +8886,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 62273242,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Thee Marloes (ID)",
@@ -8641,7 +8908,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 205021357,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Fat Tuesday/Mardi Gras Jam w. Dusty Rag Jazz Band",
@@ -8662,7 +8930,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "SLIM TUESDAY feat. Hans Knudsen",
@@ -8683,7 +8952,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Onsdagskoncert med Det Kongelige Danske Musikkonservatorium",
@@ -8704,7 +8974,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mike Zito (USA)",
@@ -8725,7 +8996,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 389679,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kwamie Liv – forår 2027",
@@ -8746,7 +9018,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6303820,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "MUSViT",
@@ -8757,7 +9030,7 @@ let D=[
 "price_max": 250,
 "price_text": "Normal: 250 DKK",
 "genre": "jazz",
-"sold_out": false,
+"sold_out": true,
 "url": "https://www.jazzhusmontmartre.dk/artists/musvit",
 "id": "abe3efb2f9",
 "q": "MUSViT",
@@ -8767,7 +9040,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 282130881,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring…",
@@ -8788,7 +9062,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Søren Kristiansen & Thomas Fonnesbæk – The Touch",
@@ -8809,7 +9084,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "WOLTER",
@@ -8830,7 +9106,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5203602,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "YONAKA (UK)",
@@ -8851,7 +9128,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9834474,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Michele Ribeiro",
@@ -8872,7 +9150,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 73227832,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sampa The Great",
@@ -8893,7 +9172,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8637156,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz Jam Session 10/2",
@@ -8914,7 +9194,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Virtuositet og Variationer (Elgar og Enigma)",
@@ -8935,7 +9216,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ned Evett - NY Dato",
@@ -8956,7 +9238,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 129259,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Udsyn Releasekoncert",
@@ -8977,7 +9260,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Painted Vein + The Devil's Radio",
@@ -8998,7 +9282,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 257196562,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Viotti, Ravel & Strauss",
@@ -9019,7 +9304,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "An Evening with Lambchop",
@@ -9040,7 +9326,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Duo Ruut (EE)",
@@ -9061,7 +9348,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 81465252,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fulu Miziki CD",
@@ -9082,7 +9370,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 137783632,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jo Harrop Group - A Winter Love Affair",
@@ -9103,7 +9392,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Schack / Søndergaard / Roupé / Lindblad",
@@ -9124,7 +9414,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "t0ni (IT/AU)",
@@ -9145,7 +9436,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 15209871,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "BANDE À PART",
@@ -9166,7 +9458,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 1533165,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "LEONARD COHEN – JUBILÆUMSKONCERT",
@@ -9187,7 +9480,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1834,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Hilal Kaya (DK/TR)",
@@ -9208,7 +9502,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 11322488,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "ELI",
@@ -9229,7 +9524,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 14530809,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Keywest (IE)",
@@ -9250,7 +9546,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 408952,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Viotti, Ravel & Strauss",
@@ -9271,7 +9568,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bobo Moreno - Celebrating Tony Bennett",
@@ -9292,7 +9590,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 101990,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band præsenterer Robinson Khoury",
@@ -9313,7 +9612,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jo Harrop Group - A Winter Love Affair",
@@ -9334,7 +9634,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Maunah + Support: Late Night Venture",
@@ -9355,7 +9656,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 320920651,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nix & The Nothings",
@@ -9376,7 +9678,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 148712682,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "SHOWTIME",
@@ -9397,7 +9700,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 123375,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. David Miilmann Group",
@@ -9418,7 +9722,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: FEELTHEPAYNE",
@@ -9439,7 +9744,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-21"
 },
 {
 "artist": "Elder",
@@ -9460,7 +9766,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 365198,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jasper Høiby’s 3Elements UK/DK/ES",
@@ -9481,7 +9788,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jonah Blacksmith",
@@ -9502,7 +9810,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6731385,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Peter Marott",
@@ -9523,7 +9832,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4727027,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "THE LEGENDARY PINK DOTS",
@@ -9544,7 +9854,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1827,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "jigitz",
@@ -9565,7 +9876,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12063418,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Muskila + Simona Abdallah",
@@ -9586,7 +9898,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 173688937,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -9607,7 +9920,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Editors",
@@ -9628,7 +9942,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1181,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 9. Ekstrakoncert",
@@ -9649,7 +9964,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Phil In Love",
@@ -9670,7 +9986,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Luca Curcio's La BOMBA (IT/DK) + KOOB (BY/DE)",
@@ -9691,7 +10008,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Night Teacher",
@@ -9712,7 +10030,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 92295932,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "ROT AWAY",
@@ -9733,7 +10052,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 65080662,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – Ekstrakoncert",
@@ -9754,7 +10074,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lowly",
@@ -9775,7 +10096,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5876340,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Marius Neset Quintet",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-13",
+"time": "20:00",
+"price_min": 375,
+"price_max": 375,
+"price_text": "375 DKK",
+"genre": "jazz",
+"sold_out": true,
+"url": "https://www.jazzhusmontmartre.dk/artists/marius-neset-quintet",
+"id": "6b9bc5f0d9",
+"q": "Marius Neset Quintet",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Phil In Love",
@@ -9796,7 +10140,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: Red Warszawa (support: VRÄVARNA)",
@@ -9817,7 +10162,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Viktoria Søndergaard: SECRETS",
@@ -9838,7 +10184,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Causa Sui",
@@ -9859,7 +10206,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Efia Abu",
@@ -9880,7 +10228,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: El Perito Cuatro feat. La Kati",
@@ -9901,7 +10250,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Warhaus",
@@ -9922,7 +10272,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 10300962,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "A Good Year",
@@ -9943,7 +10294,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 255037582,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fini Sings",
@@ -9964,7 +10316,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Holy Tongue UK/IT",
@@ -9985,7 +10338,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 101618812,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "JOHNNY HEFTY & JØDEN",
@@ -10006,7 +10360,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Slyngler Brass",
@@ -10027,7 +10382,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 10. Ekstrakoncert",
@@ -10048,7 +10404,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Bo Stief & Mads Nørgaard",
@@ -10069,7 +10426,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 2. Ekstrakoncert",
@@ -10090,7 +10448,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Clap Your Hands Say Yeah",
@@ -10111,7 +10470,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1352,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Malcolm Todd",
@@ -10132,7 +10492,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 193142737,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Masego",
@@ -10153,7 +10514,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 7814240,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Slomosa",
@@ -10174,7 +10536,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 75706492,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "feeo UK + Yngel DK",
@@ -10195,7 +10558,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 92098412,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Janus Templeton, Martin Schack & Kristor Brødsgaard",
@@ -10216,7 +10580,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fortællekoncert: Lyt til himlen (3-9 år)",
@@ -10237,7 +10602,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 11. ekstrakoncert",
@@ -10258,7 +10624,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: MOTHERMARY [US]",
@@ -10279,7 +10646,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 3. Ekstrakoncert",
@@ -10300,7 +10668,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Los Bitchos & Friends",
@@ -10321,7 +10690,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 12. Ekstrakoncert",
@@ -10342,7 +10712,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kelly Moran",
@@ -10363,7 +10734,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dagny",
@@ -10384,7 +10756,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4086636,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 6. Ekstrakoncert",
@@ -10405,7 +10778,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tarja Turunen",
@@ -10426,7 +10800,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 110592,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tube Alloys",
@@ -10447,7 +10822,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 211921017,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jake Vaadeland & The Sturgeon River Boys",
@@ -10468,7 +10844,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Zukovstheworld (UK)",
@@ -10489,7 +10866,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 287915201,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Hollywood Undead",
@@ -10510,7 +10888,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 17000,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Spil Dum Dagen pt. 6",
@@ -10531,7 +10910,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "10cc – Ekstrakoncert",
@@ -10552,7 +10932,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6111,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
+},
+{
+"artist": "Casper Hejlesen",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-17",
+"time": "20:00",
+"price_min": 250,
+"price_max": 250,
+"price_text": "Normal: 250 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/casper-hejlesen",
+"id": "40456b3326",
+"q": "Casper Hejlesen",
+"listeners": 81,
+"fans": 81,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 93935582,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Five Finger Death Punch",
@@ -10573,7 +10976,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 158710,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "TX2",
@@ -10594,7 +10998,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 10738018,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring…",
@@ -10615,7 +11020,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Kenneth Dahl Knudsens HEXORA",
@@ -10636,7 +11042,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Artur Tuznik/Thomas Fonnesbæk/Cornelia Nilsson",
@@ -10657,7 +11064,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "SALLY DIGE",
@@ -10678,7 +11086,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4267362,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Vinterjazz Jam Session 17/2",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-17",
+"time": "21:30",
+"price_min": 0,
+"price_max": 0,
+"price_text": "Gratis",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/vinterjazz-x-jam-session17-2",
+"id": "6b5f224511",
+"q": "Vinterjazz Jam Session 17/2",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "3XB",
@@ -10699,7 +11130,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 10025370,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Maline",
@@ -10720,7 +11152,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 318177661,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "10cc – Ekstrakoncert",
@@ -10741,7 +11174,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6111,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bernth",
@@ -10762,7 +11196,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 59741432,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Hudson Freeman",
@@ -10783,7 +11218,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9495038,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Mario Bakuna - Brazil in my heart",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-18",
+"time": "20:00",
+"price_min": 350,
+"price_max": 350,
+"price_text": "350 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/mario-bakuna",
+"id": "0c7972a3ee",
+"q": "Mario Bakuna",
+"listeners": 24,
+"fans": 24,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 12344184,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mary Ocher (DE)",
@@ -10804,7 +11262,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1059040,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Music House Brønshøj: Hurdy Gurdy",
@@ -10825,7 +11284,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tabloid",
@@ -10846,7 +11306,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1074243,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ugly Kid Joe",
@@ -10867,7 +11328,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5765,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Ryan Blotnick / Ned Ferm Group",
@@ -10888,7 +11350,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "KRISTOF HAHN",
@@ -10909,7 +11372,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 5484550,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ecco2k",
@@ -10930,7 +11394,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6073616,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter – 4. Ekstrakoncert",
@@ -10951,7 +11416,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Madison McFerrin (US)",
@@ -10972,7 +11438,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 11049226,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bloodred Hourglass",
@@ -10993,7 +11460,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 3668191,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Poul Krebs: Send lige en engel",
@@ -11014,7 +11482,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Rosalia De Souza Quarteto 55°",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-19",
+"time": "20:00",
+"price_min": 375,
+"price_max": 375,
+"price_text": "375 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/rosalia-de-souza-quarteto-55%C2%B0",
+"id": "def4a473c9",
+"q": "Rosalia De Souza Quarteto 55°",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter – 3. Ekstrakoncert",
@@ -11035,7 +11526,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Snuggle",
@@ -11056,7 +11548,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1402772,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "VINTERJAZZ 27. Inside Straight Quartet",
@@ -11077,7 +11570,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Tako Lako + Support: Looking For Duende",
@@ -11098,7 +11592,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Tegn + Claire Dickson, Marius Wankel & Halfdan Magnus Stefansson",
@@ -11119,7 +11614,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Zinssou Quartet",
@@ -11140,7 +11636,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 301506291,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "anamē (SE)",
@@ -11161,7 +11658,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 10095674,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "CKlub EriCKa",
@@ -11182,7 +11680,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
+},
+{
+"artist": "JazzKamikaze",
+"venue": "VEGA – Lille Vega",
+"date": "2027-02-19",
+"time": "21:00",
+"price_min": 285,
+"price_max": 285,
+"price_text": "285 kr. inkl. gebyr",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://vega.dk/event/jazzkamikaze-2027-02-19",
+"id": "a355e70569",
+"q": "JazzKamikaze",
+"listeners": 285,
+"fans": 285,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 99966,
+"area": "Vesterbro",
+"seen": "2026-12-22"
 },
 {
 "artist": "Kira Martini",
@@ -11203,7 +11724,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4897988,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "LILLE FUCKER",
@@ -11224,7 +11746,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 59190442,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -11245,7 +11768,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "LOBODA",
@@ -11266,7 +11790,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 819827,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Concerto Copenhagen: ”Probably the best orchestra in the world”",
@@ -11287,7 +11812,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Palmspree x HUSET præsenterer: Àbáse (HU/DE)",
@@ -11308,7 +11834,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bowery Room Præsenterer: The First Eloi (DE) + Catch The Breeze + Pinemoon",
@@ -11329,7 +11856,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "DATA x Basement",
@@ -11350,7 +11878,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Amble",
@@ -11371,7 +11900,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 311434351,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: Foo Fighters Tribute DK",
@@ -11392,7 +11922,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Rosalia De Souza Quarteto 55°",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-20",
+"time": "20:00",
+"price_min": 375,
+"price_max": 375,
+"price_text": "375 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/rosalia-de-souza-quarteto-55%C2%B0",
+"id": "5f8dd17a68",
+"q": "Rosalia De Souza Quarteto 55°",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "SINNE EEG GROUP",
@@ -11413,7 +11966,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Delphine Joussein CALAMITY + Npaksji",
@@ -11434,7 +11988,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Seoi Nage [DE] + Special Guests: Killing + Blodmåne",
@@ -11455,7 +12010,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Warhammer",
@@ -11476,7 +12032,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 65441,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mindekoncert Nicolai Munch-Hansen",
@@ -11497,7 +12054,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Michael Blicher funky piano kvartet",
@@ -11518,7 +12076,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "tonser",
@@ -11539,7 +12098,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 14986121,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "CLUB LIVE",
@@ -11560,7 +12120,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Chris Cain (USA)",
@@ -11581,7 +12142,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 401235,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dogbite [DE] + Support: Heva Vaupel",
@@ -11602,7 +12164,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "WIKI",
@@ -11623,7 +12186,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5858274,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Whitechapel",
@@ -11644,7 +12208,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 123972,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bombargo (CA)",
@@ -11665,7 +12230,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9846392,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Charlotte Wessels & The Obsessions",
@@ -11686,7 +12252,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Michael Learns To Rock – MLTR | DK 2027",
@@ -11707,7 +12274,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 497,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Westside Gunn",
@@ -11728,7 +12296,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8323782,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Marek Konarski, Johannes Vaht & Henrik Lund Holst Hansen",
@@ -11749,7 +12318,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Babykoncert med Malene Kjærgaard",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-22",
+"time": "10:00",
+"price_min": 260,
+"price_max": 260,
+"price_text": "Normal (En voksen og et barn: 260 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/babykoncert-med-malene-kj%C3%A6rgaard",
+"id": "1f16460762",
+"q": "Babykoncert med Malene Kjærgaard",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Tallest Man On Earth – ”Just Beyond Endless Mountain”",
@@ -11770,7 +12362,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 390168,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ævestaden (NO/SE)",
@@ -11791,7 +12384,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 126769732,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Frozen Soul",
@@ -11812,7 +12406,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 62453252,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Songs We Carry",
@@ -11833,7 +12428,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Comedy Tragedy Parody - Dominic Fike In Europe",
@@ -11854,7 +12450,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mad Foxes (FR)",
@@ -11875,7 +12472,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 11278844,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Science & Cocktails – The Universe: Reality or Simulation?",
@@ -11896,7 +12494,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
+},
+{
+"artist": "Veronika Rud",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-23",
+"time": "20:00",
+"price_min": 250,
+"price_max": 250,
+"price_text": "Normal: 250 DKK",
+"genre": "jazz",
+"sold_out": true,
+"url": "https://www.jazzhusmontmartre.dk/artists/veronika-rud",
+"id": "739e841b3f",
+"q": "Veronika Rud",
+"listeners": 69,
+"fans": 69,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 278393341,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Colour Haze [DE] + Support: Smokemaster [DE]",
@@ -11917,7 +12538,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Open Orchestra – Baltoppen",
@@ -11938,7 +12560,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 2498191,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bryggen Synger Sammen",
@@ -11959,7 +12582,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Julia Jacklin",
@@ -11980,7 +12604,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9252958,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Anouar Brahem (TN) – After the Last Sky",
@@ -12001,7 +12626,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Eivør",
@@ -12022,7 +12648,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 572019,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Uncle Acid & The Deadbeats",
@@ -12043,7 +12670,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4073029,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
+},
+{
+"artist": "Veronika Rud",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-24",
+"time": "20:00",
+"price_min": 250,
+"price_max": 250,
+"price_text": "Normal: 250 DKK",
+"genre": "jazz",
+"sold_out": true,
+"url": "https://www.jazzhusmontmartre.dk/artists/veronika-rud",
+"id": "bc6565a5a6",
+"q": "Veronika Rud",
+"listeners": 69,
+"fans": 69,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 278393341,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring…",
@@ -12064,7 +12714,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: ANDORRA",
@@ -12085,7 +12736,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jacob Fischer Hammond Organ Trio – Blues og Big Band",
@@ -12106,7 +12758,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "THE VELVETEERS",
@@ -12127,7 +12780,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 11121598,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Protomartyr",
@@ -12148,7 +12802,52 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4541009,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Vinterjazz Jam Session 24/2",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-24",
+"time": "21:30",
+"price_min": 0,
+"price_max": 0,
+"price_text": "Gratis",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/vinterjazz-x-jam-session24-2",
+"id": "deca8c2eac",
+"q": "Vinterjazz Jam Session 24/2",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Fra Stjerneborg til Rosenborg – en aften i Christian IV’s København",
+"venue": "Rundetaarn",
+"date": "2027-02-25",
+"time": "19:00",
+"price_min": 220,
+"price_max": 300,
+"price_text": "Voksen 300,- Studerende 220,-",
+"genre": "andet",
+"sold_out": false,
+"url": "https://www.rundetaarn.dk/event/fra-stjerneborg-til-rosenborg-en-aften-i-christian-ivs-koebenhavn/",
+"id": "e42ccf5c6e",
+"q": "Fra Stjerneborg til Rosenborg",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-22"
 },
 {
 "artist": "Inventory Release Koncer + Pancho (UK)",
@@ -12169,7 +12868,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Marcin – An Evening With Marcin",
@@ -12190,7 +12890,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 111003442,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "BIG WETT (AU)",
@@ -12211,7 +12912,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 187287697,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "HUGORM",
@@ -12232,7 +12934,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 83723872,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Himmelsk lys",
@@ -12253,7 +12956,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Jeff Ballard / Jesper Bodilsen / Niclas Knudsen - Transatlantic Power Trio",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-25",
+"time": "20:00",
+"price_min": 375,
+"price_max": 375,
+"price_text": "375 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/jeff-ballard-%2F-jesper-bodilsen-%2F-niclas-knudsen---transatlantic-power-trio",
+"id": "b57eeb22b3",
+"q": "Jeff Ballard / Jesper Bodilsen / Niclas Knudsen",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Keisha",
@@ -12274,7 +13000,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 327374,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Michael Learns To Rock – MLTR | DK 2027",
@@ -12295,7 +13022,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 497,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Total Hip Replacement & Anyankofo DK/GH – EKSTRA",
@@ -12316,7 +13044,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Rakta [BR]",
@@ -12337,7 +13066,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Caroline Bugala / Thomas Fonnesbæk / Eliel Lazo (FR/DK/CU)",
@@ -12358,7 +13088,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Himmelsk lys",
@@ -12379,7 +13110,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "INTET GLEMT INTET TILGIVET, 20 ÅR! DAG 1!: DØDNAVN + SVART LÄDER + DUCK SOUP + GUDDOMMELIG GALSKAB + SORT P-SKILT + RASKE PENGE + PIRAT RADIO DJ CREW + DEUTSCHE CLUB + RIBE UNDERGROUND / DJ HARDCORE BAJER + GULDMINEN",
@@ -12400,7 +13132,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Onipino",
@@ -12421,7 +13154,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "35plus-core: MADSEN & HANSEN / EKS-MÆND / HOLD KÆFT",
@@ -12442,7 +13176,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Operettebar",
@@ -12463,7 +13198,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Toner fra Badehotellet",
@@ -12484,7 +13220,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bella Kay",
@@ -12505,7 +13242,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 338703121,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band elsker Weather Report",
@@ -12526,7 +13264,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "HUGORM",
@@ -12547,7 +13286,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 83723872,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Himmelsk lys",
@@ -12568,7 +13308,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "I Think You're Awesome",
@@ -12589,7 +13330,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5637407,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
+},
+{
+"artist": "Jan Lundgren & Arild Andersen - Spring",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-26",
+"time": "20:00",
+"price_min": 420,
+"price_max": 420,
+"price_text": "420 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/jan-lundgren-arild-andersen-spring",
+"id": "7abe41c2f7",
+"q": "Jan Lundgren & Arild Andersen",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "OKAYNICO",
@@ -12610,7 +13374,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 284313651,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 2027 – Dana Alshihaby",
@@ -12631,7 +13396,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Carlo Ahead",
@@ -12652,7 +13418,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Utopia",
@@ -12673,7 +13440,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 64753,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Anton Eger kvartet",
@@ -12694,7 +13462,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "DEA MATRONA",
@@ -12715,7 +13484,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 52077002,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Total Hip Replacement & Anyankofo DK/GH",
@@ -12736,7 +13506,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -12757,7 +13528,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Cannonball 2027",
@@ -12778,7 +13550,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Klassiske minikoncerter for små lyttere",
@@ -12799,7 +13572,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Toner fra Badehotellet",
@@ -12820,7 +13594,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Himmelsk lys – Ekstrakoncert",
@@ -12841,7 +13616,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "INTET GLEMT INTET TILGIVET, 20 ÅR! DAG 2!: ASSASSINATORS + THE CHAINS + DE HØJE HÆLE + DREAM WARRIORS + KRIGSSKRÆMT + KRIME + SKATOL + VIDRO + ZYFILIS + DJ NIGHT GAUNT + DJ GORILLAFAR",
@@ -12862,7 +13638,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Siri Neel",
@@ -12883,7 +13660,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 15058103,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Teitur & Pernille",
@@ -12904,7 +13682,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Fire! Orchestra",
@@ -12925,7 +13704,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bygdetrapen (NO)",
@@ -12946,7 +13726,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band elsker Weather Report",
@@ -12967,7 +13748,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "DUSCH",
@@ -12988,7 +13770,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 349460581,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Guttural Disgorge",
@@ -13009,7 +13792,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 242035781,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "HUGORM",
@@ -13030,7 +13814,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 83723872,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Himmelsk lys – Ekstrakoncert",
@@ -13051,7 +13836,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Jan Lundgren & Arild Andersen - Spring",
+"venue": "Jazzhus Montmartre",
+"date": "2027-02-27",
+"time": "20:00",
+"price_min": 420,
+"price_max": 420,
+"price_text": "420 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/jan-lundgren-arild-andersen-spring",
+"id": "2140ede48c",
+"q": "Jan Lundgren & Arild Andersen",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "NEBULAH",
@@ -13072,7 +13880,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12002414,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Niarn",
@@ -13093,7 +13902,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 11988,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "På sporet af Proust – koncertfortælling med Ellen Hillingsø",
@@ -13114,7 +13924,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Roxy Jules + Green Tea Bitches",
@@ -13135,7 +13946,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1492655,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz: Wes Banderson [UK]",
@@ -13156,7 +13968,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Anders Gaardmand Kvartet",
@@ -13177,7 +13990,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Chad & The Chain Gang (UK/DK)",
@@ -13198,7 +14012,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dengue Dengue Dengue PE",
@@ -13219,7 +14034,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4784352,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Alaska Blonde – Release Koncert",
@@ -13240,7 +14056,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Cannonball 2027",
@@ -13261,7 +14078,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jomi & Pia Raug med Frihedskæmperne",
@@ -13282,7 +14100,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Toner fra Badehotellet",
@@ -13303,7 +14122,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjaz 27. BACK THEN – Sahra Da Silva & Hans Knudsen",
@@ -13324,7 +14144,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Cassandra Complex [UK] + Special Guest: Rhys Fulber [CA]",
@@ -13345,7 +14166,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Stone Sober + Raw Umbra",
@@ -13366,7 +14188,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 137250682,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dead Poet Society",
@@ -13387,7 +14210,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4231855,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sunnan",
@@ -13408,7 +14232,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 171783617,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vinterjazz 27. Niels Hp",
@@ -13429,7 +14254,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "soccer Committee & Fergus Jones NL/SCT",
@@ -13450,7 +14276,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Jan Harbeck, Ida Hvid & Janus Templeton",
@@ -13471,7 +14298,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Blanco White",
@@ -13492,7 +14320,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9208946,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Party Cannon + Internal Bleeding",
@@ -13513,7 +14342,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6896519,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "MONDAY JUKE JOINT w. Brett Perkins",
@@ -13534,7 +14364,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Saint Etienne – Farewell European Tour",
@@ -13555,7 +14386,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 2822,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Hesse Kassel CL",
@@ -13576,7 +14408,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 176911417,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Outlander in Concert",
@@ -13597,7 +14430,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sasha Keable",
@@ -13618,7 +14452,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4750386,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "WISHY",
@@ -13639,7 +14474,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 13681561,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "This Is Lorelei",
@@ -13660,7 +14496,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12635619,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -13681,7 +14518,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "DEEP TISSUE - Feel the sound. Move your body. Stay connected.",
@@ -13702,7 +14540,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 10927080,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mike Andersen - Solo",
@@ -13723,7 +14562,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 434525,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -13744,7 +14584,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bicep",
@@ -13765,7 +14606,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 369056,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
+},
+{
+"artist": "Club Coyote",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-03",
+"time": "20:00",
+"price_min": 250,
+"price_max": 250,
+"price_text": "Normal: 250 DKK",
+"genre": "jazz",
+"sold_out": true,
+"url": "https://www.jazzhusmontmartre.dk/artists/club-coyote",
+"id": "7ed5be4240",
+"q": "Club Coyote",
+"listeners": 10,
+"fans": 10,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 381397891,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Cooper Alan",
@@ -13786,7 +14650,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 11166040,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "De Største Sange med Dirch Passer – Fortolket af Peter Mygind & Cecilie Stenspil",
@@ -13807,7 +14672,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Funky Times (DE)",
@@ -13828,7 +14694,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 94166992,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -13849,7 +14716,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kid Francescoli",
@@ -13870,7 +14738,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 56333,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Caroline Bugala/Thomas Fonnesbæk trio",
@@ -13891,7 +14760,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "SLAGGER LUND",
@@ -13912,7 +14782,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 53433642,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Jam Session 3/3",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-03",
+"time": "21:30",
+"price_min": 0,
+"price_max": 0,
+"price_text": "Gratis",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/",
+"id": "d33554b7a0",
+"q": "Jam Session 3/3",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of Mona Moroni",
@@ -13933,7 +14826,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "B-Joe's Blues Joint",
@@ -13954,7 +14848,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Graveyard & Blues Pills",
@@ -13975,7 +14870,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "CS Nielsen Band + Strawberry Jesus",
@@ -13996,7 +14892,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Luisi & Igor Levit",
@@ -14017,7 +14914,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "BUNT.",
@@ -14038,7 +14936,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6741503,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
+},
+{
+"artist": "Bob Rockwell Quintet - Sonny Rollins Night",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-04",
+"time": "20:00",
+"price_min": 375,
+"price_max": 375,
+"price_text": "375 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/bob-rockwell-quintet-sonny-rollins-night",
+"id": "6babc3a2d0",
+"q": "Bob Rockwell Quintet",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Brujeria [MX/US] + Special Guest: Criminal [CL]",
@@ -14059,7 +14980,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fenja",
@@ -14080,7 +15002,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4772057,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "MADSEN",
@@ -14101,7 +15024,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12817,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sam Quealy (AU)",
@@ -14122,7 +15046,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 133632762,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Sulaf SD",
@@ -14143,7 +15068,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 149507112,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of Mona Moroni",
@@ -14164,7 +15090,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Slush Eyes",
@@ -14185,7 +15112,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 339615871,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "mini SPOILR",
@@ -14206,7 +15134,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -14227,7 +15156,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vesterbro Rock Fest 2027",
@@ -14248,7 +15178,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Luisi & Igor Levit",
@@ -14269,7 +15200,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -14290,7 +15222,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
+},
+{
+"artist": "Bob Rockwell Quintet - Sonny Rollins Night",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-05",
+"time": "20:00",
+"price_min": 375,
+"price_max": 375,
+"price_text": "375 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/bob-rockwell-quintet-sonny-rollins-night",
+"id": "7483d2a6e2",
+"q": "Bob Rockwell Quintet",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "KALEO",
@@ -14311,7 +15266,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1138351,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Karsten Skovgaard Trio",
@@ -14332,7 +15288,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 366562572,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "LAY",
@@ -14353,7 +15310,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1644588,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Saxon",
@@ -14374,7 +15332,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8552,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "BLAZE FESTIVAL + THE KVB + WINONA RYDERS",
@@ -14395,7 +15354,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "INSIDE STRAIGHT",
@@ -14416,7 +15376,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 389647,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jersey",
@@ -14437,7 +15398,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 489669,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Slush Eyes - Ekstrakoncert",
@@ -14458,7 +15420,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 339615871,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kom og syng - Mozarts Requiem – Workshop",
@@ -14479,7 +15442,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Matthæuspassionen 300 år",
@@ -14500,7 +15464,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Workshopkoncert - Mozarts Requiem",
@@ -14521,7 +15486,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of Mona Moroni",
@@ -14542,7 +15508,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vesterbro Rock Fest 2027",
@@ -14563,7 +15530,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bianca Steck (ES)",
@@ -14584,7 +15552,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 67614582,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Emma Sehested Høeg",
@@ -14605,7 +15574,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 10623717,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Haiden Henderson",
@@ -14626,7 +15596,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12686143,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Katinka",
@@ -14647,7 +15618,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 281038,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
+},
+{
+"artist": "Miriam Mandipira Quartet",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-06",
+"time": "20:00",
+"price_min": 325,
+"price_max": 325,
+"price_text": "325 DKK",
+"genre": "jazz",
+"sold_out": true,
+"url": "https://www.jazzhusmontmartre.dk/artists/miriam-mandipira-quartet",
+"id": "f24b23d091",
+"q": "Miriam Mandipira Quartet",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "REZN [US] + Special Guest: Coltaine [DE]",
@@ -14668,7 +15662,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of Mona Moroni – Ekstrakoncert",
@@ -14689,7 +15684,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jakob Elvstrøm Quartet",
@@ -14710,7 +15706,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5335401,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mozarts Requiem",
@@ -14731,7 +15728,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -14752,7 +15750,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -14773,7 +15772,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Hazlett",
@@ -14794,7 +15794,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 11350714,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jacob Banks",
@@ -14815,7 +15816,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4562106,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Paula Cole (US) – THIS FIRE: 30",
@@ -14836,7 +15838,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 467,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Teddy Swims - The UGLY Tour",
@@ -14857,7 +15860,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 64927672,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Jan Harbeck, Morten Ankarfeldt & Janus Templeton",
@@ -14878,7 +15882,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Smote + Phil Langero + Poul Erik Nielsen",
@@ -14899,7 +15904,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 286459,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Heather Nova – 2027 The Orchard Tour",
@@ -14920,7 +15926,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 3244,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Teddy Swims - The UGLY Tour",
@@ -14941,7 +15948,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 64927672,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "UngKlang",
@@ -14962,7 +15970,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 184762547,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "James Felice & Will Lawrence duo (US)",
@@ -14983,7 +15992,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Rocket Man",
@@ -15004,7 +16014,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9411784,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester – Ekstrakoncert",
@@ -15025,7 +16036,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "New Orleans Jam Session",
@@ -15046,7 +16058,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Raindogs - Celebrating Tom Waits",
@@ -15067,7 +16080,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 115230,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Rocket Man",
@@ -15088,7 +16102,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 9411784,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester",
@@ -15109,7 +16124,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
+},
+{
+"artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-10",
+"time": "20:00",
+"price_min": 675,
+"price_max": 675,
+"price_text": "675 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/chris-potter-trio-feat.-matt-brewer-kendrick-scott",
+"id": "cee0d0a853",
+"q": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Dina Ögon",
@@ -15130,7 +16168,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 130705932,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Emei",
@@ -15151,7 +16190,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8819978,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -15172,7 +16212,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kool & The Gang",
@@ -15193,7 +16234,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 305,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jeppe Tuxen/Stefan Pasborg",
@@ -15214,7 +16256,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Charlotte Adigéry & Bolis Pupul",
@@ -15235,7 +16278,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 417577522,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tjeknavorian & Symphonie Fantastique",
@@ -15256,7 +16300,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alif Hilal (formerly Lyra Pramuk) US",
@@ -15277,7 +16322,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 405528352,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bluai",
@@ -15298,7 +16344,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 81648312,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-11",
+"time": "20:00",
+"price_min": 675,
+"price_max": 675,
+"price_text": "675 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/chris-potter-trio-feat.-matt-brewer-kendrick-scott",
+"id": "4ec5862248",
+"q": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Isam B – Institution (20-års jubilæumskoncert)",
@@ -15319,7 +16388,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 161987,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "School of X",
@@ -15340,7 +16410,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12542054,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "MARK EITZEL",
@@ -15361,7 +16432,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 66365,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Chanpan",
@@ -15382,7 +16454,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 227241605,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "ROMES",
@@ -15403,7 +16476,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1648210,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "10 års jubilæum Vinyltroll-records / Vinyltrolden",
@@ -15424,7 +16498,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "INGA BARI + Signal",
@@ -15445,7 +16520,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 338775051,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Wacken Metal Battle 2027",
@@ -15466,7 +16542,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Big Band & Folkemusik Galla – En Nordisk Odyssé",
@@ -15487,7 +16564,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "SVAEV",
@@ -15508,7 +16586,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 346487391,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-12",
+"time": "20:00",
+"price_min": 675,
+"price_max": 675,
+"price_text": "675 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/chris-potter-trio-feat.-matt-brewer-kendrick-scott",
+"id": "555edc7b0f",
+"q": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Getdown Services",
@@ -15529,7 +16630,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 118628202,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mad Caddies (US) – FÅ BILLETTER",
@@ -15550,7 +16652,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 955,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Michael® Starring Ben - Direct From The West End",
@@ -15571,7 +16674,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "PUNK ROCKS RIOT",
@@ -15592,7 +16696,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Simone Tang",
@@ -15613,7 +16718,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 8542094,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Coco Zhao",
@@ -15634,7 +16740,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 260970,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tjeknavorian & Symphonie Fantastique",
@@ -15655,7 +16762,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "BON JOVI DK",
@@ -15676,7 +16784,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 637,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kiitos för allting + Mikaela Finne",
@@ -15697,7 +16806,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 246984322,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Oh Hiroshima (SE) + TÖRZS (HU)",
@@ -15718,7 +16828,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 1491684,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "Artigeardit",
@@ -15739,7 +16850,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 10470275,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Pigekorets forår",
@@ -15760,7 +16872,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Isak Danielson",
@@ -15781,7 +16894,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4046251,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kalaset",
@@ -15802,7 +16916,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 63332512,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
+},
+{
+"artist": "Kristin Korb / Jocelyn Gould / Kristian Leth",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-13",
+"time": "20:00",
+"price_min": 420,
+"price_max": 420,
+"price_text": "420 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/kristin-korb-jocelyn-gould-kristian-leth",
+"id": "e6de9f32a0",
+"q": "Kristin Korb / Jocelyn Gould / Kristian Leth",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "MOSHPIT MAYHEM 5: Social Decline + Terrorpy + Sola Mortem + Mite",
@@ -15823,7 +16960,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nordvest"
+"area": "Nordvest",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ocean Grove",
@@ -15844,7 +16982,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1092036,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Passenger",
@@ -15865,7 +17004,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 16398,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tomode (SE)",
@@ -15886,7 +17026,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 96635632,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Frederik Ø",
@@ -15907,7 +17048,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 172195367,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Coco Zhao",
@@ -15928,7 +17070,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 260970,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fuglen Pippin og den musikalske samling",
@@ -15949,7 +17092,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Forårsfornemmelser og tidens ende",
@@ -15970,7 +17114,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Pigekorets forår",
@@ -15991,7 +17136,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kærligheden med Muff & Hammer – og hvordan vi har sunget den gennem tiden",
@@ -16012,7 +17158,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "The Chameleons",
@@ -16033,7 +17180,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8531,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jamsession – Alec Haavik, Morten Ankarfeldt & Janus Templeton",
@@ -16054,7 +17202,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
+},
+{
+"artist": "Babykoncert med Malene Kjærgaard",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-15",
+"time": "10:00",
+"price_min": 260,
+"price_max": 260,
+"price_text": "Normal (En voksen og et barn: 260 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/babykoncert-med-malene-kj%C3%A6rgaard",
+"id": "c97d7f8023",
+"q": "Babykoncert med Malene Kjærgaard",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester – 4. Ekstrakoncert",
@@ -16075,7 +17246,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Pigekorets forår",
@@ -16096,7 +17268,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester – 3. Ekstrakoncert",
@@ -16117,7 +17290,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Pianister i Diamanten: Julia Fischer (DE) og Yulianna Avdeeva (RU)",
@@ -16138,7 +17312,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Inge Andersen Trio",
@@ -16159,7 +17334,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Lumï",
@@ -16180,7 +17356,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 351995392,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Marika Hackman",
@@ -16201,7 +17378,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 3714521,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Atusji",
@@ -16222,7 +17400,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 50179202,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Thulcandra [DE] + Special Guests: Yoth Iria [GR] + Support: Vorga [DE]",
@@ -16243,7 +17422,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester – 2. Ekstrakoncert",
@@ -16264,7 +17444,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "ILUKA (AU) – FÅ BILLETTER (support: PEGGY (US))",
@@ -16285,7 +17466,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 1634629,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -16306,7 +17488,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Medium Build",
@@ -16327,7 +17510,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8783186,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kjeld Lauritsens Hammond Explosion",
@@ -16348,7 +17532,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "DR Vokalensemblets påskekoncert",
@@ -16369,7 +17554,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kendall Lujan",
@@ -16390,7 +17576,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 154257272,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "LARS VIRKLI & F L E M M I N G – MELLEM OS TOUR",
@@ -16411,7 +17598,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Prokofjev & Piazzolla",
@@ -16432,7 +17620,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Astrid Bondo. Support: Ella Olympia",
@@ -16453,7 +17642,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Daniel Schulz",
@@ -16474,7 +17664,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5222603,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Iceboy Violet UK",
@@ -16495,7 +17686,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 112613602,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kalaset – Ekstra",
@@ -16516,7 +17708,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 63332512,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ruby Haunt",
@@ -16537,7 +17730,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 11870749,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Soft Analog (TR)",
@@ -16558,7 +17752,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 75900882,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Wolfgang Muthspiel Chamber Trio",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-18",
+"time": "20:00",
+"price_min": 350,
+"price_max": 350,
+"price_text": "350 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/wolfgang-muthspiel-chamber-trio",
+"id": "e195f4a539",
+"q": "Wolfgang Muthspiel Chamber Trio",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "John Carroll Kirby – Piano Works Europe Tour 2027",
@@ -16579,7 +17796,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 12170976,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kjeld Lauritsens Hammond Explosion",
@@ -16600,7 +17818,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nessa Barrett",
@@ -16621,7 +17840,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 102421912,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Vesterbro Beat Dage 2027",
@@ -16642,7 +17862,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Nielsens 5.",
@@ -16663,7 +17884,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Frederiksberg"
+"area": "Frederiksberg",
+"seen": "2026-12-01"
 },
 {
 "artist": "James Blunt",
@@ -16684,7 +17906,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 287,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Mallory Knox",
@@ -16705,7 +17928,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 632970,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Oskar med k",
@@ -16726,7 +17950,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 201300177,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Wolfgang Muthspiel Chamber Trio",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-19",
+"time": "20:00",
+"price_min": 350,
+"price_max": 350,
+"price_text": "350 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/wolfgang-muthspiel-chamber-trio",
+"id": "085e571f8c",
+"q": "Wolfgang Muthspiel Chamber Trio",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fimiguerrero",
@@ -16747,7 +17994,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 67328722,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "King Buffalo",
@@ -16768,7 +18016,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5417305,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Kjeld Lauritsens Hammond Explosion",
@@ -16789,7 +18038,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Tip On In med Oscar Mukherjee",
@@ -16810,7 +18060,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Ulla Abdullas CocobongoBand: Sille Krokodille-show (3-9 år)",
@@ -16831,7 +18082,8 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet"
+"area": "Andet",
+"seen": "2026-12-01"
 },
 {
 "artist": "Bjørn Eidsvåg med band",
@@ -16852,7 +18104,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Acid Arab",
@@ -16873,7 +18126,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4844362,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "Fvneral Fvkk [DE]",
@@ -16894,7 +18148,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Hermanos Gutiérrez",
@@ -16915,7 +18170,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4617291,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-01"
 },
 {
 "artist": "RUST In Peace: AC/DC Powerjam",
@@ -16936,7 +18192,30 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-01"
+},
+{
+"artist": "Søren Bebe Trio",
+"venue": "Jazzhus Montmartre",
+"date": "2027-03-20",
+"time": "20:00",
+"price_min": 350,
+"price_max": 350,
+"price_text": "350 DKK",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://www.jazzhusmontmartre.dk/artists/s%C3%B8ren-bebe-trio",
+"id": "238828e012",
+"q": "Søren Bebe Trio",
+"listeners": 677,
+"fans": 677,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 301564,
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Trentemøller",
@@ -16957,7 +18236,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 5210,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Relevance 2027 - Ten Year Anniversary",
@@ -16978,7 +18258,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Snorre Kirk Scandinavian Quartet",
@@ -16999,7 +18280,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "THREE FOR SILVER",
@@ -17020,7 +18302,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6397102,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Trepac",
@@ -17041,7 +18324,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4325293,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-01"
 },
 {
 "artist": "Umberto Porcaro Band (ITA)",
@@ -17062,7 +18346,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-01"
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -17083,7 +18368,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-21"
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -17104,7 +18390,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Østerbro"
+"area": "Østerbro",
+"seen": "2026-12-21"
 },
 {
 "artist": "Bjørn Eidsvåg med band",
@@ -17125,7 +18412,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-21"
 },
 {
 "artist": "Solemn Brigham (US)",
@@ -17146,7 +18434,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 13429791,
-"area": "Nørrebro"
+"area": "Nørrebro",
+"seen": "2026-12-21"
 },
 {
 "artist": "Hermanos Gutiérrez",
@@ -17167,7 +18456,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4617291,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-21"
 },
 {
 "artist": "Palaye Royale",
@@ -17188,7 +18478,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4029489,
-"area": "Vesterbro"
+"area": "Vesterbro",
+"seen": "2026-12-21"
 },
 {
 "artist": "Jamsession – Andreas Fryland, August Hofman Bøegh & Casper Tovgaard Christensen",
@@ -17209,7 +18500,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 4476649,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-21"
 },
 {
 "artist": "Chase Matthew",
@@ -17230,7 +18522,8 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 63538312,
-"area": "Indre By"
+"area": "Indre By",
+"seen": "2026-12-21"
 },
 {
 "artist": "Grade 2",
@@ -17251,11 +18544,100 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 8287736,
-"area": "Amager"
+"area": "Amager",
+"seen": "2026-12-21"
+},
+{
+"artist": "Trio con Brio Copenhagen: New Voices (3:3)",
+"venue": "Den Sorte Diamant – Dronningesalen",
+"date": "2027-03-23",
+"time": "19:30",
+"price_min": 235,
+"price_max": 235,
+"price_text": "235 kr. (normalpris)",
+"genre": "klassisk",
+"sold_out": false,
+"url": "https://www.kb.dk/arrangementer/trio-con-brio-copenhagen-new-voices-33",
+"id": "84595fccf7",
+"q": "Trio con Brio Copenhagen: New Voices",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Indre By",
+"seen": "2026-12-22"
+},
+{
+"artist": "Alizade",
+"venue": "Pumpehuset",
+"date": "2027-03-23",
+"time": "20:00",
+"price_min": 310,
+"price_max": 310,
+"price_text": "310 kr. inkl. gebyr",
+"genre": "hiphop",
+"sold_out": false,
+"url": "https://pumpehuset.dk/koncerter/alizade/",
+"id": "e152ce5efd",
+"q": "Alizade",
+"listeners": 6624,
+"fans": 6624,
+"pic": "https://cdn-images.dzcdn.net/images/artist/d7614f9672deb6fa3f0a8785f3c9c4c1/250x250-000000-80-0-0.jpg",
+"deal": false,
+"spotify_id": null,
+"deezer_id": 1631705,
+"area": "Indre By",
+"seen": "2026-12-22"
+},
+{
+"artist": "Lizzy McAlpine",
+"venue": "Poolen",
+"date": "2027-03-23",
+"time": "20:00",
+"price_min": 484,
+"price_max": 484,
+"price_text": "484 kr.",
+"genre": "folk",
+"sold_out": false,
+"url": "https://poolen.dk/concerts/lizzy-mcalpine/",
+"id": "14ca17d704",
+"q": "Lizzy McAlpine",
+"listeners": 133726,
+"fans": 133726,
+"pic": "https://cdn-images.dzcdn.net/images/artist/5337742c9d803925eacdb5c0ec77269d/250x250-000000-80-0-0.jpg",
+"deal": false,
+"spotify_id": null,
+"deezer_id": 14157839,
+"area": "Andet",
+"seen": "2026-12-22"
+},
+{
+"artist": "Slow Magic (US)",
+"venue": "RUST",
+"date": "2027-03-23",
+"time": "20:00",
+"price_min": 200,
+"price_max": 200,
+"price_text": "200 kr.",
+"genre": "elektronisk",
+"sold_out": false,
+"url": "https://www.ticketmaster.dk/event/956993944",
+"id": "2b294d5872",
+"q": "Slow Magic",
+"listeners": 19401,
+"fans": 19401,
+"pic": "https://cdn-images.dzcdn.net/images/artist/b2032dd2e5f538c803b16be568ec6085/250x250-000000-80-0-0.jpg",
+"deal": false,
+"spotify_id": null,
+"deezer_id": 1709547,
+"area": "Nørrebro",
+"seen": "2026-12-22"
 }
 ];
-const SNAP="21. december 2026 kl. 22:28";
-const START="2026-12-21",END="2027-03-22";
+const SNAP="22. december 2026 kl. 11:53";
+const START="2026-12-22",END="2027-03-23";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -17306,7 +18688,7 @@ $('sum').textContent=WD[pd(TODAY).getDay()].slice(0,3)+' '+TODAY.slice(8,10)+'.'
 $('snap').textContent='Opdateret '+SNAP;$('copy').textContent='KBH/LIVE © '+TODAY.slice(0,4);
 
 // all: "Hele programmet" (fuld liste uden filter). showHidden: vis det, Min smag skjuler.
-const st={time:'',deals:false,favs:false,fresh:false,genre:'',q:'',venue:'',area:'',month:'',maxPrice:'',hideSold:false,hideUnknown:false,day:'',all:false,showHidden:false};
+const st={time:'',deals:false,favs:false,fresh:false,ann:false,genre:'',q:'',venue:'',area:'',month:'',maxPrice:'',hideSold:false,hideUnknown:false,day:'',all:false,showHidden:false};
 const favs=new Set();
 const KNOWN=new Set(D.map(e=>e.id));
 const FKEY='koncert-favs';
@@ -17527,9 +18909,9 @@ function drawHome(P,S){
  // Alt i aften er gået i gang: en linje videre til i morgen i stedet for en tom sektion
  if(S.tonight.items.length)h+=sec('tonight','I aften',esc(cap(longd(TODAY))),cards(S.tonight.items),S.tonight.total,'koncerter i aften');
  else if(S.tonight.total)h+=sec('tonight','I aften',esc(cap(longd(TODAY))),`<p class="none"><button class="see" type="button" data-see="tomorrow">Intet mere i aften – se i morgen <span aria-hidden="true">→</span></button></p>`,0,'');
+ if(S.announced.items.length)h+=sec('ann','Lige annonceret','Nye på programmet de seneste 7 dage',rows(byWhen(S.announced.items)),S.announced.total,'nye koncerter');
  if(S.week.items.length)h+=sec('week','Denne uge','I morgen til og med '+esc(longd(iso(wEnd)).replace(/^\S+ /,'')),rows(byWhen(S.week.items)),S.week.total,'koncerter de næste 7 dage');
  if(S.deals.items.length)h+=sec('deals','Billige bud','Populære navne til lav pris og billige aftener på små scener',rows(byWhen(S.deals.items)),S.deals.total,'billige bud');
- if(S.fresh&&S.fresh.items.length)h+=sec('fresh','Nyt siden sidst','Kommet til siden dit sidste besøg',rows(S.fresh.items),S.fresh.total,'nye koncerter');
  if(!h){$('list').innerHTML=`<div class="empty"><h2>Ingen koncerter at vise</h2><p>Min smag skjuler alt. Ret den, eller vis de skjulte.</p></div>`;return}
  h+=`<div class="allp"><button class="allb" type="button" data-see="all"><span><span aria-hidden="true">→ </span><u>Hele programmet</u></span><small>${S.all.total} koncerter efter dato</small></button></div>`;
  $('list').innerHTML=h;
@@ -17550,7 +18932,7 @@ function draw(){
  let r=P.filter(e=>matches(e,st,TODAY,view()));
  const hid=tasteOn()?D.filter(e=>matches(e,st,TODAY,view())&&tasteHides(e,TASTE)).length:0;
  if(sort==='p')r=[...r].sort((a,b)=>(a.price_min??1e9)-(b.price_min??1e9)||a.date.localeCompare(b.date));
- $('count').innerHTML=(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':'')+hidNote(hid);
+ $('count').innerHTML=(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':'')+(st.ann?' annonceret den seneste uge':'')+hidNote(hid);
  if(!r.length){
   const [h,msg]=st.favs&&!favs.size?['Ingen favoritter endnu','Tryk på ♥ ved en koncert for at gemme den.']:st.time==='tonight'?['Ingen koncerter passer','Der er ingen koncerter i aften med de valgte filtre.']:['Ingen koncerter passer','Prøv at fjerne et filter eller nulstil dem alle.'];
   $('list').innerHTML=`<div class="empty"><h2>${h}</h2><p>${msg}</p><button class="reset" type="button" data-reset>Nulstil filtre</button></div>`;return}
@@ -17569,7 +18951,7 @@ function pickDate(li,id){
 }
 function reset(keepHash){
  $('q').value='';$('qx').hidden=true;for(const id of['m','v','a','p'])$(id).value='';$('s').value='d';$('so').checked=$('nk').checked=false;
- Object.assign(st,{time:'',deals:false,favs:false,fresh:false,genre:'',q:'',day:'',all:false,showHidden:false});shared=null;if(!keepHash)clearHash();readPanel();wk=0;draw();
+ Object.assign(st,{time:'',deals:false,favs:false,fresh:false,ann:false,genre:'',q:'',day:'',all:false,showHidden:false});shared=null;if(!keepHash)clearHash();readPanel();wk=0;draw();
 }
 $('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;draw()});
 $('qx').addEventListener('click',()=>{$('q').value='';st.q='';$('qx').hidden=true;draw();$('q').focus()});
@@ -17598,8 +18980,8 @@ $('list').addEventListener('click',ev=>{
 });
 // "Se alle" på forsiden: åbn den fulde liste med det tilsvarende filter
 function seeAll(k){
- if(k==='tonight')st.time='tonight';else if(k==='tomorrow')st.day=iso(add(pd(TODAY),1));else if(k==='week')st.time='week';else if(k==='deals')st.deals=true;else if(k==='fresh')st.fresh=true;else st.all=true;
- const c=k==='deals'?'deals':k==='fresh'?'fresh':k==='all'||k==='tomorrow'?null:'time';
+ if(k==='tonight')st.time='tonight';else if(k==='tomorrow')st.day=iso(add(pd(TODAY),1));else if(k==='week')st.time='week';else if(k==='deals')st.deals=true;else if(k==='fresh')st.fresh=true;else if(k==='ann')st.ann=true;else st.all=true;
+ const c=k==='deals'?'deals':k==='fresh'?'fresh':k==='all'||k==='tomorrow'||k==='ann'?null:'time';
  draw();
  const b=c&&$('chips').querySelector(`.chip[data-k="${c}"][aria-pressed=true]`);
  if(b)rove(b);
