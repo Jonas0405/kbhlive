@@ -88,21 +88,47 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .more-btn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:99px;font-size:11px}
 .more-btn b:empty{display:none}
 
-/* Flere filtre */
-.panel{margin-top:12px;padding:18px;background:var(--bg);border:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px}
+/* Filtre: panel under fanerne på brede skærme, bundark på telefon */
+.panel{margin-top:-1px;background:var(--bg);border:1px solid var(--rule)}
 .panel[hidden]{display:none}
-label.f{display:flex;flex-direction:column;gap:6px;font:500 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
-select{min-height:44px;padding:8px 10px;font:15px/1.3 var(--sans);letter-spacing:0;text-transform:none;background:var(--bg);border:1px solid var(--line-2);border-radius:0;color:var(--text);width:100%}
+.panel:focus{outline:none}
+.ph1{display:none}
+.pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc{padding:20px;min-width:0}
+.pc+.pc{border-left:1px solid var(--line)}
+.fs+.fs{margin-top:22px}
+.fs h3{margin:0 0 10px;font:600 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.fs h3 small{margin-left:6px;font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--text-3)}
+.pls{display:flex;flex-wrap:wrap;gap:8px}
+.pl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:0;background:var(--bg);color:var(--text);font-size:14.5px;font-weight:500}
+.pl:hover:not([disabled]){border-color:var(--rule);background:var(--hover)}
+.pl small{font:500 12px/1 var(--mono);color:var(--text-3);font-variant-numeric:tabular-nums}
+.pl .sw{flex:none;width:9px;height:9px;border-radius:50%;background:var(--gc,var(--text-3))}
+.pl[aria-pressed=true]{background:var(--inv);border-color:var(--inv);color:var(--on-inv);font-weight:700}
+.pl[aria-pressed=true] small{color:var(--on-inv)}
+.pl[disabled]{opacity:.4;cursor:default}
+select{min-height:44px;padding:8px 10px;font:15px/1.3 var(--sans);background:var(--bg);border:1px solid var(--line-2);border-radius:0;color:var(--text);width:100%}
 select:hover{border-color:var(--rule)}
-.chks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.chks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:var(--inv);margin:0}
-.reset{margin-inline-start:auto;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line-2);border-radius:0;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.chk input{flex:none;width:18px;height:18px;accent-color:var(--inv);margin:0}
+.reset{min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line-2);border-radius:0;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .reset:hover{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
-.cal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+.pf{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+.pf .chk{margin-right:auto}
+.pf .go{padding:0 20px;background:var(--inv);color:var(--on-inv);border-color:var(--inv);font-variant-numeric:tabular-nums}
+.scrim{display:none}
+/* Aktive filtre: altid synlige, hver kan fjernes med ét tryk */
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act[hidden]{display:none}
+.act button{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 11px;border:1px solid var(--line-2);border-radius:0;background:var(--hover);color:var(--text);font-size:14px;font-weight:500}
+.act button:hover{border-color:var(--rule)}
+.act button span{font-size:11px;color:var(--text-2)}
+.act .clr{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}
+.cal{margin-top:14px}
 .calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.calh h3{margin:0;flex:1;font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.calh h3 small{display:block;color:var(--text-3);font-weight:500}
+.calh h4{margin:0;flex:1;font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.calh h4 small{display:block;color:var(--text-3);font-weight:500}
 .nav{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:0;background:transparent;font-size:20px;line-height:1}
 .nav:hover:not([disabled]){background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
 .nav[disabled]{opacity:.3;cursor:default}
@@ -118,64 +144,47 @@ select:hover{border-color:var(--rule)}
 .d[disabled]{opacity:.3;cursor:default}
 .d:focus-visible{outline-offset:-3px}
 
-/* Faneblade */
-.fbar{position:relative;margin-top:14px}
-.chips{display:flex;flex-wrap:wrap;padding:1px 0 0 1px}
-.chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin:-1px 0 0 -1px;padding:0 16px;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--text);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;flex:none}
-.chip:hover{background:var(--hover)}
-.chip:focus-visible{outline-offset:-4px}
-.chip[aria-pressed=true]{background:var(--inv);color:var(--on-inv);font-weight:700}
-.chip .nd{width:7px;height:7px;border-radius:50%;background:var(--signal)}
-.chip svg{flex:none;transition:transform .2s}
-.gw{display:inline-flex;flex:none}
-.gw .chip{flex:1 1 auto}
-.gw.on .chip{background:var(--inv);color:var(--on-inv);font-weight:700;padding-right:8px}
-.chip[aria-expanded=true]{background:var(--inv);color:var(--on-inv)}
-.chip[aria-expanded=true] svg{transform:rotate(180deg)}
-.gx{display:none;place-items:center;min-width:44px;min-height:44px;margin:-1px 0 0 -1px;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--inv);color:var(--on-inv)}
-.gx span{font-size:12px;font-weight:800;line-height:1}
-.gx:hover{background:var(--text-2)}
-.gw.on .gx{display:grid}
-.gx:focus-visible{outline-offset:-4px}
-
-/* Paneler: genrevælger og Min smag. Popover på brede skærme, bundark på smalle */
-.gp{position:absolute;z-index:40;top:calc(100% + 8px);left:var(--gpx,0px);width:min(380px,100%);padding:14px;background:var(--bg);border:1px solid var(--rule);opacity:0;transform:translateY(-4px);transition:opacity .14s ease-out,transform .16s ease-out}
-.gp[hidden]{display:none}
-.gp.open{opacity:1;transform:none}
-.gp:focus{outline:none}
-.gph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
-.gph h2{margin:0;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
-.gph .btn{padding:0;font-size:16px}
-.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:1px 0 0 1px}
-.g{display:flex;align-items:center;gap:10px;min-height:44px;margin:-1px 0 0 -1px;padding:0 12px;border:1px solid var(--line-2);border-radius:0;background:var(--bg);color:var(--text);font-size:15px;font-weight:500;text-align:start}
-.g>span:first-child{flex:1}
-.g:hover{background:var(--hover)}
-.g:focus-visible{outline-offset:-4px}
-.g small{font:500 12px/1 var(--mono);color:var(--text-3);font-variant-numeric:tabular-nums}
-.g .sw{flex:none;width:10px;height:10px;border:2px solid var(--gc,var(--text-3));border-radius:50%}
-.g.zero{color:var(--text-3)}
-.g.all{grid-column:1/-1}
-.g[aria-pressed=true]{background:var(--inv);color:var(--on-inv);font-weight:700}
-.g[aria-pressed=true] small{color:var(--on-inv)}
-.g[aria-pressed=true] .sw{border-color:var(--on-inv);background:var(--on-inv)}
-.scrim{display:none}
-.grab2{display:none}
+/* Faner: én visning ad gangen. Otte ens felter, så de altid går op i en eller to rækker */
+.tabs{display:grid;grid-template-columns:repeat(8,auto);margin-top:14px;padding:1px 0 0 1px}
+.tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;margin:-1px 0 0 -1px;padding:0 8px;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--text);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tab:hover{background:var(--hover)}
+.tab:focus-visible{outline-offset:-4px}
+.tab[aria-pressed=true]{background:var(--inv);color:var(--on-inv);font-weight:700}
+.tab small{font-size:11px;font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+.tab[aria-pressed=true] small{color:var(--on-inv)}
+.tab .ws{display:none}
+@media(max-width:1079px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:767px){
- .gp{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:min(78dvh,640px);overflow-y:auto;overscroll-behavior:contain;padding:22px 16px calc(18px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--rule);opacity:1;transform:translateY(calc(100% + 24px));transition:transform .26s cubic-bezier(.2,.8,.2,1)}
- .gp.open{transform:none}
- .grab2{display:block;position:absolute;top:8px;left:50%;translate:-50% 0;width:40px;height:3px;background:var(--line-2)}
- .g{min-height:52px}
+ .tab{padding:0 2px;font-size:11.5px;letter-spacing:.03em;gap:5px}
+ .tab .wl{display:none}.tab .ws{display:inline}
+ .panel{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;max-height:min(88dvh,760px);display:flex;flex-direction:column;border-width:1px 0 0;transform:translateY(calc(100% + 24px));transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+ .panel.open{transform:none}
+ .ph1{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line)}
+ .ph1 h2{margin:0;font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+ .ph1 .btn{border:0;font-size:16px}
+ .pb{display:block;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+ .pc{padding:18px 16px}
+ .pc+.pc{border-left:0;padding-top:4px}
+ .pl{min-height:44px}
+ .pf{flex-wrap:wrap;padding:6px 16px calc(12px + env(safe-area-inset-bottom))}
+ .pf .chk{flex:1 0 100%}
+ .pf .go{flex:1}
  .scrim{display:block;position:fixed;inset:0;z-index:39;background:var(--scrim);opacity:0;transition:opacity .2s}
  .scrim[hidden]{display:none}
  .scrim.open{opacity:1}
+ body.noscroll{overflow:hidden}
 }
 
 .cnt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:8px}
 .count{margin:0;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
 .count b{color:var(--text);font-weight:700}
 .count:focus{outline:none}
-.nl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px 0 10px;border:0;background:none;color:var(--text);font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
-.nl[hidden]{display:none}
+.srt{display:flex;flex:none}
+.srt[hidden]{display:none}
+.srt button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--text-3);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.srt button:hover{color:var(--text)}
+.srt button[aria-pressed=true]{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.srt button:last-child{padding-right:0}
 
 /* Register */
 main{padding-bottom:56px}
@@ -206,6 +215,7 @@ ol.ev{list-style:none;margin:0;padding:0}
 .gt{--tagc:var(--gc,var(--text-3));display:inline-flex;align-items:center;min-height:22px;padding:1px 9px 0;border:1px solid var(--tagc);border-radius:99px;color:var(--tagc);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 @media(hover:hover){.r:hover .gt{--tagc:#000}}
 .p{grid-area:p;text-align:end;font:600 13px/1.3 var(--mono);text-transform:uppercase;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.p.unk{white-space:normal}
 .p small{display:block;margin-inline-start:auto;max-width:15em;font:400 11px/1.3 var(--mono);text-transform:none;color:var(--fg3);white-space:normal}
 .p.unk{color:var(--fg3);font-weight:400}
 .dsw{grid-column:2/-1}
@@ -243,7 +253,8 @@ ol.ev{list-style:none;margin:0;padding:0}
 .empty{margin-top:26px;padding:48px 20px;text-align:center;border:1px solid var(--line-2);color:var(--text-2)}
 .empty h2{margin:0;font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.03em}
 .empty p{margin:8px auto 0;max-width:34em;font-size:15px;color:var(--text-2)}
-.empty .reset{margin:20px auto 0;display:block;border-color:var(--rule)}
+.outs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.empty .reset{border-color:var(--rule)}
 
 /* ⋯-menu */
 .km{position:fixed;z-index:45;min-width:228px;background:var(--bg);border:1px solid var(--rule);opacity:0;transform:translateY(-4px);transition:opacity .12s ease-out,transform .14s ease-out}
@@ -328,13 +339,16 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .hero img.bad{display:none}
 .card .hero{margin:-18px -18px 10px;border:0;border-bottom:1px solid var(--line)}
 /* Lige annonceret: plakatvæg */
-.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-left:1px solid var(--line)}
+.tiles{list-style:none;margin:14px 0 0;border-top:1px solid var(--rule);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-left:1px solid var(--line)}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:0 0 16px;background:var(--bg);min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tile .hero{border:0;border-bottom:1px solid var(--line)}
 .tile .hero.none{display:grid;place-items:center;color:var(--gc,var(--text-3));font:800 clamp(44px,9vw,72px)/1 var(--mono);text-transform:uppercase;background:repeating-linear-gradient(135deg,#0b0b0b 0 10px,#000 10px 20px)}
 .tile .tdate{position:absolute;left:0;top:0;z-index:1;padding:6px 9px 5px;background:var(--bg);font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .tile .tdate small{font-weight:500;color:var(--text-3)}
 .tile h3{margin:4px 12px 0;font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile h3 button{all:unset;cursor:pointer}
+.tile h3 button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.tile .fav{position:absolute;right:0;top:0;z-index:1;border:0;background:var(--bg)}
 .tile .tv{margin:0 12px;font-size:13.5px;color:var(--text-2);overflow-wrap:anywhere}
 .tile .tp{margin:0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 12.5px/1.3 var(--mono);text-transform:uppercase}
 .tile .tp.unk{color:var(--text-3);font-weight:500}
@@ -384,18 +398,6 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .allb:focus-visible{outline-offset:-3px}
 /* I sektionen Billige bud siger mærket ikke noget nyt */
 .sec[aria-labelledby=h-deals] .bd.deal{display:none}
-.hid{color:var(--text-3)}
-.hid button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--text);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
-/* Min smag */
-.ctlw{position:relative}
-.tp .tpd{margin:0 0 12px;font-size:14px;color:var(--text-2)}
-.tp h3{margin:16px 0 8px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
-.tp .chk{min-height:44px}
-.tpa{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.tpa .reset{margin:0}
-.tpa .go{border-color:var(--rule);padding:0 22px}
-@media(min-width:768px){.tp{left:auto;right:0;width:min(440px,100%)}}
-@media(max-width:767px){.tp .g{min-height:44px}.tpa{position:sticky;z-index:1;bottom:calc(-18px - env(safe-area-inset-bottom));margin:12px -16px 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));background:var(--bg)}}
 /* Footer */
 /* Plads under teksten, så den faste Til toppen-knap (48px + 16px luft) aldrig dækker stregen eller teksten */
 .foot{border-top:1px solid var(--rule);padding-block:16px calc(96px + env(safe-area-inset-bottom));font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
@@ -421,9 +423,6 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
  .card .x{margin:0}
  .dsw{grid-column:2/-1}
 }
-@media(max-width:820px){
- .panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:12px 10px}
-}
 /* Telefon: dato og knapper på én linje øverst, så kunstnernavnet får hele bredden */
 @media(max-width:600px){
  .r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d x" "a a" "m m";gap:4px 8px;padding:10px 2px 14px}
@@ -436,12 +435,7 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
  .dsw{grid-column:1/-1}
 }
 @media(max-width:480px){
- .chip,.gw{flex:1 1 auto}
- .chip{padding:0 12px}
- .ctl .more-btn .lbl{display:none}
  .more-btn{padding:0 14px}
- .chks{gap:0 16px}
- .reset{margin-inline-start:0}
  .dnum{font-size:38px}
  .a h3{font-size:16px}
  .sec{margin-top:40px}
@@ -477,58 +471,37 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
    <div class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <label class="sr" for="q">Søg kunstner, spillested eller genre</label>
-    <input type="search" id="q" placeholder="Søg kunstner eller sted" autocomplete="off" aria-keyshortcuts="/">
+    <input type="search" id="q" placeholder="Søg navn eller sted" autocomplete="off" aria-keyshortcuts="/">
     <button class="qx" id="qx" type="button" aria-label="Ryd søgning" hidden><span aria-hidden="true">✕</span></button>
     <kbd class="kh" aria-hidden="true" title="Tryk / for at søge">/</kbd>
    </div>
-   <button class="more-btn" id="tb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tp" aria-label="Min smag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8L8 13.5l-4.3-4 5.8-.7z"/></svg><span class="lbl">Min smag</span><b id="tbc" aria-hidden="true"></b></button>
-   <button class="more-btn" id="mb" type="button" aria-expanded="false" aria-controls="more"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">Flere filtre</span><span class="sr" id="mbn"></span><b id="mbc" aria-hidden="true"></b></button>
+   <button class="more-btn" id="mb" type="button" aria-expanded="false" aria-controls="more"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">Filtre</span><span class="sr" id="mbn"></span><b id="mbc" aria-hidden="true"></b></button>
   </div>
-  <div class="scrim" id="ts" hidden></div>
-  <div class="gp tp" id="tp" role="dialog" aria-modal="false" aria-labelledby="tpt" tabindex="-1" hidden>
-   <span class="grab2" aria-hidden="true"></span>
-   <div class="gph"><h2 id="tpt">Min smag</h2><button class="btn" id="tpx" type="button" aria-label="Luk Min smag">✕</button></div>
-   <p class="tpd">Dine genrer kommer først i udvalget. Børnekoncerter er kun med i udvalget, hvis du vælger Børn. Det, du slår fra, skjules overalt.</p>
-   <h3 id="tpgh">Foretrukne genrer</h3>
-   <div class="gg" id="tpg" role="group" aria-labelledby="tpgh"></div>
-   <h3>Skjul</h3>
-   <label class="chk" for="tsk"><input type="checkbox" id="tsk">Børnekoncerter</label>
-   <label class="chk" for="tsc"><input type="checkbox" id="tsc">Koncerter i kirker</label>
-   <label class="chk" for="tso"><input type="checkbox" id="tso">Koncerter uden genre</label>
-   <div class="tpa"><button class="reset" id="tpr" type="button">Ryd</button><button class="btn go" id="tpsv" type="button">Gem</button></div>
-  </div>
-  </div>
-  <div class="panel" id="more" hidden>
-   <label class="f" for="v">Spillested<select id="v"></select></label>
-   <label class="f" for="a">Bydel<select id="a"></select></label>
-   <label class="f" for="m">Måned<select id="m"></select></label>
-   <label class="f" for="p">Maks pris<select id="p">
-    <option value="">Alle priser</option><option value="0">Kun gratis</option><option value="150">Op til 150 kr.</option><option value="250">Op til 250 kr.</option><option value="400">Op til 400 kr.</option><option value="600">Op til 600 kr.</option></select></label>
-   <label class="f" for="s">Sortér<select id="s"><option value="d">Dato</option><option value="p">Billigste først</option></select></label>
-   <div class="chks">
-    <label class="chk" for="so"><input type="checkbox" id="so">Skjul udsolgte</label>
-    <label class="chk" for="nk"><input type="checkbox" id="nk">Skjul ukendt pris</label>
-    <button class="reset" id="rs" type="button">Nulstil</button>
-   </div>
-   <div class="cal" role="group" aria-labelledby="wkh">
-    <div class="calh">
-     <button class="nav" id="pw" type="button" aria-label="Forrige uge">‹</button>
-     <h3 id="wkh">Vælg dag</h3>
-     <button class="nav" id="nw" type="button" aria-label="Næste uge">›</button>
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Vælg visning"></div>
+  <div class="scrim" id="ps" hidden></div>
+  <section class="panel" id="more" aria-labelledby="moreh" tabindex="-1" hidden>
+   <div class="ph1"><h2 id="moreh">Filtre</h2><button class="btn" id="px" type="button" aria-label="Luk filtre">✕</button></div>
+   <div class="pb">
+    <div class="pc">
+     <div class="fs" role="group" aria-labelledby="fh-g"><h3 id="fh-g">Genre <small>vælg gerne flere</small></h3><div class="pls" id="fg"></div></div>
+     <div class="fs" role="group" aria-labelledby="fh-p"><h3 id="fh-p">Pris</h3><div class="pls" id="fp"></div></div>
+     <div class="fs" role="group" aria-labelledby="fh-a"><h3 id="fh-a">Bydel <small>vælg gerne flere</small></h3><div class="pls" id="fa"></div></div>
     </div>
-    <div class="days" id="days"></div>
+    <div class="pc">
+     <div class="fs" role="group" aria-labelledby="fh-m"><h3 id="fh-m">Hvornår</h3><div class="pls" id="fm"></div>
+      <div class="cal" role="group" aria-labelledby="wkh">
+       <div class="calh"><button class="nav" id="pw" type="button" aria-label="Forrige uge">‹</button><h4 id="wkh"></h4><button class="nav" id="nw" type="button" aria-label="Næste uge">›</button></div>
+       <div class="days" id="days"></div>
+      </div></div>
+     <div class="fs"><h3><label for="v">Spillested</label></h3><select id="v"></select></div>
+     <div class="fs" role="group" aria-labelledby="fh-h"><h3 id="fh-h">Skjul</h3>
+      <div class="chks" id="fh"><label class="chk"><input type="checkbox" data-hide="hideSold">Udsolgte</label><label class="chk"><input type="checkbox" data-hide="noKids">Børnekoncerter</label><label class="chk"><input type="checkbox" data-hide="noChurch">Koncerter i kirker</label><label class="chk"><input type="checkbox" data-hide="noOther">Uden genre</label></div></div>
+    </div>
    </div>
-  </div>
-  <div class="fbar" id="fbar">
-   <div class="chips" id="chips" role="toolbar" aria-label="Hurtigfiltre"></div>
-   <div class="scrim" id="gs" hidden></div>
-   <div class="gp" id="gp" role="dialog" aria-modal="false" aria-labelledby="gpt" tabindex="-1" hidden>
-    <span class="grab2" aria-hidden="true"></span>
-    <div class="gph"><h2 id="gpt">Vælg genre</h2><button class="btn" id="gpx" type="button" aria-label="Luk genrevælger">✕</button></div>
-    <div class="gg" id="gg"></div>
-   </div>
-  </div>
-  <div class="cnt"><p class="count" id="count" aria-live="polite"></p><button class="nl" id="nl" type="button" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Nulstil<span class="sr"> alle filtre</span></button></div>
+   <div class="pf"><label class="chk" for="rem"><input type="checkbox" id="rem">Husk til næste gang</label><button class="reset" id="rs" type="button">Ryd</button><button class="btn go" id="pgo" type="button"></button></div>
+  </section>
+  <div class="act" id="act" role="group" aria-label="Aktive filtre" hidden></div>
+  <div class="cnt"><p class="count" id="count" aria-live="polite"></p><div class="srt" id="srt" role="group" aria-label="Sortér" hidden><button type="button" data-sort="d"></button><button type="button" data-sort="p">Pris</button></div></div>
   <div class="shr" id="shr" hidden></div>
   <div class="share" id="share" hidden></div>
  </div>
@@ -575,13 +548,13 @@ function matches(e, state, today, favs) {
   const q = (s.q || '').trim().toLowerCase();
   if (q && !(e.artist + ' ' + e.venue + ' ' + e.genre).toLowerCase().includes(q)) return false;
   if (s.month && !e.date.startsWith(s.month)) return false;
-  if (s.genre && e.genre !== s.genre) return false;
+  if (s.genres && s.genres.length && !s.genres.includes(e.genre)) return false;
   if (s.venue && e.venue.split(' – ')[0] !== s.venue) return false;
-  if (s.area && e.area !== s.area) return false;
+  if (s.areas && s.areas.length && !s.areas.includes(e.area)) return false;
   if (s.maxPrice === '0' && !(e.price_min === 0 && !e.price_max)) return false;
   if (s.maxPrice && s.maxPrice !== '0' && !(e.price_min != null && e.price_min <= +s.maxPrice)) return false;
   if (s.hideSold && e.sold_out) return false;
-  if (s.hideUnknown && e.price_min == null) return false;
+  if (tasteHides(e, s)) return false;
   if (s.day && e.date !== s.day) return false;
   if (s.time === 'tonight' && e.date !== today) return false;
   if (s.time === 'week') {
@@ -594,7 +567,6 @@ function matches(e, state, today, favs) {
   }
   if (s.deals && !e.deal) return false;
   if (s.favs && !(favs && favs.has(e.id))) return false;
-  if (s.fresh && !(s.newIds && s.newIds.has(e.id))) return false;
   if (s.ann && !(e.seen && e.seen >= weekAgo(today))) return false;
   return true;
 }
@@ -633,22 +605,37 @@ function deezerEmbedUrl(id) {
 }
 
 // Antal koncerter pr. genre under de øvrige filtre (den valgte genre ignoreres).
-function genreCounts(events, state, today, favs) {
-  const s = Object.assign({}, state, { genre: '' });
+// Antal koncerter pr. værdi (genre, bydel, spillested) under de øvrige filtre.
+// key er filterets felt i state; get henter værdien fra koncerten.
+function facetCounts(events, state, key, get, today, favs) {
+  const s = Object.assign({}, state, { [key]: null });
   const by = {};
   let total = 0;
   for (const e of events) {
     if (!matches(e, s, today, favs)) continue;
     total++;
-    if (e.genre) by[e.genre] = (by[e.genre] || 0) + 1;
+    const v = get(e);
+    if (v) by[v] = (by[v] || 0) + 1;
   }
   return { total, by };
 }
 
-// Er mindst ét filter aktivt (knaprække, søgning eller Flere filtre)? Sortering tæller ikke.
-function anyFilter(s) {
-  return !!(s.time || s.deals || s.favs || s.genre || (s.q || '').trim() || s.venue || s.month ||
-    s.maxPrice || s.hideSold || s.hideUnknown || s.day || s.fresh || s.ann || s.area || s.all);
+// Antal aktive filtre i filterpanelet. Fanerne (I aften, Billige bud ...), søgning og sortering tæller ikke.
+function filterCount(s) {
+  return (s.genres || []).length + (s.areas || []).length +
+    [s.venue, s.month, s.day, s.maxPrice, s.hideSold, s.noKids, s.noChurch, s.noOther].filter(Boolean).length;
+}
+
+// Gemte filtre ("Husk mine valg"). Ugyldigt indhold giver null; ukendte felter ignoreres.
+const LG_PREF_FLAGS = ['hideSold', 'noKids', 'noChurch', 'noOther'];
+function parsePrefs(raw) {
+  let o;
+  try { o = JSON.parse(raw); } catch (_) { return null; }
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  const strs = (v) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string' && x))] : []);
+  const p = { genres: strs(o.genres), areas: strs(o.areas), maxPrice: /^\d{1,4}$/.test(o.maxPrice) ? String(o.maxPrice) : '' };
+  for (const k of LG_PREF_FLAGS) p[k] = o[k] === true;
+  return p;
 }
 
 // Relative dagnavne til dagsoverskrifter. today og date er 'YYYY-MM-DD'.
@@ -891,17 +878,14 @@ function pickSections(events, today, taste, newIdSet, now) {
   const wk = vis.filter((e) => e.date > today && e.date <= wEnd);
   const dl = vis.filter((e) => e.deal);
   const fr = newIdSet && newIdSet.size ? vis.filter((e) => newIdSet.has(e.id)) : [];
-  const an = vis.filter((e) => e.seen && e.seen >= weekAgo(today));
-  // Rækkefølgen bestemmer, hvilken sektion der får en koncert: nyheder før ugens program
   const tonight = pick(tn, 3, 0, (e) => notStarted(e) && !e.sold_out);
-  const announced = pick(an, 8);
   return {
-    tonight, announced, week: pick(wk, 8, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null,
+    tonight, week: pick(wk, 8, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null,
     all: { total: vis.length }, hidden: events.filter((e) => e.date >= today).length - vis.length,
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, genreCounts, anyFilter, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, firstOpen, pickSections };
+if (typeof module !== 'undefined') module.exports = { upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, facetCounts, filterCount, parsePrefs, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, firstOpen, pickSections };
 
 {
 let D=[
@@ -995,7 +979,7 @@ let D=[
 "deezer_id": 14543311,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_Anton_Westerlin_2026-1200x630.jpg"
 },
 {
 "artist": "Night Before Christmas Concert - Jake Green Band",
@@ -1018,7 +1002,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/jake_night-before-x2.webp"
 },
 {
 "artist": "Christmas Blues Jam w/ Alain Apaloo",
@@ -1179,7 +1163,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/c29b59ba1b16972a4de35b0196e15d8556dc5c91-3508x4961.jpg"
 },
 {
 "artist": "Pil – Ekstrakoncert",
@@ -1292,7 +1276,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -1340,7 +1324,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_f3943822caac4c788f8bb50233279550~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/Bobolebo.jpg"
 },
 {
 "artist": "Kind mod Kind",
@@ -1361,9 +1345,9 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 158528882,
-"area": "Andet",
+"area": "Refshaleøen",
 "seen": "2026-12-01",
-"img": null
+"img": "https://poolen.dk/wp-content/uploads/Kind-mod-Kind.jpg"
 },
 {
 "artist": "Magtens Korridorer",
@@ -1432,7 +1416,7 @@ let D=[
 "deezer_id": 167558,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SortSol_2026-1200x630.jpg"
 },
 {
 "artist": "DEPECHE MODE TRIBUTE",
@@ -1547,7 +1531,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_673cd5b06be74792861cf11d59371b3c~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/bobo_moreno_soulshakers_SQ.jpg"
 },
 {
 "artist": "PEDE B",
@@ -1593,7 +1577,7 @@ let D=[
 "deezer_id": 167558,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SortSol_2026-1200x630.jpg"
 },
 {
 "artist": "ALAIN APALOO",
@@ -1616,7 +1600,7 @@ let D=[
 "deezer_id": 6290716,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Alain.jpg"
 },
 {
 "artist": "Fini Sings With Friends",
@@ -1662,7 +1646,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_673cd5b06be74792861cf11d59371b3c~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/bobo_moreno_soulshakers_SQ.jpg"
 },
 {
 "artist": "Christian Brøns",
@@ -1685,7 +1669,7 @@ let D=[
 "deezer_id": 1571847,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Christian-Broens.jpg"
 },
 {
 "artist": "Outlandish",
@@ -1708,7 +1692,7 @@ let D=[
 "deezer_id": 715,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/Hjemmeside_Kalender_Outlandish_2026-1200x630.jpg"
 },
 {
 "artist": "Søren Høst Kvartet",
@@ -1846,7 +1830,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/5f3prryu/2605-nytaarskoncert-hero-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Bobo Moreno / Ole Kock Hansen / Bo Stief",
@@ -1869,7 +1853,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_f3943822caac4c788f8bb50233279550~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/Bobolebo.jpg"
 },
 {
 "artist": "Magtens Korridorer",
@@ -1892,7 +1876,7 @@ let D=[
 "deezer_id": 185923,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_MagtensKorridorer_2026-1200x630.jpg"
 },
 {
 "artist": "Drop Inn Jazz Jam – The NYE Session",
@@ -2007,7 +1991,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/5f3prryu/2605-nytaarskoncert-hero-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Nytårsgalla 2026",
@@ -2053,7 +2037,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/ndaj2t1u/dj-betty-b.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Nytaarskoncert",
@@ -2076,7 +2060,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/5f3prryu/2605-nytaarskoncert-hero-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Nytårsgalla 2026",
@@ -2168,7 +2152,7 @@ let D=[
 "deezer_id": 6290716,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Alain.jpg"
 },
 {
 "artist": "Malene Kjærgård – A La Fontaine Celebration",
@@ -2651,7 +2635,7 @@ let D=[
 "deezer_id": 6310248,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SYL_2027-1200x630.jpg"
 },
 {
 "artist": "the BOWIE tribute",
@@ -2743,7 +2727,7 @@ let D=[
 "deezer_id": 8645926,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Wesmo_2027-1200x630.jpg"
 },
 {
 "artist": "Out Of Season",
@@ -2858,7 +2842,7 @@ let D=[
 "deezer_id": 1010509,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Snowfox_Post_1080x1080.png"
 },
 {
 "artist": "Nytårskoncert – Ekstrakoncert",
@@ -2950,7 +2934,7 @@ let D=[
 "deezer_id": 1150958,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Iceage_2026-1200x630.jpg"
 },
 {
 "artist": "RUST In Peace: Ozzy Jam",
@@ -3042,7 +3026,7 @@ let D=[
 "deezer_id": 8834312,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Kamelen_2027-1200x630.jpg"
 },
 {
 "artist": "Martin Schack – Tough Tenors",
@@ -3114,29 +3098,6 @@ let D=[
 "img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "Klassiske Minikoncerter",
-"venue": "Krudttønden",
-"date": "2027-01-10",
-"time": "11:00",
-"price_min": 40,
-"price_max": 40,
-"price_text": "40 kr.",
-"genre": "børn",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter",
-"id": "be24d12dc4",
-"q": "Klassiske Minikoncerter",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Østerbro",
-"seen": "2026-12-01",
-"img": null
-},
-{
 "artist": "Sallys Far",
 "venue": "DR Koncerthuset – Studie 2",
 "date": "2027-01-10",
@@ -3178,7 +3139,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -3594,7 +3555,7 @@ let D=[
 "deezer_id": 214384135,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Kvadrillers_2026-1200x630.jpg"
 },
 {
 "artist": "MOJO BLUES JAM w/Jake Green, Marvin Radford, Laust Krudtmejer & Carsten Milner",
@@ -3686,7 +3647,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_FolketsFestival_2027-1200x630.jpg"
 },
 {
 "artist": "Vinterbyhaven 2027",
@@ -3709,7 +3670,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Karaoke-billede-til-web.webp"
 },
 {
 "artist": "Honeck & Beethovens 3.",
@@ -3847,7 +3808,7 @@ let D=[
 "deezer_id": 396197,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Rigmor_2026-1200x630.jpg"
 },
 {
 "artist": "Stillborn",
@@ -4054,7 +4015,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_FolketsFestival_2027-1200x630.jpg"
 },
 {
 "artist": "Ébène Kvartetten: Beethovens strygekvartetter (3:6)",
@@ -4100,7 +4061,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/ca95ff4e484ac12c1a846756ccc85fa69219f135-3000x4000.jpg"
 },
 {
 "artist": "He Who Saw The Abyss + Nothing Noble + Support: Enchiridion",
@@ -4215,7 +4176,7 @@ let D=[
 "deezer_id": 126352122,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Fabrak_16.09.25_0210-@Sebastian-Vistisen-Toft-kopi-e1788770283382.jpg"
 },
 {
 "artist": "Snorre Kirk Quartet",
@@ -4376,7 +4337,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/uwnjnvxc/bond_live_meta_1200x630.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Science & Cocktails: Inside Your Inner Voice",
@@ -4558,7 +4519,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -4606,7 +4567,7 @@ let D=[
 "deezer_id": 12784,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/TBDM_20220702_0008_highres-wide_1000x700-C22website-kopi.jpg"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 8. Ekstrakoncert",
@@ -4767,7 +4728,7 @@ let D=[
 "deezer_id": 16803,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/PETS_horitzontal.jpeg"
 },
 {
 "artist": "Godt Gået Frej - Release Koncert",
@@ -4836,7 +4797,7 @@ let D=[
 "deezer_id": 1563138,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/u/l/a/4f4e252e-2ec0-4ea9-915a-f4d30cd53ede.png"
 },
 {
 "artist": "True Crime",
@@ -4882,7 +4843,7 @@ let D=[
 "deezer_id": 253871962,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_IvyBeKind_2027-1200x630.jpg"
 },
 {
 "artist": "BLUES JAM w/ Chris Copen, Laust Krudtmejer & Carsten Milner",
@@ -5112,7 +5073,7 @@ let D=[
 "deezer_id": 1563138,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/u/l/a/4f4e252e-2ec0-4ea9-915a-f4d30cd53ede.png"
 },
 {
 "artist": "RUST In Peace: PITCHBLACK (support: At The Beach)",
@@ -5158,7 +5119,7 @@ let D=[
 "deezer_id": 7810760,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Wicky_2027-1200x630.jpg"
 },
 {
 "artist": "Souled on Funk",
@@ -5250,7 +5211,7 @@ let D=[
 "deezer_id": 65201,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Mala-pix1.jpg"
 },
 {
 "artist": "THOR FARLOV",
@@ -5342,7 +5303,7 @@ let D=[
 "deezer_id": 9365064,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/LIFESICK_01-e1779887736866.jpg"
 },
 {
 "artist": "CORNAMUSA – World of Pipe Rock and Irish Dance",
@@ -5365,7 +5326,7 @@ let D=[
 "deezer_id": 151748,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/b1fhe4te/cm27-billetlugen_meta-bild-1200x630.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Night Expo, Dusk Rituals, Last Lorenzo",
@@ -5457,7 +5418,7 @@ let D=[
 "deezer_id": 1563138,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/u/l/a/4f4e252e-2ec0-4ea9-915a-f4d30cd53ede.png"
 },
 {
 "artist": "Marstein",
@@ -5480,7 +5441,7 @@ let D=[
 "deezer_id": 183268547,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Marstein_2027-1200x630.jpg"
 },
 {
 "artist": "Stygg",
@@ -5708,7 +5669,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -5756,7 +5717,7 @@ let D=[
 "deezer_id": 151748,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/b1fhe4te/cm27-billetlugen_meta-bild-1200x630.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 5. Ekstrakoncert",
@@ -5825,7 +5786,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/p/b/n/040d1b29-7b3f-4572-a4a0-bb107dcd0080.jpg"
 },
 {
 "artist": "Jamsession – Rolf Thofte, Matthias Flemming Petri & Henrik Lund Holst Hansen",
@@ -5892,7 +5853,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -6032,7 +5993,7 @@ let D=[
 "deezer_id": 334988,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_MICO_2027-1200x630.jpg"
 },
 {
 "artist": "Moyka (NO)",
@@ -6285,7 +6246,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Albertslund_Terror_Korps_2027-1200x630.jpg"
 },
 {
 "artist": "Elsked",
@@ -6308,7 +6269,7 @@ let D=[
 "deezer_id": 216175795,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Elsked.jpg"
 },
 {
 "artist": "Caleb Caudle (USA)",
@@ -6331,7 +6292,7 @@ let D=[
 "deezer_id": 1015455,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/caleb.jpeg"
 },
 {
 "artist": "Stjernedirigenten og Mozart",
@@ -6377,7 +6338,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/50d66877a1f1c2740bd076026ed2c62f720b6932-2160x2700.jpg"
 },
 {
 "artist": "Purpur",
@@ -6445,6 +6406,29 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
+"seen": "2026-12-01",
+"img": null
+},
+{
+"artist": "JUNO",
+"venue": "Basement",
+"date": "2027-01-29",
+"time": "19:30",
+"price_min": 90,
+"price_max": 110,
+"price_text": "Forsalg 90 kr. Dørsalg 110 kr.",
+"genre": "pop",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/juno",
+"id": "519b6b4a23",
+"q": "Juno",
+"listeners": 9140,
+"fans": 9140,
+"pic": "https://cdn-images.dzcdn.net/images/artist/fc5b115a71c52940761f9b04461aac17/250x250-000000-80-0-0.jpg",
+"deal": true,
+"spotify_id": null,
+"deezer_id": 8499,
+"area": "Frederiksberg",
 "seen": "2026-12-01",
 "img": null
 },
@@ -6561,7 +6545,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VU2027-vegadk01-1200x630.jpg"
 },
 {
 "artist": "Vinterjazz: Debre Damo Dining Orchestra + Support: Landet + NATFEST: DJ Dingo Tracks + Circle-Work",
@@ -6607,7 +6591,7 @@ let D=[
 "deezer_id": 216175795,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Elsked.jpg"
 },
 {
 "artist": "LOUISE BRÜEL BAND",
@@ -6791,7 +6775,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/ac0e6aba1798af9a50895ea1a57c430670aa6cb9-1072x1408.jpg"
 },
 {
 "artist": "When COPENHELL Freezes Over 2027",
@@ -6814,7 +6798,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_WhenCopenhellFreezesOver_2027-1200x630.jpg"
 },
 {
 "artist": "Part Time Records præsenterer: Pleaser / Bubbling Well / Pelts",
@@ -6998,7 +6982,7 @@ let D=[
 "deezer_id": 216175795,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Elsked.jpg"
 },
 {
 "artist": "Jeppe Zacho Quartet",
@@ -7274,7 +7258,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_330b91fe95f9484b89ccdf7442f94d7a~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/magnus_carlson3_SQ.jpg"
 },
 {
 "artist": "Peter Ingemann, Henrik Strube, Peer Frost, Hans Fagt & Jens Haack",
@@ -7343,7 +7327,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/p5nfrad3/1200-x-630.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Magnus Carlson & The Moon Ray Quintet",
@@ -7366,7 +7350,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_330b91fe95f9484b89ccdf7442f94d7a~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/magnus_carlson3_SQ.jpg"
 },
 {
 "artist": "Scientist JM – EKSTRA",
@@ -7504,7 +7488,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_35898ad64f124a26b4e9270ec81ca8a4~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/rumpistol_new_SQ.jpg"
 },
 {
 "artist": "Saint Just",
@@ -7596,7 +7580,7 @@ let D=[
 "deezer_id": 74582192,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_TheMaryWallopers_2027-1200x630.jpg"
 },
 {
 "artist": "Timm Mehli",
@@ -7663,7 +7647,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -7734,7 +7718,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_9147b37a9e744bc0b2980a494364127c~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/vinter_jam_SQ.jpg"
 },
 {
 "artist": "Movement Shaped Like a Heart præsenterer: Simple Shoes + European Music Collective + Raek Indover",
@@ -7849,7 +7833,7 @@ let D=[
 "deezer_id": 5483662,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Beaks_2027-1200x630.jpg"
 },
 {
 "artist": "Damkapellet DK",
@@ -7895,7 +7879,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_27ca6da0242142d1b7cba244d42d6c81~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/ken_vinter_SQ.jpg"
 },
 {
 "artist": "Music House Brønshøj: B-Joe – En aften i Lades Kælder",
@@ -7916,7 +7900,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -7941,7 +7925,7 @@ let D=[
 "deezer_id": 4849444,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SchÃ¦fer_2027-1200x630.jpg"
 },
 {
 "artist": "The Bird Experience (NL)",
@@ -7985,7 +7969,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -8033,7 +8017,7 @@ let D=[
 "deezer_id": 130746632,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_EeeGee_2027-1200x630.jpg"
 },
 {
 "artist": "SKLOSS",
@@ -8100,7 +8084,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -8194,7 +8178,7 @@ let D=[
 "deezer_id": 1029585,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/oqqjw3dz/the-tribute-to-abba_1920x800.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Vennefestival",
@@ -8309,7 +8293,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_4e37fdfdd0d94c76b844388b8c1c61b4~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/sinne_fonnes2_sq.jpg"
 },
 {
 "artist": "Vinterjazz 27. Chris Andersen Quartet Featuring Joanna Wojtkiewicz (DK/PL)",
@@ -8353,7 +8337,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -8401,7 +8385,7 @@ let D=[
 "deezer_id": 130746632,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_EeeGee_2027-1200x630.jpg"
 },
 {
 "artist": "Madra Salach",
@@ -8424,7 +8408,7 @@ let D=[
 "deezer_id": 294001461,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_MadraSalach_2027-1200x630.jpg"
 },
 {
 "artist": "PRIMITIVE RING",
@@ -8516,7 +8500,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/0399f65d8eb5ed403b1f66ce11393b248a9be657-1209x1600.jpg"
 },
 {
 "artist": "Øyunn (DK/NO) + Blister Pearl (NO)",
@@ -8677,7 +8661,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1142870988157155"
 },
 {
 "artist": "Sinne Eeg & Thomas Fonnesbæk",
@@ -8700,7 +8684,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_4e37fdfdd0d94c76b844388b8c1c61b4~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/sinne_fonnes2_sq.jpg"
 },
 {
 "artist": "Still of the Night – A Whitesnake Experience",
@@ -8744,7 +8728,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -8769,7 +8753,7 @@ let D=[
 "deezer_id": 130746632,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_EeeGee_2027-1200x630.jpg"
 },
 {
 "artist": "Carlina de Place",
@@ -8907,7 +8891,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_5bb86b0d67ed4e5fb40fe57ddbecebfa~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/Stief_matine_SQ.jpg"
 },
 {
 "artist": "FOUR GIANTS Waidtløw/Kristiansen kvartet",
@@ -8976,7 +8960,7 @@ let D=[
 "deezer_id": 10285590,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Signs-of-the-Swarm-Promo-by-Alberto-Villalobos-3-e1788772409460.jpg"
 },
 {
 "artist": "The Original: Wiener Johann Strauss Konzert-Gala",
@@ -9091,7 +9075,7 @@ let D=[
 "deezer_id": 150576902,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SvartRidaÌ_2027-1200x630.jpg"
 },
 {
 "artist": "Jamsession – Andreas Toftemark, Rune Fog-Nielsen & Andreas Svendsen",
@@ -9137,7 +9121,7 @@ let D=[
 "deezer_id": 10259260,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_VanishingTwin_2027-1200x630.jpg"
 },
 {
 "artist": "Angry Cat Præsenterer: Johnny Dynamite",
@@ -9206,7 +9190,7 @@ let D=[
 "deezer_id": 14452019,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Dirty-Honey-e1789979753874.jpg"
 },
 {
 "artist": "Catch Your Breath",
@@ -9229,7 +9213,7 @@ let D=[
 "deezer_id": 12893803,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/catch-your-breath-1-e1780397658269.jpg"
 },
 {
 "artist": "Jesse Welles – Red Tour",
@@ -9275,7 +9259,7 @@ let D=[
 "deezer_id": 62273242,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Meltt_2027-1200x630.jpg"
 },
 {
 "artist": "Thee Marloes (ID)",
@@ -9436,7 +9420,7 @@ let D=[
 "deezer_id": 282130881,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_aa06ad01c0e14024bfdfbb5933fb26f8~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/musvit3_SQ.jpg"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring…",
@@ -9480,7 +9464,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -9505,7 +9489,7 @@ let D=[
 "deezer_id": 5203602,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Wolter_2027-1200x630.jpg"
 },
 {
 "artist": "YONAKA (UK)",
@@ -9597,7 +9581,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_50b54c9e035a4bddbedd598f1c4b7d32%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/0171dd_50b54c9e035a4bddbedd598f1c4b7d32%7Emv2.jpg"
 },
 {
 "artist": "Virtuositet og Variationer (Elgar og Enigma)",
@@ -9804,7 +9788,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_68e0fc15e54b48099e614c06830630d5~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/jo_3_SQ.jpg"
 },
 {
 "artist": "Vinterjazz 27. Schack / Søndergaard / Roupé / Lindblad",
@@ -9922,29 +9906,6 @@ let D=[
 "img": null
 },
 {
-"artist": "ELI",
-"venue": "Råhuset",
-"date": "2027-02-12",
-"time": "19:30",
-"price_min": 150,
-"price_max": 170,
-"price_text": "Forsalg 150 kr. Dørsalg 170 kr.",
-"genre": "soul/funk",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/eli",
-"id": "bb6bbebd46",
-"q": "Eli",
-"listeners": 2394,
-"fans": 2394,
-"pic": "https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/250x250-000000-80-0-0.jpg",
-"deal": false,
-"spotify_id": null,
-"deezer_id": 14530809,
-"area": "Vesterbro",
-"seen": "2026-12-01",
-"img": null
-},
-{
 "artist": "Keywest (IE)",
 "venue": "RUST",
 "date": "2027-02-12",
@@ -10057,7 +10018,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_68e0fc15e54b48099e614c06830630d5~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/jo_3_SQ.jpg"
 },
 {
 "artist": "Maunah + Support: Late Night Venture",
@@ -10170,7 +10131,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-21",
 "img": null
 },
@@ -10195,7 +10156,7 @@ let D=[
 "deezer_id": 365198,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Elder-kvadrat-scaled.jpg"
 },
 {
 "artist": "Jasper Høiby’s 3Elements UK/DK/ES",
@@ -10540,7 +10501,7 @@ let D=[
 "deezer_id": 5876340,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/2027_Kalender_Lowly-1200x630.jpg"
 },
 {
 "artist": "Marius Neset Quintet",
@@ -10563,7 +10524,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_14da90df88e14529bfa55bc5af62faec~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/marius_nesset_SQ.jpg"
 },
 {
 "artist": "Phil In Love",
@@ -10676,7 +10637,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -10699,7 +10660,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -10747,7 +10708,7 @@ let D=[
 "deezer_id": 255037582,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/A-Good-Year-e1791295898903.jpg"
 },
 {
 "artist": "Fini Sings",
@@ -10931,7 +10892,7 @@ let D=[
 "deezer_id": 1352,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Clap_Your_Hands_Say_Yeah_2027-1200x630.jpg"
 },
 {
 "artist": "Malcolm Todd",
@@ -10977,7 +10938,7 @@ let D=[
 "deezer_id": 7814240,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Masego_2027-1-1200x630.jpg"
 },
 {
 "artist": "Slomosa",
@@ -11000,7 +10961,7 @@ let D=[
 "deezer_id": 75706492,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Slomosa.jpg"
 },
 {
 "artist": "feeo UK + Yngel DK",
@@ -11067,7 +11028,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -11161,7 +11122,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/5dThn9f4-1200x630.jpg"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 12. Ekstrakoncert",
@@ -11230,7 +11191,7 @@ let D=[
 "deezer_id": 4086636,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/dagny.jpg"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 6. Ekstrakoncert",
@@ -11368,7 +11329,7 @@ let D=[
 "deezer_id": 17000,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_HollywoodUndead_2027-1200x630.jpg"
 },
 {
 "artist": "Spil Dum Dagen pt. 6",
@@ -11437,7 +11398,7 @@ let D=[
 "deezer_id": 93935582,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_2d4d872de6bf49b8a1837c1ac7069405~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/casper_vinter_SQ.jpg"
 },
 {
 "artist": "Five Finger Death Punch",
@@ -11460,7 +11421,7 @@ let D=[
 "deezer_id": 158710,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/t/z/a/0d1a19c9-5f9b-4d3c-a2f6-608844c6daef.jpg"
 },
 {
 "artist": "TX2",
@@ -11483,7 +11444,7 @@ let D=[
 "deezer_id": 10738018,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/TX2.jpg"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring…",
@@ -11527,7 +11488,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -11598,7 +11559,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_9147b37a9e744bc0b2980a494364127c~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/vinter_jam_SQ.jpg"
 },
 {
 "artist": "3XB",
@@ -11690,7 +11651,7 @@ let D=[
 "deezer_id": 59741432,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Bernth-scaled-e1779093269180.jpg"
 },
 {
 "artist": "Hudson Freeman",
@@ -11713,7 +11674,7 @@ let D=[
 "deezer_id": 9495038,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Hudson-Freeman_2027-1200x630.jpg"
 },
 {
 "artist": "Mario Bakuna - Brazil in my heart",
@@ -11736,7 +11697,7 @@ let D=[
 "deezer_id": 12344184,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_ef53698acf9948a19608b74f8ed1b01b~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/mario_vinter_SQ.jpg"
 },
 {
 "artist": "Mary Ocher (DE)",
@@ -11780,7 +11741,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -11805,7 +11766,7 @@ let D=[
 "deezer_id": 1074243,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/Vega-Kalender-Tabloid-1200x630.jpg"
 },
 {
 "artist": "Ugly Kid Joe",
@@ -11895,9 +11856,9 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6073616,
-"area": "Andet",
+"area": "Refshaleøen",
 "seen": "2026-12-01",
-"img": null
+"img": "https://poolen.dk/wp-content/uploads/Ecco2k.jpg"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter – 4. Ekstrakoncert",
@@ -12012,7 +11973,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_770e93a54bf64578865f4da557e1653a~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/rosalia_vinter2_SQ.jpg"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter – 3. Ekstrakoncert",
@@ -12058,7 +12019,7 @@ let D=[
 "deezer_id": 1402772,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Snuggle_2026-1200x630.jpg"
 },
 {
 "artist": "VINTERJAZZ 27. Inside Straight Quartet",
@@ -12125,7 +12086,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -12219,7 +12180,7 @@ let D=[
 "deezer_id": 99966,
 "area": "Vesterbro",
 "seen": "2026-12-22",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_JazzKamikaze_2027-1200x630.jpg"
 },
 {
 "artist": "Kira Martini",
@@ -12472,7 +12433,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_770e93a54bf64578865f4da557e1653a~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/rosalia_vinter2_SQ.jpg"
 },
 {
 "artist": "SINNE EEG GROUP",
@@ -12516,7 +12477,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -12633,7 +12594,7 @@ let D=[
 "deezer_id": 14986121,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/TONSER_album_02.06.2026_YaelTemminck_20.jpg"
 },
 {
 "artist": "CLUB LIVE",
@@ -12656,7 +12617,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_CLubLive_2027-1200x630.jpg"
 },
 {
 "artist": "Chris Cain (USA)",
@@ -12794,7 +12755,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Wessels-web-1-e1775635305539.webp"
 },
 {
 "artist": "Michael Learns To Rock – MLTR | DK 2027",
@@ -12840,7 +12801,7 @@ let D=[
 "deezer_id": 8323782,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_WestsideGunn_2027-1200x630.jpg"
 },
 {
 "artist": "Jamsession – Marek Konarski, Johannes Vaht & Henrik Lund Holst Hansen",
@@ -12886,7 +12847,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_22be9e35b6c14f1fa33894061423e0d9~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/Malene_Barselskoncert_SQ.jpg"
 },
 {
 "artist": "The Tallest Man On Earth – ”Just Beyond Endless Mountain”",
@@ -12955,7 +12916,7 @@ let D=[
 "deezer_id": 62453252,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_FrozenSoul_2027-1200x630.jpg"
 },
 {
 "artist": "Vinterjazz: Songs We Carry",
@@ -13001,7 +12962,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/b/f/g/f43a6d01-fe3c-4967-83dd-f9e5db851dac.jpg"
 },
 {
 "artist": "Mad Foxes (FR)",
@@ -13070,7 +13031,7 @@ let D=[
 "deezer_id": 278393341,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_bfcbf01306fc4ba9ab71fd7b2bbb7723~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/veronika_purple_SQ.jpg"
 },
 {
 "artist": "Vinterjazz: Colour Haze [DE] + Support: Smokemaster [DE]",
@@ -13117,29 +13078,6 @@ let D=[
 "area": "Andet",
 "seen": "2026-12-01",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/11/856x454-OO-27.png"
-},
-{
-"artist": "Bryggen Synger Sammen",
-"venue": "Kulturhuset Islands Brygge",
-"date": "2027-02-24",
-"time": "19:00",
-"price_min": 0,
-"price_max": 0,
-"price_text": "Gratis",
-"genre": "folk",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/bryggen-synger-sammen",
-"id": "d9cb475717",
-"q": "Bryggen Synger Sammen",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Amager",
-"seen": "2026-12-01",
-"img": null
 },
 {
 "artist": "Julia Jacklin",
@@ -13208,7 +13146,7 @@ let D=[
 "deezer_id": 572019,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_EivÃ¸r_2027-1200x630.jpg"
 },
 {
 "artist": "Uncle Acid & The Deadbeats",
@@ -13254,7 +13192,7 @@ let D=[
 "deezer_id": 278393341,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_bfcbf01306fc4ba9ab71fd7b2bbb7723~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/veronika_purple_SQ.jpg"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring…",
@@ -13298,7 +13236,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -13369,7 +13307,7 @@ let D=[
 "deezer_id": 4541009,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Protomartyr-e1784017963491.jpg"
 },
 {
 "artist": "Vinterjazz Jam Session 24/2",
@@ -13392,7 +13330,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_9147b37a9e744bc0b2980a494364127c~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/vinter_jam_SQ.jpg"
 },
 {
 "artist": "Fra Stjerneborg til Rosenborg – en aften i Christian IV’s København",
@@ -13415,7 +13353,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-22",
-"img": null
+"img": "https://www.rundetaarn.dk/wp-content/uploads/2026/12/webfotos-41.png"
 },
 {
 "artist": "Inventory Release Koncer + Pancho (UK)",
@@ -13507,7 +13445,7 @@ let D=[
 "deezer_id": 83723872,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg"
 },
 {
 "artist": "Himmelsk lys",
@@ -13576,7 +13514,7 @@ let D=[
 "deezer_id": 327374,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Keisha_2027-1200x630.jpg"
 },
 {
 "artist": "Michael Learns To Rock – MLTR | DK 2027",
@@ -13806,7 +13744,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/zo1jjujr/2605-badehotellet-27-tivolidk-hero-anmeldelser-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Bella Kay",
@@ -13827,9 +13765,9 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 338703121,
-"area": "Andet",
+"area": "Refshaleøen",
 "seen": "2026-12-01",
-"img": null
+"img": "https://poolen.dk/wp-content/uploads/Bellay-Kay.jpg"
 },
 {
 "artist": "DR Big Band elsker Weather Report",
@@ -13875,7 +13813,7 @@ let D=[
 "deezer_id": 83723872,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg"
 },
 {
 "artist": "Himmelsk lys",
@@ -13967,7 +13905,7 @@ let D=[
 "deezer_id": 284313651,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_KALENDER_OKAYNICO_2027-1200x630.jpg"
 },
 {
 "artist": "Vinterjazz 2027 – Dana Alshihaby",
@@ -14036,7 +13974,7 @@ let D=[
 "deezer_id": 64753,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Utopia-front-flyer-2027.jpg"
 },
 {
 "artist": "Anton Eger kvartet",
@@ -14197,7 +14135,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/zo1jjujr/2605-badehotellet-27-tivolidk-hero-anmeldelser-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Himmelsk lys – Ekstrakoncert",
@@ -14427,7 +14365,7 @@ let D=[
 "deezer_id": 83723872,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg"
 },
 {
 "artist": "Himmelsk lys – Ekstrakoncert",
@@ -14496,7 +14434,7 @@ let D=[
 "deezer_id": 12002414,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_NEBULAH_2027-1200x630.jpg"
 },
 {
 "artist": "Niarn",
@@ -14540,7 +14478,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -14565,7 +14503,7 @@ let D=[
 "deezer_id": 1492655,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1880860866672378"
 },
 {
 "artist": "Vinterjazz: Wes Banderson [UK]",
@@ -14749,7 +14687,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/zo1jjujr/2605-badehotellet-27-tivolidk-hero-anmeldelser-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Vinterjaz 27. BACK THEN – Sahra Da Silva & Hans Knudsen",
@@ -14841,7 +14779,7 @@ let D=[
 "deezer_id": 4231855,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/DPS-STUDIO-03-705-Edit_PINK.jpg"
 },
 {
 "artist": "Sunnan",
@@ -14864,7 +14802,7 @@ let D=[
 "deezer_id": 171783617,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Sunnan_2027-1200x630.jpg"
 },
 {
 "artist": "Vinterjazz 27. Niels Hp",
@@ -14979,7 +14917,7 @@ let D=[
 "deezer_id": 6896519,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Party_Cannon+Internal_Bleeding_2027-1200x630.jpg"
 },
 {
 "artist": "MONDAY JUKE JOINT w. Brett Perkins",
@@ -15094,7 +15032,7 @@ let D=[
 "deezer_id": 4750386,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Sasha-Keable.jpg"
 },
 {
 "artist": "WISHY",
@@ -15140,7 +15078,7 @@ let D=[
 "deezer_id": 12635619,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_ThisIsLorelei_2027-1200x630.jpg"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -15462,7 +15400,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_50b54c9e035a4bddbedd598f1c4b7d32%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/0171dd_50b54c9e035a4bddbedd598f1c4b7d32%7Emv2.jpg"
 },
 {
 "artist": "60 minutes of Mona Moroni",
@@ -15598,9 +15536,9 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 6741503,
-"area": "Andet",
+"area": "Refshaleøen",
 "seen": "2026-12-01",
-"img": null
+"img": "https://poolen.dk/wp-content/uploads/BUNT.jpg"
 },
 {
 "artist": "Bob Rockwell Quintet - Sonny Rollins Night",
@@ -15692,7 +15630,7 @@ let D=[
 "deezer_id": 12817,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_MADSEN_2027-1200x630.jpg"
 },
 {
 "artist": "Sam Quealy (AU)",
@@ -15784,7 +15722,7 @@ let D=[
 "deezer_id": 339615871,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SlushEyes_2027-1200x630.jpg"
 },
 {
 "artist": "mini SPOILR",
@@ -15805,7 +15743,7 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Nørrebro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -16083,7 +16021,7 @@ let D=[
 "deezer_id": 489669,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Jersey-1.jpg"
 },
 {
 "artist": "Slush Eyes - Ekstrakoncert",
@@ -16106,7 +16044,7 @@ let D=[
 "deezer_id": 339615871,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SlushEyes_2027-1200x630.jpg"
 },
 {
 "artist": "Kom og syng - Mozarts Requiem – Workshop",
@@ -16267,7 +16205,7 @@ let D=[
 "deezer_id": 10623717,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/y/c/i/3b088466-e800-4fa0-8c56-a23dd8eb0a87.jpg"
 },
 {
 "artist": "Haiden Henderson",
@@ -16520,7 +16458,7 @@ let D=[
 "deezer_id": 4562106,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_JacobBanks_2027-1200x630.jpg"
 },
 {
 "artist": "Paula Cole (US) – THIS FIRE: 30",
@@ -16566,7 +16504,7 @@ let D=[
 "deezer_id": 64927672,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/h/j/m/2440d96f-20d0-4638-b7f5-f2a316b7fcbd.jpg"
 },
 {
 "artist": "Jamsession – Jan Harbeck, Morten Ankarfeldt & Janus Templeton",
@@ -16658,7 +16596,7 @@ let D=[
 "deezer_id": 64927672,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/h/j/m/2440d96f-20d0-4638-b7f5-f2a316b7fcbd.jpg"
 },
 {
 "artist": "UngKlang",
@@ -16704,7 +16642,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Felice.jpg"
 },
 {
 "artist": "The Rocket Man",
@@ -16727,7 +16665,7 @@ let D=[
 "deezer_id": 9411784,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/m13njq1l/the-rocket-man-hero-1.png?rxy=0.41945912966358356%2C0.5114549877151732&height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester – Ekstrakoncert",
@@ -16819,7 +16757,7 @@ let D=[
 "deezer_id": 9411784,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.tivoli.dk/media/m13njq1l/the-rocket-man-hero-1.png?rxy=0.41945912966358356%2C0.5114549877151732&height=450&width=800&format=jpeg&quality=75"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester",
@@ -16888,7 +16826,7 @@ let D=[
 "deezer_id": 130705932,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_Dina_Ãgon_2027-1200x630.jpg"
 },
 {
 "artist": "Emei",
@@ -16911,7 +16849,7 @@ let D=[
 "deezer_id": 8819978,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Emei_Nato_23-e1793352038917.jpg"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -16957,7 +16895,7 @@ let D=[
 "deezer_id": 305,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/x/z/t/f6619be7-e710-4c23-9d9f-ab7ce3f72865.png"
 },
 {
 "artist": "Jeppe Tuxen/Stefan Pasborg",
@@ -17072,7 +17010,7 @@ let D=[
 "deezer_id": 81648312,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Bluai_2026-1200x630.jpg"
 },
 {
 "artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
@@ -17141,7 +17079,7 @@ let D=[
 "deezer_id": 12542054,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_School_of_X_2027-1200x630.jpg"
 },
 {
 "artist": "MARK EITZEL",
@@ -17187,7 +17125,7 @@ let D=[
 "deezer_id": 227241605,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Chanpan-e1792565752999.jpg"
 },
 {
 "artist": "ROMES",
@@ -17210,7 +17148,7 @@ let D=[
 "deezer_id": 1648210,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_ROMES_2027-1200x630.jpg"
 },
 {
 "artist": "10 års jubilæum Vinyltroll-records / Vinyltrolden",
@@ -17371,7 +17309,7 @@ let D=[
 "deezer_id": 118628202,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/GetdownServices_Hjemmeside_Kalender_2026-1200x630.jpg"
 },
 {
 "artist": "Mad Caddies (US) – FÅ BILLETTER",
@@ -17461,7 +17399,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": 8542094,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -17601,7 +17539,7 @@ let D=[
 "deezer_id": 10470275,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/u/z/l/28c19b7c-8a75-4d92-9c0e-24f5042da50d.jpg"
 },
 {
 "artist": "DR Pigekorets forår",
@@ -17716,7 +17654,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": null
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/950d3f44b750fe27e95207916ca457f34ca194d5-2103x3000.jpg"
 },
 {
 "artist": "Ocean Grove",
@@ -17762,7 +17700,7 @@ let D=[
 "deezer_id": 16398,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Passenger_2027-1200x630.jpg"
 },
 {
 "artist": "Tomode (SE)",
@@ -17946,7 +17884,7 @@ let D=[
 "deezer_id": 8531,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/The-Chameleons.jpg"
 },
 {
 "artist": "Jamsession – Alec Haavik, Morten Ankarfeldt & Janus Templeton",
@@ -17992,7 +17930,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_22be9e35b6c14f1fa33894061423e0d9~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/Malene_Barselskoncert_SQ.jpg"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester – 4. Ekstrakoncert",
@@ -18130,7 +18068,7 @@ let D=[
 "deezer_id": 351995392,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_LumÃ¯_2027-1200x630.jpg"
 },
 {
 "artist": "Marika Hackman",
@@ -18153,7 +18091,7 @@ let D=[
 "deezer_id": 3714521,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_MarikaHackman_2027-1200x630.jpg"
 },
 {
 "artist": "Atusji",
@@ -18291,7 +18229,7 @@ let D=[
 "deezer_id": 8783186,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_Medium_Build_2026-1200x630.jpg"
 },
 {
 "artist": "Kjeld Lauritsens Hammond Explosion",
@@ -18452,7 +18390,7 @@ let D=[
 "deezer_id": 5222603,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_DanielSchulz_2027-1200x630.jpg"
 },
 {
 "artist": "Iceboy Violet UK",
@@ -18634,9 +18572,9 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 102421912,
-"area": "Andet",
+"area": "Refshaleøen",
 "seen": "2026-12-01",
-"img": null
+"img": "https://poolen.dk/wp-content/uploads/Nessa-Barrett.jpg"
 },
 {
 "artist": "Vesterbro Beat Dage 2027",
@@ -18705,7 +18643,7 @@ let D=[
 "deezer_id": 287,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://dynamicmedia.livenationinternational.com/e/x/g/a56e316c-56fd-44e4-b89b-e4f5575e5182.jpg"
 },
 {
 "artist": "Mallory Knox",
@@ -18751,7 +18689,7 @@ let D=[
 "deezer_id": 201300177,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Oskarmedk_2027-1200x630.jpg"
 },
 {
 "artist": "Wolfgang Muthspiel Chamber Trio",
@@ -18797,7 +18735,7 @@ let D=[
 "deezer_id": 67328722,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/Fimiguerrero_VEGA_Kalender_2026-700x550.jpg"
 },
 {
 "artist": "King Buffalo",
@@ -18820,7 +18758,7 @@ let D=[
 "deezer_id": 5417305,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/King-Buffalo.jpg"
 },
 {
 "artist": "Kjeld Lauritsens Hammond Explosion",
@@ -18887,7 +18825,7 @@ let D=[
 "deal": true,
 "spotify_id": null,
 "deezer_id": null,
-"area": "Andet",
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -19050,7 +18988,7 @@ let D=[
 "deezer_id": 5210,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/2026_Kalender_TrentemÃ¸ller-1200x630.jpg"
 },
 {
 "artist": "Relevance 2027 - Ten Year Anniversary",
@@ -19073,7 +19011,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/R27-Flyer2-H.jpg"
 },
 {
 "artist": "Snorre Kirk Scandinavian Quartet",
@@ -19142,7 +19080,7 @@ let D=[
 "deezer_id": 4325293,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Trepac_2027-1200x630.jpg"
 },
 {
 "artist": "Umberto Porcaro Band (ITA)",
@@ -19165,52 +19103,6 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
-},
-{
-"artist": "Klassiske Minikoncerter",
-"venue": "Krudttønden",
-"date": "2027-03-21",
-"time": "10:00",
-"price_min": 40,
-"price_max": 40,
-"price_text": "40 kr.",
-"genre": "børn",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter",
-"id": "19ad43a0c2",
-"q": "Klassiske Minikoncerter",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Østerbro",
-"seen": "2026-12-21",
-"img": null
-},
-{
-"artist": "Klassiske Minikoncerter",
-"venue": "Krudttønden",
-"date": "2027-03-21",
-"time": "11:00",
-"price_min": 40,
-"price_max": 40,
-"price_text": "40 kr.",
-"genre": "børn",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter",
-"id": "1ef700a5bc",
-"q": "Klassiske Minikoncerter",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Østerbro",
-"seen": "2026-12-21",
 "img": null
 },
 {
@@ -19303,7 +19195,7 @@ let D=[
 "deezer_id": 4029489,
 "area": "Vesterbro",
 "seen": "2026-12-21",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_PalayeRoyale_2027-1200x630.jpg"
 },
 {
 "artist": "Jamsession – Andreas Fryland, August Hofman Bøegh & Casper Tovgaard Christensen",
@@ -19349,7 +19241,7 @@ let D=[
 "deezer_id": 63538312,
 "area": "Indre By",
 "seen": "2026-12-21",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/Chase-Matthew.jpg"
 },
 {
 "artist": "Grade 2",
@@ -19418,7 +19310,7 @@ let D=[
 "deezer_id": 1631705,
 "area": "Indre By",
 "seen": "2026-12-22",
-"img": null
+"img": "https://pumpehuset.dk/wp-content/uploads/ALIZADE-Photo-001-e1796739250293.jpg"
 },
 {
 "artist": "Lizzy McAlpine",
@@ -19439,9 +19331,9 @@ let D=[
 "deal": false,
 "spotify_id": null,
 "deezer_id": 14157839,
-"area": "Andet",
+"area": "Refshaleøen",
 "seen": "2026-12-22",
-"img": null
+"img": "https://poolen.dk/wp-content/uploads/Lizzy-McAlpine.jpg"
 },
 {
 "artist": "Slow Magic (US)",
@@ -19467,7 +19359,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="22. december 2026 kl. 12:07";
+const SNAP="22. december 2026 kl. 12:29";
 const START="2026-12-22",END="2027-03-23";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19508,18 +19400,15 @@ const genres=Object.keys(gc).sort((a,b)=>(a==='andet')-(b==='andet')||gc[b]-gc[a
 const MONTHS=[];for(let d=new Date(pd(FROM).getFullYear(),pd(FROM).getMonth(),1);iso(d)<=END;d.setMonth(d.getMonth()+1))MONTHS.push(iso(d).slice(0,7));
 const mname=k=>{const[y,m]=k.split('-').map(Number);return cap(MO[m-1])+' '+y};
 const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
-$('m').innerHTML=opt('','Alle måneder')+MONTHS.map(k=>opt(k,mname(k))).join('');
-$('v').innerHTML=opt('','Alle spillesteder')+venues.map(v=>opt(v,v)).join('');
 // Bydele i fast rækkefølge; kun dem, der har koncerter
-const AREAS=['Indre By','Nørrebro','Vesterbro','Østerbro','Amager','Frederiksberg','Nordvest'];
+const AREAS=['Indre By','Nørrebro','Vesterbro','Østerbro','Amager','Frederiksberg','Nordvest','Brønshøj','Refshaleøen'];
 const areaSet=new Set(D.map(e=>e.area).filter(Boolean));
 const areas=[...AREAS.filter(a=>areaSet.has(a)),...[...areaSet].filter(a=>!AREAS.includes(a)&&a!=='Andet').sort((a,b)=>a.localeCompare(b,'da')),...(areaSet.has('Andet')?['Andet']:[])];
-$('a').innerHTML=opt('','Alle bydele')+areas.map(a=>opt(a,a)).join('');
 $('sum').textContent=WD[pd(TODAY).getDay()].slice(0,3)+' '+TODAY.slice(8,10)+'.'+TODAY.slice(5,7)+' · '+D.length+' koncerter';
 $('snap').textContent='Opdateret '+SNAP;$('copy').textContent='KBH/LIVE © '+TODAY.slice(0,4);
 
-// all: "Hele programmet" (fuld liste uden filter). showHidden: vis det, Min smag skjuler.
-const st={time:'',deals:false,favs:false,fresh:false,ann:false,genre:'',q:'',venue:'',area:'',month:'',maxPrice:'',hideSold:false,hideUnknown:false,day:'',all:false,showHidden:false};
+// Fanen (view) bestemmer, hvad man ser; de øvrige felter er filtre, der snævrer ind i alle faner.
+const st={view:'home',time:'',deals:false,favs:false,ann:false,q:'',genres:[],areas:[],venue:'',month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false};
 const favs=new Set();
 const KNOWN=new Set(D.map(e=>e.id));
 const FKEY='koncert-favs';
@@ -19529,7 +19418,7 @@ function saveFavs(){try{localStorage.setItem(FKEY,JSON.stringify([...favs]))}cat
 // Det gemte sæt opdateres, når siden forlades eller efter nogle sekunder; mærkerne bliver stående under besøget.
 const SKEY='hvad-spiller-set';
 let SEEN=null;try{SEEN=parseSeen(localStorage.getItem(SKEY))}catch(_){}
-const NEW=newIds(D.map(e=>e.id),SEEN);st.newIds=NEW;
+const NEW=newIds(D.map(e=>e.id),SEEN);
 {let done=false;const save=()=>{if(done)return;done=true;try{localStorage.setItem(SKEY,JSON.stringify(pruneSeen([...(SEEN||[]),...D.map(e=>e.id)])))}catch(_){}};
  addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});setTimeout(save,6000)}
 // Delt liste: midlertidigt sæt, der bruges som favoritfilter mens banneret vises
@@ -19538,85 +19427,138 @@ const clearHash=()=>history.replaceState(null,'',location.pathname+location.sear
 const view=()=>shared||favs;
 let sort='d';
 
-// Knaprække
-// Knaprække: faste knapper, der ombrydes; ingen vandret scroll
-const chip=(k,v,label)=>`<button class="chip" type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="false" tabindex="-1">${label}</button>`;
-const CHEV='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-$('chips').innerHTML=chip('time','tonight','I aften')+chip('time','weekend','Weekend')+chip('deals','','Billige bud')+chip('favs','','<span class="h" aria-hidden="true">♥</span> Favoritter')+(NEW.size?chip('fresh','',`<span class="nd" aria-hidden="true"></span>Nye (${NEW.size})`):'')+
- `<span class="gw" id="gw"><button class="chip" id="gb" type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" aria-controls="gp"></button><button class="gx" id="gx" type="button" tabindex="-1"><span aria-hidden="true">✕</span></button></span>`;
-const gb=$('gb'),gx=$('gx'),gw=$('gw');
-const CH=()=>[...$('chips').querySelectorAll('button')].filter(b=>b.offsetParent!==null||b===document.activeElement);
-const curChip=()=>CH().find(c=>c.tabIndex===0)||CH()[0];
-function rove(b){for(const c of $('chips').querySelectorAll('button'))c.tabIndex=c===b?0:-1}
-rove($('chips').querySelector('.chip'));
-function syncChips(){
- for(const b of $('chips').querySelectorAll('.chip[data-k]')){const k=b.dataset.k,v=b.dataset.v;b.setAttribute('aria-pressed',k==='time'?st.time===v:!!st[k])}
- const g=st.genre;gw.classList.toggle('on',!!g);
- gb.innerHTML=g?esc(cap(g)):'Genre'+CHEV;
- gb.setAttribute('aria-label',g?'Genre: '+cap(g)+'. Skift genre':'Genre: alle. Vælg genre');
- gx.setAttribute('aria-label','Ryd genre '+(g?cap(g):''));
- if(!g&&gx.tabIndex===0)rove(gb);
- $('nl').hidden=!anyFilter(st)&&sort==='d';
+// Faner
+const VIEWS=[['home','Udvalgt'],['tonight','I aften'],['weekend','Weekend'],['week','7 dage'],['ann','Lige annonceret','Nyt'],['deals','Billige bud','Billigt'],['favs','<span aria-hidden="true">♥</span> Favoritter','<span aria-hidden="true">♥</span> Gemt'],['all','Alle']];
+const TIMES=['tonight','weekend','week'];
+const viewFlags=v=>({time:TIMES.includes(v)?v:'',ann:v==='ann',deals:v==='deals',favs:v==='favs'});
+const tabs=$('tabs');
+tabs.innerHTML=VIEWS.map(([v,l,s],i)=>`<button class="tab" type="button" data-view="${v}" aria-pressed="false" tabindex="${i?-1:0}">${s?`<span class="wl">${l}</span><span class="ws">${s}</span>`:`<span>${l}</span>`}${['tonight','ann','favs'].includes(v)?'<small></small>':''}</button>`).join('');
+const TABS=[...tabs.children];
+const curTab=()=>TABS.find(b=>b.dataset.view===shown());
+// En søgning fra Udvalgt søger i hele programmet
+const shown=()=>st.view==='home'&&st.q.trim()?'all':st.view;
+function syncTabs(){
+ for(const b of TABS){const v=b.dataset.view,on=v===shown(),n=b.querySelector('small');b.setAttribute('aria-pressed',on);b.tabIndex=on?0:-1;
+  if(n){const c=D.filter(e=>matches(e,{...st,...viewFlags(v),...(TIMES.includes(v)?{day:'',month:''}:{})},TODAY,v==='favs'?view():favs)).length;n.textContent=c||''}}
 }
-$('chips').addEventListener('click',ev=>{
- const b=ev.target.closest('button');if(!b)return;
- if(b===gb){rove(gb);gp.classList.contains('open')?closeGp(true):openGp();return}
- if(b===gx){st.genre='';rove(gb);draw();gb.focus();return}
- const k=b.dataset.k,v=b.dataset.v;
- if(k==='time')st.time=st.time===v?'':v;
- else{st[k]=!st[k];if(k==='favs'&&!st.favs){shared=null;clearHash()}}
- rove(b);draw();
-});
-$('chips').addEventListener('keydown',ev=>{
- const L=CH(),i=L.indexOf(document.activeElement);if(i<0)return;
- const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:L.length-1}[ev.key];if(j==null)return;
- ev.preventDefault();const b=L[(j+L.length)%L.length];rove(b);b.focus();
+// Skift fane. push: læg den i historikken, så Tilbage går til forrige fane i stedet for væk fra siden
+function setView(v,push){
+ st.view=v;Object.assign(st,viewFlags(v));if(st.time)st.day=st.month='';
+ if(push){shared=null;const h=v==='home'?location.pathname+location.search:'#v='+v;if(location.hash!==(v==='home'?'':'#v='+v))history.pushState(null,'',h)}
+}
+const viewFromHash=()=>{const m=/^#v=(\w+)$/.exec(location.hash);return m&&VIEWS.some(x=>x[0]===m[1])?m[1]:null};
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(!b)return;const v=b.dataset.view;
+ if(v==='home'&&st.q)setQ('');
+ setView(v,true);draw();b.focus({preventScroll:true})});
+tabs.addEventListener('keydown',ev=>{
+ const i=TABS.indexOf(document.activeElement);if(i<0)return;
+ const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:TABS.length-1}[ev.key];if(j==null)return;
+ ev.preventDefault();TABS[(j+TABS.length)%TABS.length].focus();
 });
 
-// Genrevælger: popover (≥768 px) eller bundark (<768 px)
-const gp=$('gp'),gs=$('gs'),gg=$('gg');
-let gpT=0;
-const gpDur=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:260;
-function fillGp(){
- const c=genreCounts(pool(),st,TODAY,view());
- const btn=(g,label,n,cls)=>`<button class="g${cls}${n?'':' zero'}" type="button" data-g="${esc(g)}" aria-pressed="${st.genre===g}">${g?`<i class="sw" style="--gc:${gcol(g)}" aria-hidden="true"></i>`:''}<span>${label}</span><small aria-hidden="true">${n}</small><span class="sr">, ${n} ${n===1?'koncert':'koncerter'}</span></button>`;
- gg.innerHTML=btn('','Alle genrer',c.total,' all')+genres.map(g=>btn(g,esc(cap(g)),c.by[g]||0,'')).join('');
+// Filterpanel
+const mb=$('mb'),panel=$('more'),ps=$('ps');
+const PRICES=[['','Alle priser'],['0','Gratis'],['150','Op til 150 kr.'],['250','Op til 250 kr.'],['400','Op til 400 kr.']];
+const pill=(k,v,l,o={})=>`<button class="pl" type="button" data-f="${k}" data-v="${esc(v)}" aria-pressed="false">${o.gc?`<i class="sw" style="--gc:${gcol(v)}" aria-hidden="true"></i>`:''}<span>${esc(l)}</span>${o.n?'<small></small>':''}</button>`;
+$('fg').innerHTML=genres.map(g=>pill('genres',g,cap(g),{gc:1,n:1})).join('');
+$('fa').innerHTML=areas.map(a=>pill('areas',a,a==='Andet'?'Andre steder':a,{n:1})).join('');
+$('fp').innerHTML=PRICES.map(([v,l])=>pill('maxPrice',v,l)).join('');
+$('fm').innerHTML=pill('month','','Alle datoer')+MONTHS.map(m=>pill('month',m,cap(MO[+m.slice(5)-1]))).join('');
+const isPhone=()=>matchMedia('(max-width:767px)').matches;
+const slide=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:260;
+let pT=0;
+const panelOpen=()=>panel.classList.contains('open');
+function setPanel(open,focus){
+ if(open===panelOpen())return;
+ clearTimeout(pT);mb.setAttribute('aria-expanded',open);
+ if(open){
+  panel.hidden=ps.hidden=false;panel.offsetHeight;panel.classList.add('open');ps.classList.add('open');
+  if(isPhone()){document.body.classList.add('noscroll');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.focus({preventScroll:true})}
+  else{panel.removeAttribute('role');panel.removeAttribute('aria-modal')}
+ }else{
+  panel.classList.remove('open');ps.classList.remove('open');document.body.classList.remove('noscroll');
+  pT=setTimeout(()=>{panel.hidden=ps.hidden=true},isPhone()?slide():0);
+  if(focus)mb.focus({preventScroll:true});
+ }
 }
-function placeGp(){
- const fb=$('fbar'),w=Math.min(380,fb.clientWidth),x=Math.max(0,Math.min(gw.offsetLeft,fb.clientWidth-w));
- gp.style.setProperty('--gpx',x+'px');gp.style.setProperty('--gpo',Math.max(16,gw.offsetLeft-x+gb.offsetWidth/2)+'px');
-}
-function openGp(){
- clearTimeout(gpT);closeTp(false);fillGp();placeGp();
- const was=gp.hidden;gp.hidden=gs.hidden=false;if(was)gp.offsetHeight;
- gp.classList.add('open');gs.classList.add('open');gb.setAttribute('aria-expanded','true');
- (gg.querySelector('[aria-pressed=true]')||gg.firstChild).focus({preventScroll:true});
-}
-function closeGp(focus){
- if(gp.hidden||!gp.classList.contains('open'))return;
- gp.classList.remove('open');gs.classList.remove('open');gb.setAttribute('aria-expanded','false');
- gpT=setTimeout(()=>{gp.hidden=gs.hidden=true},gpDur());
- if(focus)gb.focus({preventScroll:true});
-}
-gg.addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(!b)return;st.genre=b.dataset.g;rove(gb);draw();closeGp(true)});
-$('gpx').addEventListener('click',()=>closeGp(true));
-gs.addEventListener('click',()=>closeGp(true));
-// Klik udenfor lukker; fokus bliver hvor man klikkede
-document.addEventListener('pointerdown',ev=>{if(!gp.hidden&&gp.classList.contains('open')&&!gp.contains(ev.target)&&!gb.contains(ev.target)&&ev.target!==gs)closeGp(false)});
-// Escape lukker det øverste lag først (genrevælgeren ligger over Lyt-panelet)
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!gp.hidden&&gp.classList.contains('open')){ev.preventDefault();closeGp(true)}},true);
-gp.addEventListener('focusout',ev=>{if(ev.relatedTarget&&!gp.contains(ev.relatedTarget)&&ev.relatedTarget!==gb)closeGp(false)});
-addEventListener('resize',()=>{if(!gp.hidden)placeGp()});
-$('nl').addEventListener('click',()=>{reset();curChip().focus()});
+mb.addEventListener('click',()=>setPanel(!panelOpen(),true));
+$('px').addEventListener('click',()=>setPanel(false,true));
+ps.addEventListener('click',()=>setPanel(false,true));
+$('pgo').addEventListener('click',()=>{setPanel(false,true);toResults()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&panelOpen()&&(isPhone()||panel.contains(ev.target)||ev.target===mb)){ev.preventDefault();setPanel(false,true)}},true);
+// Bundarket er modalt: Tab bliver i panelet
+panel.addEventListener('keydown',ev=>{
+ if(ev.key!=='Tab'||!isPhone())return;
+ const L=[...panel.querySelectorAll('button:not([disabled]),select,input')].filter(x=>x.getClientRects().length),a=document.activeElement;
+ if(ev.shiftKey&&(a===L[0]||a===panel)){ev.preventDefault();L[L.length-1].focus()}
+ else if(!ev.shiftKey&&a===L[L.length-1]){ev.preventDefault();L[0].focus()}
+});
+// Drejes telefonen til bred visning, slippes låsen på siden
+matchMedia('(max-width:767px)').addEventListener('change',()=>{if(panelOpen())setPanel(false,false)});
+// Et valg fra Udvalgt åbner den fulde liste, så man ser alt, der passer. Skjul-valg gør ikke.
+function filtered(){if(st.view==='home')setView('all',true);savePrefs();draw()}
+panel.addEventListener('click',ev=>{
+ const b=ev.target.closest('.pl');if(!b)return;const k=b.dataset.f,v=b.dataset.v;
+ if(Array.isArray(st[k]))st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v];
+ else st[k]=st[k]===v?'':v;
+ if(k==='month'){st.day='';if(st.time)setView('all',true);if(st.month){const i=WEEKS.findIndex(w=>iso(add(w,6))>=st.month+'-01');if(i>=0)wk=i}else wk=0}
+ filtered();
+});
+$('v').addEventListener('change',()=>{st.venue=$('v').value;filtered()});
+$('fh').addEventListener('change',ev=>{st[ev.target.dataset.hide]=ev.target.checked;savePrefs();draw()});
 
-// Flere filtre
-const mb=$('mb'),panel=$('more');
-function setPanel(open){panel.hidden=!open;mb.setAttribute('aria-expanded',open)}
-mb.addEventListener('click',()=>setPanel(panel.hidden));
-panel.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();setPanel(false);mb.focus()}});
-mb.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!panel.hidden){ev.preventDefault();setPanel(false)}});
-function readPanel(){st.venue=$('v').value;st.area=$('a').value;st.month=$('m').value;st.maxPrice=$('p').value;st.hideSold=$('so').checked;st.hideUnknown=$('nk').checked;sort=$('s').value}
-function syncBadge(){const n=[st.venue,st.area,st.month,st.maxPrice,st.hideSold,st.hideUnknown,st.day,sort!=='d'].filter(Boolean).length;$('mbc').textContent=n||'';$('mbn').textContent=n?`, ${n} aktive`:''}
+// Husk mine valg: genre, bydel, pris og Skjul gemmes i browseren. Dato, spillested og søgning gør ikke.
+const PKEY='kbhlive-filtre',PREFS=['genres','areas','maxPrice','hideSold','noKids','noChurch','noOther'];
+{let p=null;try{p=parsePrefs(localStorage.getItem(PKEY));
+  // Det tidligere "Min smag": kun Skjul-valgene føres videre
+  if(!p){const t=parseTaste(localStorage.getItem('hvad-spiller-smag'));if(t.noKids||t.noChurch||t.noOther)p={genres:[],areas:[],maxPrice:'',hideSold:false,noKids:t.noKids,noChurch:t.noChurch,noOther:t.noOther}}
+ }catch(_){}
+ if(p){p.genres=p.genres.filter(g=>genres.includes(g));p.areas=p.areas.filter(a=>areas.includes(a));if(!PRICES.some(x=>x[0]===p.maxPrice))p.maxPrice='';Object.assign(st,p);$('rem').checked=true}}
+function savePrefs(){try{if($('rem').checked)localStorage.setItem(PKEY,JSON.stringify(Object.fromEntries(PREFS.map(k=>[k,st[k]]))));else localStorage.removeItem(PKEY);localStorage.removeItem('hvad-spiller-smag')}catch(_){}}
+$('rem').addEventListener('change',savePrefs);
+
+// Aktive filtre som knapper: [felt, værdi, tekst]
+function active(){
+ const L=[];
+ for(const g of st.genres)L.push(['genres',g,cap(g)]);
+ if(st.maxPrice)L.push(['maxPrice','',PRICES.find(x=>x[0]===st.maxPrice)[1]]);
+ for(const a of st.areas)L.push(['areas',a,a==='Andet'?'Andre steder':a]);
+ if(st.venue)L.push(['venue','',st.venue]);
+ if(st.day)L.push(['day','',cap(longd(st.day))]);else if(st.month)L.push(['month','',mname(st.month)]);
+ for(const [k,l] of [['hideSold','Uden udsolgte'],['noKids','Uden børnekoncerter'],['noChurch','Uden kirker'],['noOther','Kun med genre']])if(st[k])L.push([k,'',l]);
+ return L;
+}
+function clearFilter(k,v){
+ if(Array.isArray(st[k]))st[k]=st[k].filter(x=>x!==v);else st[k]=typeof st[k]==='boolean'?false:'';
+ if(k==='day')st.month='';
+ savePrefs();draw();
+}
+$('act').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const i=[...$('act').children].indexOf(b);
+ if(b.dataset.clr!=null)clearFilters();else clearFilter(b.dataset.f,b.dataset.v);
+ const L=$('act').children;(L[Math.min(i,L.length-1)]||mb).focus({preventScroll:true});
+});
+const NOF=()=>({genres:[],areas:[],venue:'',month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false});
+function clearFilters(){Object.assign(st,NOF());wk=0;savePrefs();draw()}
+$('rs').addEventListener('click',clearFilters);
+function syncFilters(total){
+ const cnt={genres:facetCounts(D,st,'genres',e=>e.genre,TODAY,view()).by,areas:facetCounts(D,st,'areas',e=>e.area,TODAY,view()).by,venue:facetCounts(D,st,'venue',vb,TODAY,view()).by};
+ for(const b of panel.querySelectorAll('.pl')){
+  const k=b.dataset.f,v=b.dataset.v,on=Array.isArray(st[k])?st[k].includes(v):k==='month'?!st.day&&st.month===v:st[k]===v;
+  b.setAttribute('aria-pressed',on);
+  if(cnt[k]){const n=cnt[k][v]||0;b.querySelector('small').textContent=n;b.disabled=!n&&!on}
+ }
+ $('v').innerHTML=opt('','Alle spillesteder')+venues.filter(v=>cnt.venue[v]||v===st.venue).map(v=>opt(v,`${v} (${cnt.venue[v]||0})`)).join('');$('v').value=st.venue;
+ for(const i of $('fh').querySelectorAll('input'))i.checked=st[i.dataset.hide];
+ const n=filterCount(st);$('mbc').textContent=n||'';$('mbn').textContent=n?`, ${n} aktive`:'';$('rs').disabled=!n;
+ $('pgo').textContent=st.view==='home'?'Vis udvalget':total===1?'Vis 1 koncert':`Vis ${total} koncerter`;
+ const L=active();$('act').hidden=!L.length;
+ $('act').innerHTML=L.map(([k,v,l])=>`<button type="button" data-f="${k}" data-v="${esc(v)}" aria-label="Fjern filter: ${esc(l)}">${esc(l)}<span aria-hidden="true">✕</span></button>`).join('')+(L.length>1?'<button class="clr" type="button" data-clr>Ryd alle</button>':'');
+}
+// Sortering ligger ved listen
+$('srt').addEventListener('click',ev=>{const b=ev.target.closest('[data-sort]');if(b){sort=b.dataset.sort;draw()}});
+function syncSort(on){$('srt').hidden=!on;for(const b of $('srt').children){b.setAttribute('aria-pressed',b.dataset.sort===sort);if(b.dataset.sort==='d')b.textContent=st.ann?'Nyeste':'Dato'}}
+function toResults(){const y=tabs.getBoundingClientRect().top+scrollY-12;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}
 
 // Kalender: uger fra mandag til søndag
 const s0=pd(FROM),mon0=add(s0,-((s0.getDay()+6)%7));
@@ -19624,17 +19566,17 @@ const WEEKS=[];for(let d=new Date(mon0);iso(d)<=END;d=add(d,7))WEEKS.push(d);
 let wk=0;
 function cal(){
  const a=WEEKS[wk],b=add(a,6),sa=a<s0?s0:a;
- const cnt={};for(const e of pool())if(matches(e,{...st,day:''},TODAY,view()))cnt[e.date]=(cnt[e.date]||0)+1;
- $('wkh').innerHTML=`Vælg dag<small>Uge ${isoWeek(a)} · ${sa.getDate()}. ${MO[sa.getMonth()].slice(0,3)} – ${b.getDate()}. ${MO[b.getMonth()].slice(0,3)}</small>`;
+ const cnt={};for(const e of D)if(matches(e,{...st,day:'',month:'',time:''},TODAY,view()))cnt[e.date]=(cnt[e.date]||0)+1;
+ $('wkh').innerHTML=`${sa.getDate()}. ${MO[sa.getMonth()].slice(0,3)} – ${b.getDate()}. ${MO[b.getMonth()].slice(0,3)}<small>Uge ${isoWeek(a)}</small>`;
  $('pw').disabled=wk===0;$('nw').disabled=wk===WEEKS.length-1;
  let h='';
  for(let i=0;i<7;i++){const d=add(a,i),k=iso(d),ok=k>=FROM&&k<=END,c=cnt[k]||0;
-  h+=`<button class="d${k===TODAY?' now':''}" type="button" data-d="${k}" ${ok?'':'disabled'} aria-pressed="${st.day===k}" aria-label="${esc(longd(k))}, ${c} ${c===1?'koncert':'koncerter'}"><span>${WD[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b><em>${ok?c:''}</em></button>`}
+  h+=`<button class="d${k===TODAY?' now':''}" type="button" data-d="${k}" ${ok&&(c||st.day===k)?'':'disabled'} aria-pressed="${st.day===k}" aria-label="${esc(longd(k))}, ${c} ${c===1?'koncert':'koncerter'}"><span>${WD[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b><em>${ok?c:''}</em></button>`}
  $('days').innerHTML=h;
 }
 $('pw').addEventListener('click',()=>{if(wk>0){wk--;cal();if($('pw').disabled)$('nw').focus()}});
 $('nw').addEventListener('click',()=>{if(wk<WEEKS.length-1){wk++;cal();if($('nw').disabled)$('pw').focus()}});
-$('days').addEventListener('click',ev=>{const b=ev.target.closest('.d[data-d]');if(!b||b.disabled)return;st.day=st.day===b.dataset.d?'':b.dataset.d;draw();$('days').querySelector(`[data-d="${b.dataset.d}"]`)?.focus()});
+$('days').addEventListener('click',ev=>{const b=ev.target.closest('.d[data-d]');if(!b||b.disabled)return;st.day=st.day===b.dataset.d?'':b.dataset.d;st.month='';if(st.time)setView('all',true);filtered();$('days').querySelector(`[data-d="${b.dataset.d}"]`)?.focus()});
 
 // Liste
 // Samlede kort: hvert id peger på sin gruppe, så en valgt dato kan tegnes om
@@ -19694,11 +19636,13 @@ function hero(e,fallback){
  if(src)return `<span class="hero" aria-hidden="true"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
  return fallback?`<span class="hero none" aria-hidden="true" style="--gc:${gcol(e.genre||'andet')}">${esc(PH_INI(e))}</span>`:'';
 }
-// Plakatkort til Lige annonceret: billede, dato i hjørnet, navn, sted og pris. Tryk åbner koncerten.
+// Plakatkort til Lige annonceret: billede, dato og hjerte i hjørnerne, navn, sted og pris. Tryk åbner koncerten.
 function tile(g,e){
- const d=pd(e.date);
+ const d=pd(e.date),n=esc(e.artist),more=g.events.length-1;
  return `<li class="tile${e.sold_out?' out':''}" ${gattr(g,e)}>${hero(e,true)}<span class="tdate">${d.getDate()} ${MO[d.getMonth()].slice(0,3)} <small>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</small></span>`+
-  `<h3>${esc(e.artist)}</h3><p class="tv">${esc(vb(e))}</p><p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span></p></li>`;
+  `<button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit: ${n}">${HEART}</button>`+
+  `<h3><button type="button" data-lyt="${esc(e.id)}" aria-controls="lp">${n}</button></h3><p class="tv">${esc(vb(e))}${more?` · +${more} ${more===1?'dato':'datoer'}`:''}</p>`+
+  `<p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span>${e.sold_out?'<span class="bd out">Udsolgt</span>':''}</p></li>`;
 }
 // Kort på forsiden ("I aften"): klokkeslæt i mono, stort kunstnernavn, streger i stedet for flader.
 function card(g,e,big){
@@ -19710,17 +19654,8 @@ function card(g,e,big){
   `<div class="ft"><p class="cp ${e.price_min==null?'unk':''}"><span>${esc(ptxt(e))}</span>${badges(e)}</p>${acts(e)}</div></li>`;
 }
 // Bedste dato i en gruppe: højeste score, tidligste ved lighed (udsolgte havner bagest)
-const best=g=>g.events.reduce((a,b)=>score(b,TASTE)>score(a,TASTE)?b:a);
-let TASTE=null; // sættes af Min smag nedenfor
-const tasteOn=()=>!st.showHidden&&TASTE&&tasteSize(TASTE)>0;
-// Puljen efter Min smag (alt, hvis man har trykket "vis")
-const pool=()=>tasteOn()?D.filter(e=>!tasteHides(e,TASTE)):D;
-const isHome=()=>!anyFilter(st)&&sort==='d'&&!shared;
-function hidNote(n){
- if(!TASTE||!tasteSize(TASTE))return '';
- if(st.showHidden)return ` <span class="hid">· Min smag er slået fra <button type="button" data-showhid>Skjul igen</button></span>`;
- return n?` <span class="hid">· ${n} skjult af Min smag <button type="button" data-showhid>Vis</button></span>`:'';
-}
+const best=g=>g.events.reduce((a,b)=>score(b,null)>score(a,null)?b:a);
+const isHome=()=>shown()==='home'&&!shared;
 // Løbebånd øverst med aftenens udvalg. Gentages, så én halvdel er bredere end skærmen; to ens halvdele giver en sømløs løkke.
 const mq=$('mq'),mqt=$('mqt');let mqKey='';
 function drawMq(items){
@@ -19738,8 +19673,7 @@ function drawMq(items){
 // Samme link igen giver ingen hashchange: vis koncerten direkte
 mq.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#k="]');if(a&&location.hash===a.getAttribute('href')){ev.preventDefault();const k=parseKHash(location.hash,KNOWN);if(k)showK(k,true)}});
 function drawHome(P,S){
- const hid=tasteOn()?D.filter(e=>tasteHides(e,TASTE)).length:0;
- $('count').innerHTML=`Udvalgt fra <b>${P.length}</b> koncerter`+hidNote(hid);
+ $('count').innerHTML=`Udvalgt fra <b>${P.length}</b> koncerter`;
  const see=(k,n,what)=>n?`<button class="see" type="button" data-see="${k}">Se alle (${n})<span class="sr"> ${what}</span> <span aria-hidden="true">→</span></button>`:'';
  const sec=(k,title,sub,body,n,what)=>`<section class="sec" aria-labelledby="h-${k}"><div class="sech"><h2 id="h-${k}">${title}${sub?`<small>${sub}</small>`:''}</h2>${see(k,n,what)}</div>${body}</section>`;
  // Udvalget er valgt efter score, men vises i tidsorden, så det læses som et program
@@ -19752,10 +19686,9 @@ function drawHome(P,S){
  // Alt i aften er gået i gang: en linje videre til i morgen i stedet for en tom sektion
  if(S.tonight.items.length)h+=sec('tonight','I aften',esc(cap(longd(TODAY))),cards(S.tonight.items),S.tonight.total,'koncerter i aften');
  else if(S.tonight.total)h+=sec('tonight','I aften',esc(cap(longd(TODAY))),`<p class="none"><button class="see" type="button" data-see="tomorrow">Intet mere i aften – se i morgen <span aria-hidden="true">→</span></button></p>`,0,'');
- if(S.announced.items.length)h+=sec('ann','Lige annonceret','Nye på programmet de seneste 7 dage',`<ol class="tiles">${byWhen(S.announced.items).map(g=>tile(reg(g),best(g))).join('')}</ol>`,S.announced.total,'nye koncerter');
  if(S.week.items.length)h+=sec('week','Denne uge','I morgen til og med '+esc(longd(iso(wEnd)).replace(/^\S+ /,'')),rows(byWhen(S.week.items)),S.week.total,'koncerter de næste 7 dage');
  if(S.deals.items.length)h+=sec('deals','Billige bud','Populære navne til lav pris og billige aftener på små scener',rows(byWhen(S.deals.items)),S.deals.total,'billige bud');
- if(!h){$('list').innerHTML=`<div class="empty"><h2>Ingen koncerter at vise</h2><p>Min smag skjuler alt. Ret den, eller vis de skjulte.</p></div>`;return}
+ if(!h&&!P.length){$('list').innerHTML=emptyHtml();return}
  h+=`<div class="allp"><button class="allb" type="button" data-see="all"><span><span aria-hidden="true">→ </span><u>Hele programmet</u></span><small>${S.all.total} koncerter efter dato</small></button></div>`;
  $('list').innerHTML=h;
 }
@@ -19766,20 +19699,30 @@ function dayHead(k,n){
  const d=pd(k),diff=Math.round((d-pd(TODAY))/864e5),rel=diff===0?'I dag':diff===1?'I morgen':'';
  return `<h2 class="dh"><span class="sr">${rel?rel+', ':''}${esc(longd(k))}</span><span class="dnum" aria-hidden="true">${d.getDate()}</span><span class="dmeta" aria-hidden="true">${rel?`<span class="drel">${rel}</span>`:''}<span>${WD[d.getDay()]} · ${MO[d.getMonth()].slice(0,3)}</span></span>${dc(n)}</h2>`;
 }
+// Tomme lister siger, hvad der står i vejen, og tilbyder den vej ud, der hjælper
+function emptyHtml(){
+ const n=filterCount(st),q=st.q.trim(),b=(k,l)=>`<button class="reset" type="button" data-out="${k}">${l}</button>`;
+ if(st.favs&&!view().size)return `<div class="empty"><h2>Ingen favoritter endnu</h2><p>Tryk på ♥ ved en koncert for at gemme den her.</p><div class="outs">${b('all','Se hele programmet')}</div></div>`;
+ const o=[];if(n)o.push(b('f',n===1?'Fjern filteret':`Ryd ${n} filtre`));if(shown()!=='all')o.push(b('all','Se i hele programmet'));if(q)o.push(b('q','Ryd søgning'));
+ return `<div class="empty"><h2>Ingen koncerter passer</h2><p>${q?`Intet matcher “${esc(q)}”`:st.time==='tonight'?'Der er intet i aften':'Der er intet at vise'}${n?' med de valgte filtre':''}.</p><div class="outs">${o.join('')}</div></div>`;
+}
 function draw(){
- closeKm(false);syncChips();syncBadge();cal();shareUi();GBY.clear();
- const P=pool();
- const S=pickSections(P,TODAY,tasteOn()?TASTE:null,NEW,cphClock(new Date()));
- drawMq(S.tonight.items);
+ closeKm(false);cal();shareUi();GBY.clear();
+ const F={...st,...viewFlags('all'),day:'',month:''}; // filtrene uden fane og dato: grundlaget for Udvalgt
+ const P=D.filter(e=>matches(e,F,TODAY,favs));
+ const S=pickSections(P,TODAY,{genres:st.genres,noKids:false,noChurch:false,noOther:false},null,cphClock(new Date()));
+ let r=D.filter(e=>matches(e,st,TODAY,view()));
+ syncTabs();syncFilters(r.length);syncSort(!isHome()&&r.length>1);
  if(isHome()){drawHome(P,S);return}
- let r=P.filter(e=>matches(e,st,TODAY,view()));
- const hid=tasteOn()?D.filter(e=>matches(e,st,TODAY,view())&&tasteHides(e,TASTE)).length:0;
  if(sort==='p')r=[...r].sort((a,b)=>(a.price_min??1e9)-(b.price_min??1e9)||a.date.localeCompare(b.date));
- $('count').innerHTML=(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':'')+(st.ann?' annonceret den seneste uge':'')+hidNote(hid);
- if(!r.length){
-  const [h,msg]=st.favs&&!favs.size?['Ingen favoritter endnu','Tryk på ♥ ved en koncert for at gemme den.']:st.time==='tonight'?['Ingen koncerter passer','Der er ingen koncerter i aften med de valgte filtre.']:['Ingen koncerter passer','Prøv at fjerne et filter eller nulstil dem alle.'];
-  $('list').innerHTML=`<div class="empty"><h2>${h}</h2><p>${msg}</p><button class="reset" type="button" data-reset>Nulstil filtre</button></div>`;return}
+ $('count').innerHTML=(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':st.ann?' annonceret den seneste uge':'');
+ if(!r.length){$('list').innerHTML=emptyHtml();return}
  const gs=groupRepeats(r).map(reg);
+ // Lige annonceret: plakatvæg med det senest annoncerede først
+ if(st.ann){
+  const seen=g=>g.events.reduce((m,e)=>e.seen>m?e.seen:m,'');
+  if(sort!=='p')gs.sort((a,b)=>seen(b).localeCompare(seen(a))||firstOpen(a).date.localeCompare(firstOpen(b).date));
+  $('list').innerHTML=`<ol class="tiles">${gs.map(g=>tile(g,firstOpen(g))).join('')}</ol>`;return}
  if(sort==='p'){$('list').innerHTML=colh('Dato')+`<section class="day"><h2 class="dh"><span class="dmeta"><span class="drel">Billigste først</span></span>${dc(gs.length)}</h2><ol class="ev">${gs.map(g=>row(firstOpen(g),false,g)).join('')}</ol></section>`;return}
  // Et samlet kort står under dagen for sin første dato
  const by=new Map();for(const g of gs){const k=firstOpen(g).date;if(!by.has(k))by.set(k,[]);by.get(k).push(g)}
@@ -19792,23 +19735,19 @@ function pickDate(li,id){
  t.innerHTML=li.classList.contains('card')?card(g,e,li.dataset.big==='1'):row(e,li.dataset.gr||false,g,li.dataset.pic==='1');
  const n=t.content.firstElementChild;li.replaceWith(n);return n;
 }
-function reset(keepHash){
- $('q').value='';$('qx').hidden=true;for(const id of['m','v','a','p'])$(id).value='';$('s').value='d';$('so').checked=$('nk').checked=false;
- Object.assign(st,{time:'',deals:false,favs:false,fresh:false,ann:false,genre:'',q:'',day:'',all:false,showHidden:false});shared=null;if(!keepHash)clearHash();readPanel();wk=0;draw();
-}
-$('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;draw()});
-$('qx').addEventListener('click',()=>{$('q').value='';st.q='';$('qx').hidden=true;draw();$('q').focus()});
+function setQ(v){$('q').value=st.q=v;$('qx').hidden=!v}
+let qT=0; // vent, til man holder en kort pause, så lange lister ikke tegnes om for hvert tastetryk
+$('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;clearTimeout(qT);qT=setTimeout(draw,120)});
+$('q').addEventListener('keydown',ev=>{if(ev.key==='Enter')$('q').blur()});
+$('qx').addEventListener('click',()=>{setQ('');draw();$('q').focus()});
 // "/" fokuserer søgefeltet, men ikke mens man skriver i et felt
 document.addEventListener('keydown',ev=>{
  if(ev.key!=='/'||ev.ctrlKey||ev.metaKey||ev.altKey||ev.defaultPrevented)return;
  const t=ev.target;if(t.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return;
  ev.preventDefault();closeKm(false);$('q').focus();$('q').select();
 });
-$('m').addEventListener('change',()=>{const m=$('m').value;st.day='';if(m){const i=WEEKS.findIndex(w=>iso(add(w,6))>=m+'-01');if(i>=0)wk=i}});
-for(const id of['m','v','a','p','s','so','nk'])$(id).addEventListener('change',()=>{readPanel();draw()});
-$('rs').addEventListener('click',()=>reset());
 $('list').addEventListener('click',ev=>{
- if(ev.target.closest('[data-reset]')){reset();$('q').focus();return}
+ const ou=ev.target.closest('[data-out]');if(ou){const k=ou.dataset.out;if(k==='f')clearFilters();else if(k==='q'){setQ('');draw()}else{setView('all',true);draw()}curTab().focus({preventScroll:true});return}
  const se=ev.target.closest('[data-see]');if(se){seeAll(se.dataset.see);return}
  const pk=ev.target.closest('[data-pick]');if(pk){const li=pk.closest('[data-ids]');if(li&&li.dataset.id!==pk.dataset.pick)pickDate(li,pk.dataset.pick).querySelector(`[data-pick="${CSS.escape(pk.dataset.pick)}"]`)?.focus();return}
  const mo=ev.target.closest('[data-more]');if(mo){!km.classList.contains('open')||kmBtn!==mo?openKm(mo):closeKm(true);return}
@@ -19818,58 +19757,15 @@ $('list').addEventListener('click',ev=>{
   if(ev.target.closest('a,button,input,select,label')||String(getSelection()||''))return;
   const li=ev.target.closest('.r[data-id],.card[data-id],.tile[data-id]'),e=li&&BYID.get(li.dataset.id);if(e)openLp(e);return}
  const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();
- if(st.favs){const i=[...$('list').querySelectorAll('[data-fav]')].indexOf(b);draw();($('list').querySelectorAll('[data-fav]')[i]||curChip()).focus()}
- else{for(const x of $('list').querySelectorAll(`[data-fav="${CSS.escape(id)}"]`))x.setAttribute('aria-pressed',favs.has(id));syncChips();shareUi()}
+ if(st.favs){const i=[...$('list').querySelectorAll('[data-fav]')].indexOf(b);draw();($('list').querySelectorAll('[data-fav]')[i]||curTab()).focus()}
+ else{for(const x of $('list').querySelectorAll(`[data-fav="${CSS.escape(id)}"]`))x.setAttribute('aria-pressed',favs.has(id));syncTabs();shareUi()}
 });
 // "Se alle" på forsiden: åbn den fulde liste med det tilsvarende filter
 function seeAll(k){
- if(k==='tonight')st.time='tonight';else if(k==='tomorrow')st.day=iso(add(pd(TODAY),1));else if(k==='week')st.time='week';else if(k==='deals')st.deals=true;else if(k==='fresh')st.fresh=true;else if(k==='ann')st.ann=true;else st.all=true;
- const c=k==='deals'?'deals':k==='fresh'?'fresh':k==='all'||k==='tomorrow'||k==='ann'?null:'time';
- draw();
- const b=c&&$('chips').querySelector(`.chip[data-k="${c}"][aria-pressed=true]`);
- if(b)rove(b);
- const y=$('fbar').getBoundingClientRect().top+scrollY-12;
- window.scrollTo({top:Math.max(0,y),behavior:'auto'});
- const c0=$('count');c0.tabIndex=-1;(b||c0).focus({preventScroll:true});
+ if(k==='tomorrow'){setView('all',true);st.day=iso(add(pd(TODAY),1))}else setView(k,true);
+ draw();toResults();
+ const c0=$('count');c0.tabIndex=-1;(k==='tomorrow'?c0:curTab()).focus({preventScroll:true});
 }
-$('count').addEventListener('click',ev=>{if(ev.target.closest('[data-showhid]')){st.showHidden=!st.showHidden;draw();$('count').querySelector('[data-showhid]')?.focus()}});
-
-// Min smag: foretrukne genrer og fravalg. Gemmes i localStorage; ændringer gælder først ved "Gem".
-const TKEY='hvad-spiller-smag';
-try{TASTE=parseTaste(localStorage.getItem(TKEY))}catch(_){TASTE=parseTaste(null)}
-const tb=$('tb'),tp=$('tp'),ts=$('ts'),tpg=$('tpg');
-let tpT=0,draft=null;
-function syncTb(){const n=tasteSize(TASTE);$('tbc').textContent=n||'';tb.setAttribute('aria-label',n?`Min smag, ${n} valgt`:'Min smag')}
-function fillTp(){
- tpg.innerHTML=genres.filter(g=>g!=='andet').map(g=>`<button class="g" type="button" data-tg="${esc(g)}" aria-pressed="${draft.genres.includes(g)}"><i class="sw" style="--gc:${gcol(g)}" aria-hidden="true"></i><span>${esc(cap(g))}</span></button>`).join('');
- $('tsk').checked=draft.noKids;$('tsc').checked=draft.noChurch;$('tso').checked=draft.noOther;
-}
-function openTp(){
- clearTimeout(tpT);closeGp(false);draft=parseTaste(JSON.stringify(TASTE));fillTp();
- const was=tp.hidden;tp.hidden=ts.hidden=false;if(was)tp.offsetHeight;
- tp.classList.add('open');ts.classList.add('open');tb.setAttribute('aria-expanded','true');
- tpg.querySelector('button')?.focus({preventScroll:true});
-}
-function closeTp(focus){
- if(tp.hidden||!tp.classList.contains('open'))return;
- tp.classList.remove('open');ts.classList.remove('open');tb.setAttribute('aria-expanded','false');
- tpT=setTimeout(()=>{tp.hidden=ts.hidden=true},gpDur());
- if(focus)tb.focus({preventScroll:true});
-}
-tb.addEventListener('click',()=>tp.classList.contains('open')?closeTp(true):openTp());
-tpg.addEventListener('click',ev=>{const b=ev.target.closest('[data-tg]');if(!b)return;const g=b.dataset.tg,i=draft.genres.indexOf(g);i<0?draft.genres.push(g):draft.genres.splice(i,1);b.setAttribute('aria-pressed',i<0)});
-for(const [id,k] of [['tsk','noKids'],['tsc','noChurch'],['tso','noOther']])$(id).addEventListener('change',()=>{draft[k]=$(id).checked});
-$('tpr').addEventListener('click',()=>{draft=parseTaste(null);fillTp();tpg.querySelector('button')?.focus()});
-$('tpsv').addEventListener('click',()=>{
- TASTE=draft;try{localStorage.setItem(TKEY,JSON.stringify(TASTE))}catch(_){}
- st.showHidden=false;syncTb();draw();closeTp(true);say(CHECK+'<span>Min smag gemt</span>');
-});
-$('tpx').addEventListener('click',()=>closeTp(true));
-ts.addEventListener('click',()=>closeTp(true));
-document.addEventListener('pointerdown',ev=>{if(!tp.hidden&&tp.classList.contains('open')&&!tp.contains(ev.target)&&!tb.contains(ev.target)&&ev.target!==ts)closeTp(false)});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!tp.hidden&&tp.classList.contains('open')){ev.preventDefault();closeTp(true)}},true);
-tp.addEventListener('focusout',ev=>{if(ev.relatedTarget&&!tp.contains(ev.relatedTarget)&&ev.relatedTarget!==tb)closeTp(false)});
-syncTb();
 
 // Lyt-panel: iframen oprettes først ved klik, så siden ikke kontakter Spotify før
 const BYID=new Map(D.map(e=>[e.id,e]));
@@ -19912,10 +19808,10 @@ function closeLp(){
  lp.style.transform='';lp.classList.add('off');document.body.classList.remove('lpo');
  lpT=setTimeout(()=>{lp.hidden=true;lpb.style.height=''},lpDur());
  // Tilbage til Lyt-knappen, eller ⋯-knappen hvis Lyt ligger i menuen (smal skærm)
- if(back)([...$('list').querySelectorAll(`[data-lyt="${CSS.escape(id)}"],[data-more="${CSS.escape(id)}"]`)].find(x=>x.getClientRects().length)||curChip())?.focus();
+ if(back)([...$('list').querySelectorAll(`[data-lyt="${CSS.escape(id)}"],[data-more="${CSS.escape(id)}"]`)].find(x=>x.getClientRects().length)||curTab())?.focus();
 }
 $('lpx').addEventListener('click',closeLp);
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ev.defaultPrevented&&!lp.hidden&&!panel.contains(ev.target))closeLp()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ev.defaultPrevented&&!lp.hidden&&!panelOpen())closeLp()});
 // Træk ned for at lukke (touch)
 {let y0=null,dy=0,pid=null;
  $('lph').addEventListener('pointerdown',ev=>{if(ev.pointerType==='mouse'||ev.target.closest('button'))return;y0=ev.clientY;dy=0;pid=ev.pointerId;lp.classList.add('drag');try{$('lph').setPointerCapture(pid)}catch(_){}});
@@ -19949,8 +19845,8 @@ $('share').addEventListener('click',async ev=>{
  }
 });
 $('shr').addEventListener('click',ev=>{
- if(ev.target.closest('[data-save]')){for(const id of shared)favs.add(id);saveFavs();shared=null;clearHash();draw();curChip()?.focus()}
- else if(ev.target.closest('[data-close]')){shared=null;st.favs=false;clearHash();draw();curChip()?.focus()}
+ if(ev.target.closest('[data-save]')){for(const id of shared)favs.add(id);saveFavs();shared=null;clearHash();setView('favs',true);draw();curTab().focus()}
+ else if(ev.target.closest('[data-close]')){shared=null;clearHash();setView('home');draw();curTab().focus()}
 });
 // Besked nederst
 const toast=$('toast');let toT=0;
@@ -20045,8 +19941,8 @@ let hlT=0;
 function showK(id,smooth){
  const q=()=>$('list').querySelector(`.r[data-ids~="${CSS.escape(id)}"]`);
  let li=q();
- if(!li){reset(true);st.all=true;draw();li=q()}
- if(!li&&tasteOn()){st.showHidden=true;draw();li=q()}
+ if(!li){setQ('');sort='d';shared=null;setView('all');draw();li=q()}
+ if(!li){Object.assign(st,NOF());draw();li=q()} // skjult af et filter: vis den alligevel (gemte valg røres ikke)
  if(!li)return;
  if(li.dataset.id!==id)li=pickDate(li,id);
  for(const o of $('list').querySelectorAll('.r.hl'))o.classList.remove('hl');
@@ -20063,7 +19959,8 @@ function readHash(){
 addEventListener('hashchange',()=>{
  const h=readHash();
  if(h.k)showK(h.k,true);
- else if(h.ids){shared=new Set(h.ids);st.favs=true;draw();window.scrollTo({top:0})}
+ else if(h.ids){shared=new Set(h.ids);setView('favs');draw();window.scrollTo({top:0})}
+ else{shared=null;setView(viewFromHash()||'home');draw()}
 });
 
 // Til toppen
@@ -20073,10 +19970,13 @@ addEventListener('hashchange',()=>{
  tb.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('top').focus({preventScroll:true})});
 }
 const H0=readHash();
-if(H0.ids){shared=new Set(H0.ids);st.favs=true}
-if(H0.k)st.all=true;
+if(H0.ids){shared=new Set(H0.ids);setView('favs')}
+else if(H0.k)setView('all');
+else setView(viewFromHash()||'home');
 addEventListener('claude:export',ev=>ev.detail.setRows('#list',D.map(e=>({Dato:longd(e.date),Tid:e.time||'',Kunstner:e.artist,Spillested:e.venue,Bydel:e.area||'',Genre:e.genre||'',Pris:ptxt(e),Prisdetaljer:e.price_text||'','Billigt bud':e.deal?'Ja':'Nej',Udsolgt:e.sold_out?'Ja':'Nej',Link:e.url||''}))));
-readPanel();draw();
+// Løbebåndet viser altid aftenens program, uanset filtre
+drawMq(pickSections(D,TODAY,null,null,cphClock(new Date())).tonight.items);
+draw();
 if(H0.k)showK(H0.k);
 }
 </script>
