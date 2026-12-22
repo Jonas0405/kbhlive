@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="KBH/LIVE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="KBH/LIVE. En koncertoversigt over koncerter i København de næste tre måneder, med dato, spillested, genre og billetpris. Sort side med koncertplakater i genrefarver, hvor kunstnernavnet er sat i store linjer; aftenens hovednavn øverst, faneblade til i aften, weekend, billige bud og favoritter, en genrevælger, et felt til søgning og flere filtre. Hver koncert har link til billetter og en Lyt-knap, der åbner et panel med kunstnerens Spotify-afspiller. Svarer til en gig-guide eller koncertkalender.">
+<meta name="claude:search" content="KBH/LIVE. En koncertoversigt over koncerter i København de næste tre måneder, med dato, spillested, genre og billetpris. Sort side med koncertplakater i genrefarver, hvor kunstnernavnet er sat i store linjer; aftenens hovednavn øverst, faneblade til i aften, weekend, god pris og favoritter, en genrevælger, et felt til søgning og flere filtre. Hver koncert har link til billetter og en Lyt-knap, der åbner et panel med kunstnerens Spotify-afspiller. Svarer til en gig-guide eller koncertkalender.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -177,7 +177,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 @media(max-width:600px){.cnt{flex-wrap:wrap}.cnt:has(.srt:not([hidden])) .count{flex:1 0 100%}.srt{margin-right:auto;margin-left:-10px}}
 
 /* Register */
-main{padding-bottom:56px}
+main{padding-bottom:56px;container:list/inline-size}
 .colh{display:grid;grid-template-columns:var(--cols);gap:0 20px;margin-top:10px;padding:12px 8px;border-top:1px solid var(--rule);font:500 12.5px/1 var(--sans);color:var(--text-3)}
 .colh span:nth-child(5){text-align:end}
 .day{margin-top:0}
@@ -339,6 +339,36 @@ body.cpo{overflow:hidden}
  .cpa .btn:not(.tix){flex:1 1 52px;justify-content:center}
  .cpa .tix{flex:1 0 100%}
 }
+/* Sidepanel på computer: listen rykker sammen til venstre og bliver stående */
+.cpage.side{left:auto;width:var(--cpw);z-index:22;border-left:1px solid var(--rule);scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;animation:side .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes side{from{transform:translateX(48px);opacity:0}}
+.side .cpa .tix{flex-basis:130px}
+.side #cpx svg{display:none}
+.side #cpx{padding:0 24px}
+.side .cpg{display:block}
+.side.cpage .cpi{position:relative;top:0;height:auto;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--rule)}
+.side.cpage .cpi .pst{padding:20px 24px}
+.side .cpd{padding:24px 24px 32px}
+.side .cpd h2{margin-top:14px;font-size:44px;line-height:1}
+.side .cpd h2.l{font-size:32px;line-height:1.05}
+.side .cpd h2.xl{font-size:25px;line-height:1.12}
+.side .cpv{margin-top:12px}
+.side .cpr{margin-top:20px}
+.side .cps{padding:28px 24px 48px}
+body{--cpw:clamp(400px,40vw,580px)}
+body.cpside{padding-right:var(--cpw)}
+body.cpside .sum{display:none}
+body.cpside .bar{grid-template-columns:auto minmax(0,1fr)}
+body.cpside .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.cpside .km.fromrow .mob:not([hidden]){display:flex}
+/* I kanten ved siden af listen, så den ikke dækker et kort */
+body.cpside .top{left:auto;right:calc(var(--cpw) + 3px);translate:none;width:44px;height:44px;padding:0}
+body.cpside .top .tl{display:none}
+body.cpside .toast{left:calc((100vw - var(--cpw))/2)}
+/* Den koncert, panelet viser */
+.r.cur{background:var(--hover);box-shadow:inset 3px 0 var(--signal)}
+@media(hover:hover){.r.cur:hover{background:var(--rowbg)}}
+.tile.cur::after{content:"";position:absolute;inset:0;border:3px solid var(--signal);pointer-events:none;z-index:2}
 /* Billedet vokser ud af kortet */
 ::view-transition-group(cpimg){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(cpimg),::view-transition-new(cpimg){height:100%;object-fit:cover;overflow:clip}
@@ -448,7 +478,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .lead.np{grid-template-columns:minmax(0,1fr)}
 .lead.np .hero{display:none}
 .lead.np .pn{display:block}.lead.np .pw{display:none}
-@media(max-width:767px){
+@container list (max-width:767px){
  .lead,.lead.np{display:block;margin-inline:calc(-1*max(4vw,16px))}
  .lead .hero{min-height:0;aspect-ratio:16/10}
  .lead:not(.np) .x .fav{top:0;right:0;background:var(--pc)}
@@ -476,7 +506,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .allb:hover{background:var(--inv);color:var(--on-inv)}
 .allb:hover small{color:var(--on-inv)}
 .allb:focus-visible{outline-offset:-3px}
-/* I sektionen Billige bud siger mærket ikke noget nyt */
+/* I sektionen God pris siger mærket ikke noget nyt */
 .sec[aria-labelledby=h-deals] .bd.deal{display:none}
 /* Footer */
 /* Plads under teksten, så den faste Til toppen-knap (48px + 16px luft) aldrig dækker stregen eller teksten */
@@ -484,10 +514,10 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
 
 /* Mellembred og smal: hver koncert på to linjer (tid + kunstner; sted · genre · pris), ingen vandret scroll */
-@media(max-width:1079px){
+@container list (max-width:1079px){
  .colh{display:none}
  .colh+.day .dh{border-top:1px solid var(--rule)}
- .r{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"d a x" "d m m";gap:8px 16px;align-items:start;min-height:0;padding:18px 4px}
+ .r{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"d a x" "d m m";gap:8px 16px;align-items:start;min-height:0;padding:18px 10px}
  .m{grid-area:m;display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}
  .v{font-size:13.5px}
  .p{text-align:start;font-size:12.5px}
@@ -599,7 +629,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  <button type="button" role="menuitem" tabindex="-1" data-act="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>Kopiér link</button>
 </div>
 <div class="cpage" id="cp" role="dialog" aria-modal="true" aria-labelledby="cpt" tabindex="-1" hidden>
- <div class="cpbar"><button class="cpb" id="cpx" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Tilbage</button><span class="cpn" id="cpn"></span><button class="cpb" id="cpp" type="button" aria-label="Forrige koncert">‹</button><button class="cpb" id="cpq" type="button" aria-label="Næste koncert">›</button></div>
+ <div class="cpbar"><button class="cpb" id="cpx" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span id="cpxl">Tilbage</span></button><span class="cpn" id="cpn"></span><button class="cpb" id="cpp" type="button" aria-label="Forrige koncert">‹</button><button class="cpb" id="cpq" type="button" aria-label="Næste koncert">›</button></div>
  <div id="cpc"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -4047,6 +4077,29 @@ let D=[
 "img": null
 },
 {
+"artist": "Beatles For Børn",
+"venue": "Børnekulturhus Ama´r",
+"date": "2027-01-16",
+"time": "14:00",
+"price_min": 40,
+"price_max": 40,
+"price_text": "40 kr.",
+"genre": "børn",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/beatles-for-boern",
+"id": "39bc0b421a",
+"q": "Beatles For Børn",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Amager",
+"seen": "2026-12-01",
+"img": null
+},
+{
 "artist": "Ébène Kvartetten: Beethovens strygekvartetter (2:6)",
 "venue": "Den Sorte Diamant – Dronningesalen",
 "date": "2027-01-16",
@@ -6485,29 +6538,6 @@ let D=[
 "img": null
 },
 {
-"artist": "JUNO",
-"venue": "Basement",
-"date": "2027-01-29",
-"time": "19:30",
-"price_min": 90,
-"price_max": 110,
-"price_text": "Forsalg 90 kr. Dørsalg 110 kr.",
-"genre": "pop",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/juno",
-"id": "519b6b4a23",
-"q": "Juno",
-"listeners": 9140,
-"fans": 9140,
-"pic": "https://cdn-images.dzcdn.net/images/artist/fc5b115a71c52940761f9b04461aac17/250x250-000000-80-0-0.jpg",
-"deal": true,
-"spotify_id": null,
-"deezer_id": 8499,
-"area": "Frederiksberg",
-"seen": "2026-12-01",
-"img": null
-},
-{
 "artist": "DR Big Band & Joyce Moreno - Jobim for evigt",
 "venue": "DR Koncerthuset – Studie 2",
 "date": "2027-01-29",
@@ -6734,29 +6764,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
-"img": null
-},
-{
-"artist": "Klassiske minikoncerter for små lyttere",
-"venue": "Kulturhuset Islands Brygge",
-"date": "2027-01-30",
-"time": "09:30",
-"price_min": 50,
-"price_max": 50,
-"price_text": "50 kr.",
-"genre": "børn",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter-for-smaa-lyttere",
-"id": "8c3504f994",
-"q": "Klassiske minikoncerter for små lyttere",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Amager",
 "seen": "2026-12-01",
 "img": null
 },
@@ -14213,29 +14220,6 @@ let D=[
 "img": "https://kbhallen.dk/site/assets/files/4879/design_uden_navn_27.1648x863.png"
 },
 {
-"artist": "Klassiske minikoncerter for små lyttere",
-"venue": "Kulturhuset Islands Brygge",
-"date": "2027-02-27",
-"time": "09:30",
-"price_min": 50,
-"price_max": 50,
-"price_text": "50 kr.",
-"genre": "børn",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter-for-smaa-lyttere",
-"id": "714ad96876",
-"q": "Klassiske minikoncerter for små lyttere",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Amager",
-"seen": "2026-12-01",
-"img": null
-},
-{
 "artist": "Toner fra Badehotellet",
 "venue": "Tivoli – Glassalen",
 "date": "2027-02-27",
@@ -15223,29 +15207,6 @@ let D=[
 "area": "Frederiksberg",
 "seen": "2026-12-01",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
-},
-{
-"artist": "DEEP TISSUE - Feel the sound. Move your body. Stay connected.",
-"venue": "Basement",
-"date": "2027-03-03",
-"time": "17:45",
-"price_min": 70,
-"price_max": 100,
-"price_text": "Standart 100 kr. Lavindkomst billet 70 kr.",
-"genre": "hiphop",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/deep-tissue-feel-the-sound-move-your-body-stay-connected",
-"id": "1d935a36e1",
-"q": "Deep Tissue",
-"listeners": 24,
-"fans": 24,
-"pic": null,
-"deal": true,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Frederiksberg",
-"seen": "2026-12-01",
-"img": null
 },
 {
 "artist": "Mike Andersen - Solo",
@@ -19526,7 +19487,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="22. december 2026 kl. 19:21";
+const SNAP="22. december 2026 kl. 19:29";
 const START="2026-12-22",END="2027-03-23";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19591,7 +19552,7 @@ const view=()=>shared||favs;
 let sort='d';
 
 // Faner
-const VIEWS=[['home','Udvalgt'],['tonight','I aften'],['weekend','Weekend'],['week','7 dage'],['ann','Lige annonceret','Nyt'],['deals','Billige bud','Billigt'],['favs','<span aria-hidden="true">♥</span> Favoritter','<span aria-hidden="true">♥</span> Gemt'],['all','Alle']];
+const VIEWS=[['home','Udvalgt'],['tonight','I aften'],['weekend','Weekend'],['week','7 dage'],['ann','Lige annonceret','Nyt'],['deals','God pris'],['favs','<span aria-hidden="true">♥</span> Favoritter','<span aria-hidden="true">♥</span> Gemt'],['all','Alle']];
 const TIMES=['tonight','weekend','week'];
 const viewFlags=v=>({time:TIMES.includes(v)?v:'',ann:v==='ann',deals:v==='deals',favs:v==='favs'});
 const tabs=$('tabs');
@@ -19607,7 +19568,7 @@ function syncTabs(){
 // Skift fane. push: læg den i historikken, så Tilbage går til forrige fane i stedet for væk fra siden
 function setView(v,push){
  st.view=v;Object.assign(st,viewFlags(v));if(st.time)st.day=st.month='';
- if(push){shared=null;const h=v==='home'?location.pathname+location.search:'#v='+v;if(location.hash!==(v==='home'?'':'#v='+v))history.pushState(null,'',h)}
+ if(push){if(cpOpen()){cpPushed=false;hideCp(true)}shared=null;const h=v==='home'?location.pathname+location.search:'#v='+v;if(location.hash!==(v==='home'?'':'#v='+v))history.pushState(null,'',h)}
 }
 const viewFromHash=()=>{const m=/^#v=(\w+)$/.exec(location.hash);return m&&VIEWS.some(x=>x[0]===m[1])?m[1]:null};
 tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(!b)return;const v=b.dataset.view;
@@ -19779,7 +19740,7 @@ function acts(e){
   (/^https?:\/\//i.test(e.url||'')?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Billetter til ${n}">Billetter${ARR}</a>`:'')+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></div>`;
 }
-const badges=e=>(NEW.has(e.id)?'<span class="bd new" title="Ny siden dit sidste besøg">Ny</span>':'')+(e.deal?'<span class="bd deal">Billigt bud</span>':'')+(e.sold_out?'<span class="bd out">Udsolgt</span>':'');
+const badges=e=>(NEW.has(e.id)?'<span class="bd new" title="Ny siden dit sidste besøg">Ny</span>':'')+(e.deal?'<span class="bd deal">God pris</span>':'')+(e.sold_out?'<span class="bd out">Udsolgt</span>':'');
 const gattr=(g,e)=>`data-id="${esc(e.id)}" data-ids="${esc(g.events.map(x=>x.id).join(' '))}"`;
 // Registerrække: TID · KUNSTNER · SPILLESTED · GENRE · PRIS + handlinger. På smalle skærme to linjer.
 // grouped: under en dagsoverskrift viser venstre kolonne klokkeslæt i stedet for dato.
@@ -19828,7 +19789,7 @@ function tile(g,e,day){
  return `<li class="tile${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)}>${hero(e)}${day===e.date?(e.time?`<span class="tdate">${esc(e.time)}</span>`:''):`<span class="tdate">${d.getDate()}. ${MO[d.getMonth()].slice(0,3)} <small>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</small></span>`}`+
   `<button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit: ${n}">${HEART}</button>`+
   `<h3><button type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${n}</button></h3><p class="tv">${esc(vb(e))}${more?` · +${more} ${more===1?'dato':'datoer'}`:''}</p>`+
-  `<p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span>${e.deal&&!st.deals?'<span class="bd deal">Billigt bud</span>':''}${e.sold_out?'<span class="bd out">Udsolgt</span>':''}</p>`+
+  `<p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span>${e.deal&&!st.deals?'<span class="bd deal">God pris</span>':''}${e.sold_out?'<span class="bd out">Udsolgt</span>':''}</p>`+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></li>`;
 }
 // Forsidens hovednavn: billede og navnet som plakat
@@ -19860,7 +19821,7 @@ function drawHome(P,S){
   h+='</section>';
  }
  if(week.length)h+=sec('week','Denne uge','',rows(byWhen(week)),S.week.total,'koncerter de næste 7 dage');
- if(S.deals.items.length)h+=sec('deals','Billige bud','Kendte navne til lav pris og billige aftener på små scener',rows(byWhen(asTiles()?S.deals.items.slice(0,4):S.deals.items)),S.deals.total,'billige bud');
+ if(S.deals.items.length)h+=sec('deals','God pris','Kendte navne til lav pris og billige aftener på små scener',rows(byWhen(asTiles()?S.deals.items.slice(0,4):S.deals.items)),S.deals.total,'koncerter til god pris');
  if(!h&&!P.length){$('list').innerHTML=emptyHtml();return}
  h+=`<div class="allp"><button class="allb" type="button" data-see="all"><u>Hele programmet</u><small>${S.all.total} koncerter efter dato</small></button></div>`;
  $('list').innerHTML=h;
@@ -19881,7 +19842,8 @@ function emptyHtml(){
  const o=[];if(n)o.push(b('f',n===1?'Fjern filteret':`Ryd ${n} filtre`));if(shown()!=='all')o.push(b('all','Se i hele programmet'));if(q)o.push(b('q','Ryd søgning'));
  return `<div class="empty"><h2>Ingen koncerter passer</h2><p>${q?`Intet matcher “${esc(q)}”`:st.time==='tonight'?'Der er intet i aften':'Der er intet at vise'}${n?' med de valgte filtre':''}.</p><div class="outs">${o.join('')}</div></div>`;
 }
-function draw(){
+function draw(){drawList();cpSync()}
+function drawList(){
  closeKm(false);cal();shareUi();GBY.clear();
  const cnt=$('count').parentNode;cnt.append($('lay'));cnt.hidden=isHome();
  const F={...st,...viewFlags('all'),day:'',month:''}; // filtrene uden fane og dato: grundlaget for Udvalgt
@@ -19910,7 +19872,7 @@ function draw(){
   for(const [d,xs] of by)h+=day(text('Annonceret '+(d===TODAY?'i dag':d===iso(add(pd(TODAY),-1))?'i går':esc(longd(d))),xs.length),body(xs));
  }else{
   // Et samlet kort står under dagen for sin første ledige dato
-  if(T)gs.sort((a,b)=>k(a).localeCompare(k(b)));
+  gs.sort((a,b)=>k(a).localeCompare(k(b)));
   const by=new Map();for(const g of gs){const d=firstOpen(g).date;if(!by.has(d))by.set(d,[]);by.get(d).push(g)}
   for(const [d,xs] of [...by].sort((a,b)=>a[0].localeCompare(b[0])))h+=day(dayHead(d,xs.length),body(xs,d));
  }
@@ -19941,7 +19903,7 @@ $('list').addEventListener('click',ev=>{
  const se=ev.target.closest('[data-see]');if(se){seeAll(se.dataset.see);return}
  const pk=ev.target.closest('[data-pick]');if(pk){const li=pk.closest('[data-ids]');if(li&&li.dataset.id!==pk.dataset.pick)pickDate(li,pk.dataset.pick).querySelector(`[data-pick="${CSS.escape(pk.dataset.pick)}"]`)?.focus();return}
  const mo=ev.target.closest('[data-more]');if(mo){!km.classList.contains('open')||kmBtn!==mo?openKm(mo):closeKm(true);return}
- const l=ev.target.closest('[data-lyt]');if(l){const e=BYID.get(l.dataset.lyt);if(e)openLp(e);return}
+ const l=ev.target.closest('[data-lyt]');if(l){const e=BYID.get(l.dataset.lyt);if(e)listen(e,l.closest('[data-id]'));return}
  const op=ev.target.closest('[data-open]');if(op){openCp(op.dataset.open,op.closest('[data-id]'));return}
  const b=ev.target.closest('[data-fav]');
  if(!b){
@@ -20095,7 +20057,7 @@ km.addEventListener('click',ev=>{
  const a=ev.target.closest('[data-act]');if(!a)return;
  const e=BYID.get(km.dataset.id);closeKm(true);if(!e)return;
  const act=a.dataset.act;
- if(act==='lyt')openLp(e);
+ if(act==='lyt')listen(e,liOf(e.id));
  else if(act==='tix')window.open(e.url,'_blank','noopener');
  else if(act==='cal')addToCal(e);
  else if(act==='share')shareK(e);
@@ -20142,6 +20104,39 @@ const CPBG=[...document.body.children].filter(x=>x!==cp&&x!==toast&&!/^(SCRIPT|S
 let cpId=null,cpSeq=[],cpFrom=null,cpPushed=false,ALLG=null;
 let cpWait=0;
 const cpOpen=()=>cpId!=null;
+// Sidepanel på brede skærme; fuld skærm på smalle og ved delte links
+const WIDE=matchMedia('(min-width:1000px)');
+let cpSide=false;
+const curLi=()=>cpOpen()?liOf(cpId):null;
+// Skift layout uden at listen hopper: li bliver stående samme sted på skærmen
+function keepPlace(li,fn){
+ const y=li?.isConnected?li.getBoundingClientRect().top:null;fn();
+ if(y!=null){const d=li.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'})}
+}
+function cpMode(side){
+ cpSide=side;cp.classList.toggle('side',side);cp.setAttribute('aria-modal',!side);$('cpxl').textContent=side?'Luk':'Tilbage';
+ document.body.classList.toggle('cpside',side);document.body.classList.toggle('cpo',!side);
+ for(const x of CPBG)x.inert=!side;
+}
+// Listen kan ændre sig, mens panelet er åbent (filtre, søgning): opdatér markering og bladring
+function cpSync(){
+ for(const x of $('list').querySelectorAll('.cur'))x.classList.remove('cur');
+ if(!cpOpen())return;
+ cpSeq=[...$('list').querySelectorAll('[data-ids]')].map(x=>x.dataset.ids);
+ if(cpSide)curLi()?.classList.add('cur');
+ cpNav();
+}
+function cpNav(){
+ const i=cpSeq.findIndex(x=>x.split(' ').includes(cpId)),on=i>=0&&cpSeq.length>1;
+ $('cpn').textContent=on?`${i+1} / ${cpSeq.length}`:'';$('cpp').hidden=$('cpq').hidden=!on;$('cpp').disabled=i<=0;$('cpq').disabled=i>=cpSeq.length-1;
+}
+WIDE.addEventListener('change',()=>{if(cpOpen()&&cpSide&&!WIDE.matches){cpMode(false);cpSync()}});
+// Lyt: på brede skærme i sidepanelet, ellers i det lille panel nederst
+function listen(e,li){
+ if(!WIDE.matches){openLp(e);return}
+ if(cpId!==e.id)openCp(e.id,li);
+ if(cpId===e.id){const b=cpc.querySelector('[data-play]');if(b)b.parentNode.innerHTML=player(e);cpc.querySelector('.cpl')?.scrollIntoView({block:'nearest'})}
+}
 const groupOf=e=>{if(!ALLG){ALLG=new Map();for(const g of groupRepeats(D))for(const x of g.events)ALLG.set(x.id,g)}return ALLG.get(e.id)};
 const bigImg=e=>e.img?e:e.pic?{...e,pic:e.pic.replace('/250x250-','/1000x1000-')}:e;
 const inDays=d=>{const n=Math.round((pd(d)-pd(TODAY))/864e5);return n===0?'I dag':n===1?'I morgen':n<14?`Om ${n} dage`:`Om ${Math.round(n/7)} uger`};
@@ -20156,7 +20151,7 @@ function drawCp(e,play){
  const det=pnote(e);
  const place=e.venue+(e.area&&e.area!=='Andet'?', '+e.area:'');
  const sim=similar(D,e,TODAY,6);
- cpc.innerHTML=`<div class="cpg">${hero(bigImg(e),'cpi',isPhone()?80:110)}<div class="cpd${hasImg(e)?'':' np'}">`+
+ cpc.innerHTML=`<div class="cpg">${hero(bigImg(e),'cpi',cpSide?54:isPhone()?80:110)}<div class="cpd${hasImg(e)?'':' np'}">`+
   `<p class="cpw">${esc(cap(longd(e.date)))}${e.time?' kl. '+esc(e.time):''}<small>${past(e)?'Er gået i gang':inDays(e.date)}</small></p>`+
   `<h2 id="cpt" tabindex="-1"${L>60?' class="xl"':L>26?' class="l"':''}>${n}</h2><p class="cpv">${esc(place)}</p>`+
   `<p class="cpt">${gtag(e.genre)}${badges(e)}</p>${dates(g,e)}`+
@@ -20166,8 +20161,7 @@ function drawCp(e,play){
   ['cal',canShare?'share':'copy'].map(a=>`<button class="btn" type="button" data-cpa="${a}" aria-label="${{cal:'Tilføj til kalender',share:'Del koncert',copy:'Kopiér link'}[a]}" title="${{cal:'Tilføj til kalender',share:'Del koncert',copy:'Kopiér link'}[a]}">${km.querySelector(`[data-act=${a}] svg`).outerHTML}</button>`).join('')+`</div>`+
   `<div class="cpl">${has?(play?player(e):`<button class="play" type="button" data-play>${PLAY}Lyt til ${L>24?'kunstneren':n}</button>`):`<div class="lpf">Ingen afspiller fundet for denne kunstner<a class="lps" href="${esc(spotifyUrl(e.q||e.artist))}" target="_blank" rel="noopener">Søg på Spotify<span class="sr"> (åbner i ny fane)</span></a></div>`}</div>`+
   `</div></div>`+(sim.length?`<section class="cps"><h3 class="sh">Hvis du kan lide den her</h3><ol class="tiles">${sim.map(x=>tile(x,firstOpen(x))).join('')}</ol></section>`:'');
- const i=cpSeq.findIndex(x=>x.split(' ').includes(e.id)),on=i>=0&&cpSeq.length>1;
- $('cpn').textContent=on?`${i+1} / ${cpSeq.length}`:'';$('cpp').hidden=$('cpq').hidden=!on;$('cpp').disabled=i<=0;$('cpq').disabled=i>=cpSeq.length-1;
+ cpNav();
  document.title=e.artist+' · KBH/LIVE';
 }
 const TITLE=document.title;
@@ -20189,29 +20183,38 @@ function showCp(id,play,li,step){
  if(step)cpWait=setTimeout(()=>{const b=cpId===id&&cpc.querySelector('[data-play]');if(b&&b!==document.activeElement)b.parentNode.innerHTML=player(e)},900);
  const go=()=>{
   if(readHash().k!==id)return; // man nåede at gå tilbage
-  if(!cpOpen()){cpSeq=[...$('list').querySelectorAll('[data-ids]')].map(x=>x.dataset.ids);closeKm(false);closeLp();document.body.classList.add('cpo');for(const x of CPBG)x.inert=true}
-  cpId=id;drawCp(e,play&&!step);cp.hidden=false;cp.scrollTop=0;$('cpt').focus({preventScroll:true});
+  const first=!cpOpen(),l=li||liOf(id);
+  const show=()=>{if(first){closeKm(false);closeLp();cpMode(play&&WIDE.matches)}cpId=id;cp.hidden=false;drawCp(e,play&&!step);cp.scrollTop=0};
+  if(first)keepPlace(l,show);else show();
+  cpSync();
+  if(cpSide&&step)curLi()?.scrollIntoView({block:'nearest'});
+  $('cpt').focus({preventScroll:true});
  };
  if(!cpOpen())cpFrom=id;
  const h=li&&inView(li.querySelector('.hero'));
- if(!play||step){go();return} // delt link og bladring: skift direkte
+ if(!play||step||(cpOpen()?cpSide:WIDE.matches)){go();return} // delt link, bladring og sidepanel: direkte (panelet glider selv ind)
  morph(h,go,()=>cpc.querySelector('.cpi'));
 }
 function openCp(id,li){
  if(cpOpen()){history.replaceState(null,'',kHash(id));showCp(id,true);return}
  history.pushState(null,'',kHash(id));cpPushed=true;showCp(id,true,li);
 }
-function hideCp(){
+// now: uden overgang og uden at flytte fokus (når fanen skiftes)
+function hideCp(now){
  if(!cpOpen())return;
  clearTimeout(cpWait);
  const id=cpId,h=inView(cpc.querySelector('.cpi'));
- morph(h,()=>{
-  cpId=null;cp.hidden=true;cpc.innerHTML='';document.title=TITLE;document.body.classList.remove('cpo');for(const x of CPBG)x.inert=false;
-  let l=liOf(id);
+ const done=()=>{
+  const side=cpSide;let l=liOf(id);
+  keepPlace(l&&inView(l)||[...$('list').querySelectorAll('[data-ids]')].find(inView),()=>{cpId=null;cp.hidden=true;cpc.innerHTML='';document.title=TITLE;cpMode(true);document.body.classList.remove('cpside');cpSide=false});
+  cpSync();
   // Bladrede man videre, eller kom man fra et link, rulles listen hen til den koncert, man sidst så
-  if(l&&(id!==cpFrom||!inView(l)))l.scrollIntoView({block:'center'});
+  if(l&&!side&&(id!==cpFrom||!inView(l)))l.scrollIntoView({block:'center'});
+  if(now)return;
   if(l)(l.querySelector('[data-open]')||l).focus({preventScroll:true});else curTab()?.focus({preventScroll:true});
- },()=>inView(liOf(id)?.querySelector('.hero')));
+ };
+ if(now||cpSide){done();return}
+ morph(h,done,()=>inView(liOf(id)?.querySelector('.hero')));
 }
 function closeCp(){
  if(cpPushed){cpPushed=false;history.back();return} // hashchange lukker
@@ -20264,7 +20267,7 @@ const H0=readHash();
 if(H0.ids){shared=new Set(H0.ids);setView('favs')}
 else if(H0.k)setView('all');
 else setView(viewFromHash()||'home');
-addEventListener('claude:export',ev=>ev.detail.setRows('#list',D.map(e=>({Dato:longd(e.date),Tid:e.time||'',Kunstner:e.artist,Spillested:e.venue,Bydel:e.area||'',Genre:e.genre||'',Pris:ptxt(e),Prisdetaljer:e.price_text||'','Billigt bud':e.deal?'Ja':'Nej',Udsolgt:e.sold_out?'Ja':'Nej',Link:e.url||''}))));
+addEventListener('claude:export',ev=>ev.detail.setRows('#list',D.map(e=>({Dato:longd(e.date),Tid:e.time||'',Kunstner:e.artist,Spillested:e.venue,Bydel:e.area||'',Genre:e.genre||'',Pris:ptxt(e),Prisdetaljer:e.price_text||'','God pris':e.deal?'Ja':'Nej',Udsolgt:e.sold_out?'Ja':'Nej',Link:e.url||''}))));
 draw();
 if(H0.k)showCp(H0.k,false);
 }
