@@ -342,7 +342,8 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .tiles{list-style:none;margin:14px 0 0;border-top:1px solid var(--rule);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-left:1px solid var(--line)}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:0 0 16px;background:var(--bg);min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tile .hero{border:0;border-bottom:1px solid var(--line)}
-.tile .hero.none{display:grid;place-items:center;color:var(--gc,var(--text-3));font:800 clamp(44px,9vw,72px)/1 var(--mono);text-transform:uppercase;background:repeating-linear-gradient(135deg,#0b0b0b 0 10px,#000 10px 20px)}
+.card .hero:has(img.bad){display:none}
+.hero.none{display:grid;place-items:center;color:var(--gc,var(--text-3));font:800 clamp(44px,9vw,72px)/1 var(--mono);text-transform:uppercase;background:repeating-linear-gradient(135deg,#0b0b0b 0 10px,#000 10px 20px)}
 .tile .tdate{position:absolute;left:0;top:0;z-index:1;padding:6px 9px 5px;background:var(--bg);font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .tile .tdate small{font-weight:500;color:var(--text-3)}
 .tile h3{margin:4px 12px 0;font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1163,7 +1164,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": "https://cdn.sanity.io/images/lfobj7pl/production/c29b59ba1b16972a4de35b0196e15d8556dc5c91-3508x4961.jpg"
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/c29b59ba1b16972a4de35b0196e15d8556dc5c91-3508x4961.jpg?w=800&auto=format"
 },
 {
 "artist": "Pil – Ekstrakoncert",
@@ -3098,6 +3099,29 @@ let D=[
 "img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
+"artist": "Klassiske Minikoncerter",
+"venue": "Krudttønden",
+"date": "2027-01-10",
+"time": "11:00",
+"price_min": 40,
+"price_max": 40,
+"price_text": "40 kr.",
+"genre": "børn",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter",
+"id": "be24d12dc4",
+"q": "Klassiske Minikoncerter",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Østerbro",
+"seen": "2026-12-01",
+"img": null
+},
+{
 "artist": "Sallys Far",
 "venue": "DR Koncerthuset – Studie 2",
 "date": "2027-01-10",
@@ -4061,7 +4085,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": "https://cdn.sanity.io/images/lfobj7pl/production/ca95ff4e484ac12c1a846756ccc85fa69219f135-3000x4000.jpg"
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/ca95ff4e484ac12c1a846756ccc85fa69219f135-3000x4000.jpg?w=800&auto=format"
 },
 {
 "artist": "He Who Saw The Abyss + Nothing Noble + Support: Enchiridion",
@@ -6338,7 +6362,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": "https://cdn.sanity.io/images/lfobj7pl/production/50d66877a1f1c2740bd076026ed2c62f720b6932-2160x2700.jpg"
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/50d66877a1f1c2740bd076026ed2c62f720b6932-2160x2700.jpg?w=800&auto=format"
 },
 {
 "artist": "Purpur",
@@ -6775,7 +6799,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": "https://cdn.sanity.io/images/lfobj7pl/production/ac0e6aba1798af9a50895ea1a57c430670aa6cb9-1072x1408.jpg"
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/ac0e6aba1798af9a50895ea1a57c430670aa6cb9-1072x1408.jpg?w=800&auto=format"
 },
 {
 "artist": "When COPENHELL Freezes Over 2027",
@@ -8500,7 +8524,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": "https://cdn.sanity.io/images/lfobj7pl/production/0399f65d8eb5ed403b1f66ce11393b248a9be657-1209x1600.jpg"
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/0399f65d8eb5ed403b1f66ce11393b248a9be657-1209x1600.jpg?w=800&auto=format"
 },
 {
 "artist": "Øyunn (DK/NO) + Blister Pearl (NO)",
@@ -8661,7 +8685,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1142870988157155"
+"img": null
 },
 {
 "artist": "Sinne Eeg & Thomas Fonnesbæk",
@@ -9902,6 +9926,29 @@ let D=[
 "spotify_id": null,
 "deezer_id": 11322488,
 "area": "Indre By",
+"seen": "2026-12-01",
+"img": null
+},
+{
+"artist": "ELI",
+"venue": "Råhuset",
+"date": "2027-02-12",
+"time": "19:30",
+"price_min": 150,
+"price_max": 170,
+"price_text": "Forsalg 150 kr. Dørsalg 170 kr.",
+"genre": "soul/funk",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/eli",
+"id": "bb6bbebd46",
+"q": "Eli",
+"listeners": 2394,
+"fans": 2394,
+"pic": "https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/250x250-000000-80-0-0.jpg",
+"deal": false,
+"spotify_id": null,
+"deezer_id": 14530809,
+"area": "Vesterbro",
 "seen": "2026-12-01",
 "img": null
 },
@@ -13080,6 +13127,29 @@ let D=[
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/11/856x454-OO-27.png"
 },
 {
+"artist": "Bryggen Synger Sammen",
+"venue": "Kulturhuset Islands Brygge",
+"date": "2027-02-24",
+"time": "19:00",
+"price_min": 0,
+"price_max": 0,
+"price_text": "Gratis",
+"genre": "folk",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/bryggen-synger-sammen",
+"id": "d9cb475717",
+"q": "Bryggen Synger Sammen",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Amager",
+"seen": "2026-12-01",
+"img": null
+},
+{
 "artist": "Julia Jacklin",
 "venue": "DR Koncerthuset – Studie 2",
 "date": "2027-02-24",
@@ -14503,7 +14573,7 @@ let D=[
 "deezer_id": 1492655,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1880860866672378"
+"img": null
 },
 {
 "artist": "Vinterjazz: Wes Banderson [UK]",
@@ -17654,7 +17724,7 @@ let D=[
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "2026-12-01",
-"img": "https://cdn.sanity.io/images/lfobj7pl/production/950d3f44b750fe27e95207916ca457f34ca194d5-2103x3000.jpg"
+"img": "https://cdn.sanity.io/images/lfobj7pl/production/950d3f44b750fe27e95207916ca457f34ca194d5-2103x3000.jpg?w=800&auto=format"
 },
 {
 "artist": "Ocean Grove",
@@ -19106,6 +19176,52 @@ let D=[
 "img": null
 },
 {
+"artist": "Klassiske Minikoncerter",
+"venue": "Krudttønden",
+"date": "2027-03-21",
+"time": "10:00",
+"price_min": 40,
+"price_max": 40,
+"price_text": "40 kr.",
+"genre": "børn",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter",
+"id": "19ad43a0c2",
+"q": "Klassiske Minikoncerter",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Østerbro",
+"seen": "2026-12-21",
+"img": null
+},
+{
+"artist": "Klassiske Minikoncerter",
+"venue": "Krudttønden",
+"date": "2027-03-21",
+"time": "11:00",
+"price_min": 40,
+"price_max": 40,
+"price_text": "40 kr.",
+"genre": "børn",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/klassiske-minikoncerter",
+"id": "1ef700a5bc",
+"q": "Klassiske Minikoncerter",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Østerbro",
+"seen": "2026-12-21",
+"img": null
+},
+{
 "artist": "Bjørn Eidsvåg med band",
 "venue": "Christians Kirke",
 "date": "2027-03-21",
@@ -19359,7 +19475,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="22. december 2026 kl. 12:29";
+const SNAP="22. december 2026 kl. 12:50";
 const START="2026-12-22",END="2027-03-23";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19633,8 +19749,9 @@ document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.tagName==='IMG'
 // Spillestedets billede (pynt: alt="" og aria-hidden). Uden billede: genrefarvet forbogstav på stribet flade.
 function hero(e,fallback){
  const src=e.img&&/^https:\/\//.test(e.img)?e.img:e.pic&&/^https:\/\//.test(e.pic)?e.pic:''; // ellers Deezer-billedet (kun ved sikkert match)
- if(src)return `<span class="hero" aria-hidden="true"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
- return fallback?`<span class="hero none" aria-hidden="true" style="--gc:${gcol(e.genre||'andet')}">${esc(PH_INI(e))}</span>`:'';
+ // Bogstavet ligger bag billedet, så feltet aldrig står tomt, mens billedet hentes, eller hvis det fejler
+ const im=src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
+ return im||fallback?`<span class="hero none" aria-hidden="true" style="--gc:${gcol(e.genre||'andet')}">${esc(PH_INI(e))}${im}</span>`:'';
 }
 // Plakatkort til Lige annonceret: billede, dato og hjerte i hjørnerne, navn, sted og pris. Tryk åbner koncerten.
 function tile(g,e){
