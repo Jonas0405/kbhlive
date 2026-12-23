@@ -42,6 +42,8 @@ header{padding-block:0}
 h1{margin:0;font-size:34px;font-weight:900;font-stretch:125%;line-height:1;letter-spacing:-.045em;white-space:nowrap}
 h1 .sl{color:var(--signal)}
 h1:focus{outline:none}
+h1 a{display:block;margin:-10px 0;padding:10px 0;text-decoration:none}
+h1 a:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 .sum{order:1;margin:0;font-size:15px;color:var(--text-2)}
 @media(max-width:767px){.bar{grid-template-columns:auto 1fr;gap:14px 16px;padding-top:14px}h1{font-size:28px}.sum{order:0;text-align:end}.ctl{grid-column:1/-1}}
 
@@ -54,7 +56,7 @@ input[type=search]::placeholder{color:var(--text-3)}
 input[type=search]:focus-visible{outline-offset:-3px}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .qx{position:absolute;right:2px;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--text-2)}
-.qx span{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line-2);font-size:11px;font-weight:800;line-height:1}
+.qx span{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line-2);font-size:12px;font-weight:800;line-height:1}
 .qx:hover span{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
 .qx[hidden]{display:none}
 .kh{position:absolute;right:12px;top:50%;translate:0 -50%;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px;border:1px solid var(--line-2);font:500 14px/1 var(--sans);color:var(--text-3);pointer-events:none;transition:opacity .15s}
@@ -64,7 +66,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .more-btn:hover{background:var(--hover)}
 .more-btn[aria-expanded=true]{background:var(--inv);color:var(--on-inv)}
 .more-btn:focus-visible{outline-offset:-4px}
-.more-btn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:99px;font-size:11px}
+.more-btn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:99px;font-size:12px}
 .more-btn b:empty{display:none}
 #ft{margin-bottom:12px}
 .fb{padding:0 14px}
@@ -83,7 +85,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .pc+.pc{border-left:1px solid var(--line)}
 .fs+.fs{margin-top:22px}
 .fs h3{margin:0 0 10px;font:600 14px/1.2 var(--sans)}
-.fs h3 small{margin-left:6px;font-size:11px;font-weight:500;color:var(--text-3)}
+.fs h3 small{margin-left:6px;font-size:12px;font-weight:500;color:var(--text-3)}
 .pls{display:flex;flex-wrap:wrap;gap:8px}
 .pl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:0;background:var(--bg);color:var(--text);font-size:14.5px;font-weight:500}
 .pl[hidden]{display:none}
@@ -107,7 +109,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .act[hidden]{display:none}
 .act button{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 11px;border:1px solid var(--line-2);border-radius:0;background:var(--hover);color:var(--text);font-size:14px;font-weight:500}
 .act button:hover{border-color:var(--rule)}
-.act button span{font-size:11px;color:var(--text-2)}
+.act button span{font-size:12px;color:var(--text-2)}
 .act .clr{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}
 .calh{display:flex;align-items:center;border:1px solid var(--line-2);border-bottom:0}
 .calh h4{margin:0;flex:1;text-align:center;font:600 14.5px/1.3 var(--sans)}
@@ -137,7 +139,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .tab:hover{background:var(--hover)}
 .tab:focus-visible{outline-offset:-4px}
 .tab[aria-pressed=true]{background:var(--inv);color:var(--on-inv);font-weight:700}
-.tab small{font-size:11px;font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+.tab small{font-size:12px;font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
 .tab[aria-pressed=true] small{color:var(--on-inv)}
 @media(max-width:767px){
  .tab{padding:0 2px;font-size:14px;gap:5px}
@@ -177,7 +179,8 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .lay button:hover{background:var(--hover);color:var(--text)}
 .lay button:focus-visible{outline-offset:-4px}
 .lay button[aria-pressed=true]{background:var(--inv);border-color:var(--inv);color:var(--on-inv)}
-@media(max-width:600px){.cnt{flex-wrap:wrap}.cnt:has(.srt:not([hidden])) .count{flex:1 0 100%}.srt{margin-right:auto;margin-left:-10px}}
+/* Telefon: én linje, når der er plads; en lang tekst får sin egen linje */
+@media(max-width:600px){.cnt{flex-wrap:wrap;column-gap:8px}.cnt .count{flex:1 0 auto;max-width:100%;margin:0}.srt{margin-left:-10px}.lay{margin-left:auto}}
 
 /* Register */
 main{padding-bottom:56px;container:list/inline-size}
@@ -334,7 +337,7 @@ body.cpo{overflow:hidden}
 .cps .mo{display:none}
 @media(max-width:899px){
  .cpg{display:block}
- .cpage .cpi{position:relative;top:0;height:min(48dvh,96vw);border-right:0;border-bottom:1px solid var(--rule)}
+ .cpage .cpi{position:relative;top:0;height:min(40dvh,78vw);border-right:0;border-bottom:1px solid var(--rule)}
  .cpage .cpi:not(:has(img:not(.bad))){height:auto;aspect-ratio:1/.8}
  .cpage .cpi .pst{padding:16px}
  .cpd{padding:20px 16px 32px}
@@ -391,7 +394,7 @@ body.cpside .toast{left:calc((100vw - var(--cpw))/2)}
 .lpb{margin-top:12px}
 .lpb iframe{display:block;width:100%;height:clamp(152px,42vh,352px);border:0;background:transparent}
 .lpf{padding:18px;border:1px solid var(--line-2);color:var(--text-2);font-size:15px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.lpf .lps{font:600 12.5px/1 var(--sans);color:var(--text-3);text-decoration:underline;text-underline-offset:3px;padding:8px 0;margin:-8px 0}
+.lpf .lps{font:600 12.5px/1 var(--sans);color:var(--text-3);text-decoration:underline;text-underline-offset:3px;padding:16px 0;margin:-16px 0}
 .lpf .lps:hover{color:var(--text)}
 .lpb iframe.dz{height:clamp(152px,42vh,300px)}
 .lpa{margin-top:12px;display:flex;gap:8px}
@@ -445,7 +448,7 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .day .tile:only-child h3{grid-row:1}.day .tile:only-child .tv{grid-row:2}
 .day .tile:only-child .tp{grid-row:3;align-self:end;margin-bottom:12px}
 .tile .tdate{position:absolute;left:0;top:0;z-index:1;padding:6px 9px 5px;background:var(--bg);font:700 14px/1 var(--sans)}
-.tile .tdate small{font-weight:500;color:var(--text-3)}
+.tile .tdate small{font-size:12px;font-weight:500;color:var(--text-3)}
 .tile h3{margin:4px 12px 0;font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 h3 button[data-open]{all:unset;cursor:pointer;overflow-wrap:anywhere}
 h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
@@ -484,11 +487,25 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .lead.np .hero{display:none}
 .lead.np .pn{display:block}.lead.np .pw{display:none}
 @container list (max-width:767px){
- .lead,.lead.np{display:block;margin-inline:calc(-1*max(4vw,16px))}
- .lead .hero{min-height:0;aspect-ratio:16/10}
- .lead:not(.np) .x .fav{top:0;right:0;background:var(--pc)}
- .lt1{padding:16px max(4vw,16px) 20px}
- .lead h3{margin:14px 0 16px}
+ /* Telefon: billedet til venstre og navnet til højre, så det næste på siden kan ses uden at rulle */
+ .lead{grid-template:auto auto auto auto auto 1fr auto/minmax(0,2fr) minmax(0,3fr);margin-inline:calc(-1*max(4vw,16px))}
+ .lead.np{grid-template-columns:minmax(0,1fr)}
+ .lead .hero{grid-area:1/1/7/2;min-height:200px}
+ .lt1{display:contents}
+ .lead .lt1>*{grid-column:-2/-1;margin-inline:14px max(4vw,16px)}
+ .lead.np .lt1>:not(.x){margin-inline-start:max(4vw,16px)}
+ .lead .when{margin-block:16px 0;padding-inline-end:36px;font-size:16px}
+ .lead h3{margin-block:12px}
+ .lead.np h3{max-width:270px}
+ .lead .vn,.lead .cp{font-size:15.5px}
+ .lead .vn{margin-top:0}
+ .lead .cp{margin-block:2px 14px}
+ .lead .ds{margin-block:-6px 8px}
+ .lead .ds>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ .lead .x .fav{top:0;right:0}
+ .lead .x{grid-area:7/1/8/-1;margin:0;border-top:1px solid #000}
+ .lead .x .btn:not(.fav){flex:1;border-width:0}
+ .lead .x .btn.mo{flex:none;width:56px}
  .lead.np .pw{display:block}.lead.np .pn{display:none}
 }
 .more1{margin-top:0}
@@ -545,9 +562,18 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  .a h3{font-size:17px;line-height:1.22}
  .m{gap:7px 12px}
 }
+@media(max-width:350px){
+ /* Små telefoner: fanerne får plads efter ordets længde, og tallene viger */
+ .tabs{grid-template-columns:repeat(5,auto)}
+ .tab{padding-inline:4px}
+ .tab small{display:none}
+ .sum{font-size:13px}
+ .sech h2{font-size:22px}
+}
 @media(max-width:480px){
  .more-btn{padding:0 14px}
  .dnum{font-size:38px}
+ .dh,.allb{padding-inline:0}
  .sec{margin-top:40px}
  input[type=search]{padding-right:12px;font-size:15px}
  .kh{display:none}
@@ -572,7 +598,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 <header>
  <div class="wrap">
   <div class="bar">
-   <h1 id="top" tabindex="-1">KBH<span class="sl">/</span>LIVE<span class="sr"> – koncerter i København</span></h1>
+   <h1 id="top" tabindex="-1"><a href="./" id="home">KBH<span class="sl">/</span>LIVE<span class="sr"> – koncerter i København, til forsiden</span></a></h1>
    <p class="sum" id="sum"></p>
   <div class="ctl" role="search">
    <div class="search">
@@ -901,7 +927,8 @@ function posterLines(name, maxH) {
   // Hver mulig linjebredde giver én ombrydning; den, der dækker mest af plakaten, vinder
   const full = em(words.join(' ')), least = Math.max(...words.map(em));
   for (let i = 0; i <= 40; i++) {
-    const L = wrap(least + ((full - least) * i) / 40 + 1e-6);
+    // En tankestreg sidst på linjen er overflødig: linjeskiftet skiller allerede
+    const L = wrap(least + ((full - least) * i) / 40 + 1e-6).map((s) => s.replace(/(?<=\S) [–—-]$/, ''));
     if (seen.has(L.length)) continue;
     seen.add(L.length);
     const w = L.map(em), min = 100 / Math.max(...w), b = w.map((x) => Math.min(100 / x, min * 1.9));
@@ -6223,7 +6250,7 @@ let D=[
 "img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "VEX + Slyngel",
+"artist": "VEX+ NEW MONEY + supp. Slyngel",
 "venue": "Basement",
 "date": "2027-01-28",
 "time": "19:30",
@@ -6232,17 +6259,17 @@ let D=[
 "price_text": "Forsalg 120 kr. Dørsalg 140 kr.",
 "genre": "metal",
 "sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/vex-slyngel",
-"id": "a7d18390fb",
-"q": "Vex",
-"listeners": 31,
-"fans": 31,
+"url": "https://brugbyen.kk.dk/det-sker/vex-new-money-supp-slyngel",
+"id": "84f4fbc311",
+"q": "Vex+ New Money",
+"listeners": null,
+"fans": null,
 "pic": null,
 "deal": true,
 "spotify_id": null,
-"deezer_id": 375706891,
+"deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "2026-12-23",
 "img": null
 },
 {
@@ -8316,6 +8343,29 @@ let D=[
 "img": "https://ab-b.dk/wp-content/uploads/2026/11/Kopia-av-BoyWithApple-FLekenstam-2025-6-scaled.jpg"
 },
 {
+"artist": "David Miilmann Group",
+"venue": "Kulturhuset Islands Brygge",
+"date": "2027-02-05",
+"time": "20:00",
+"price_min": 135,
+"price_max": 135,
+"price_text": "135 kr.",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/david-miilmann-group",
+"id": "db777b6d8d",
+"q": "David Miilmann Group",
+"listeners": 14,
+"fans": 14,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 139925532,
+"area": "Amager",
+"seen": "2026-12-01",
+"img": null
+},
+{
 "artist": "Metro-Line: Prompte + David Atlander + 4Gramz",
 "venue": "Stengade",
 "date": "2027-02-05",
@@ -8383,29 +8433,6 @@ let D=[
 "area": "Indre By",
 "seen": "2026-12-01",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/VJF27-chris-andersen--1024x576.png"
-},
-{
-"artist": "Vinterjazz: Pa Lo Santo",
-"venue": "Union",
-"date": "2027-02-05",
-"time": "20:00",
-"price_min": 100,
-"price_max": 130,
-"price_text": "Forsalg: 100 kr. Dørsalg: 130 kr.",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/vinterjazz-pa-lo-santo",
-"id": "39fdbebf48",
-"q": "Vinterjazz: Pa Lo Santo",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": true,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Nørrebro",
-"seen": "2026-12-01",
-"img": null
 },
 {
 "artist": "Young Gun Silver Fox",
@@ -19678,7 +19705,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="23. december 2026 kl. 13:07";
+const SNAP="23. december 2026 kl. 14:47";
 const START="2026-12-23",END="2027-03-24";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19770,6 +19797,10 @@ const viewFromHash=()=>{const m=/^#v=(\w+)$/.exec(location.hash);return m&&(HIDD
 tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(!b)return;const v=b.dataset.view;
  if(v==='home'&&st.q)setQ('');
  setView(v,true);draw();b.focus({preventScroll:true})});
+// Logoet: til forsiden og helt op. Ctrl- og midterklik åbner stadig en ny fane
+$('home').addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();
+ if(st.q)setQ('');
+ holdN++;setView('home',true);draw();window.scrollTo(0,0)});
 // Hjertet: vis favoritterne; et tryk til går tilbage til den fane, man kom fra
 let favFrom='home';
 $('fb').addEventListener('click',()=>{if(st.favs&&!shared)setView(favFrom,true);else{favFrom=st.favs?'home':hv;setView('favs',true)}draw();$('fb').focus({preventScroll:true})});
@@ -19898,7 +19929,10 @@ const LKEY='kbhlive-visning-2';
 let lay=null;try{const v=localStorage.getItem(LKEY);if(v==='list'||v==='tiles')lay=v}catch(_){}
 const asTiles=()=>lay!=='list'; // billeder er standard; listen er et aktivt valg
 function syncLay(on){$('lay').hidden=!on;for(const b of $('lay').children)b.setAttribute('aria-pressed',(b.dataset.lay==='tiles')===asTiles())}
-$('lay').addEventListener('click',ev=>{const b=ev.target.closest('[data-lay]');if(!b)return;lay=b.dataset.lay;try{localStorage.setItem(LKEY,lay)}catch(_){}draw();b.focus({preventScroll:true})});
+$('lay').addEventListener('click',ev=>{const b=ev.target.closest('[data-lay]');if(!b)return;lay=b.dataset.lay;try{localStorage.setItem(LKEY,lay)}catch(_){}
+ // Knappen bliver under fingeren: listen holder sin højde, mens den tegnes om, og pladsen rettes til bagefter
+ const l=$('list'),y=b.getBoundingClientRect().top;l.style.minHeight=l.offsetHeight+'px';draw();b.focus({preventScroll:true});l.style.minHeight='';
+ hold(()=>{const d=b.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'})})});
 function toResults(){const y=tabs.getBoundingClientRect().top+scrollY-12;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}
 
 // Kalender: én måned ad gangen, uger fra mandag. Pilene bladrer kun; et tryk på en dag eller "Hele måneden" filtrerer.
@@ -20060,7 +20094,7 @@ function drawList(){
  syncTabs();syncFilters(r.length);syncSort(!isHome()&&r.length>1);syncLay(isHome()?P.length>0:r.length>0);
  if(isHome()){drawHome(P,S);return}
  if(sort==='p')r=[...r].sort((a,b)=>(a.price_min??1e9)-(b.price_min??1e9)||a.date.localeCompare(b.date));
- $('count').innerHTML=st.favs&&!shared?`<b>${r.length}</b> ${r.length===1?'favorit':'favoritter'}`:(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':st.ann?' annonceret den seneste uge':'');
+ $('count').innerHTML=st.favs&&!shared&&!r.length?'':st.favs&&!shared?`<b>${r.length}</b> ${r.length===1?'favorit':'favoritter'}`:(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':st.ann?' annonceret den seneste uge':'');
  if(!r.length){$('list').innerHTML=emptyHtml();return}
  const gs=groupRepeats(r).map(reg);
  // Lige annonceret: det senest annoncerede først
