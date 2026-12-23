@@ -30,6 +30,11 @@ html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line-2) var(--bg)}
 .lp,.gp{scrollbar-color:var(--line-2) transparent}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+/* Telefon: ingen grå blink ved tryk, men et kort nedtryk i stedet; og intet zoom ved dobbelttryk */
+a,button,label,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:none){a:active,button:active:not([disabled]){opacity:.65}}
+/* Afspilleren er lys indeni: uden dette får den hvide hjørner på den sorte side */
+iframe{color-scheme:light}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--signal);outline-offset:2px}
@@ -57,13 +62,13 @@ input[type=search]:focus-visible{outline-offset:-3px}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .qx{position:absolute;right:2px;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--text-2)}
 .qx span{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line-2);font-size:12px;font-weight:800;line-height:1}
-.qx:hover span{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
+@media(hover:hover){.qx:hover span{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}}
 .qx[hidden]{display:none}
 .kh{position:absolute;right:12px;top:50%;translate:0 -50%;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px;border:1px solid var(--line-2);font:500 14px/1 var(--sans);color:var(--text-3);pointer-events:none;transition:opacity .15s}
 input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opacity:0}
 @media(hover:none){.kh{display:none}}
 .more-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-left:-1px;padding:0 16px;background:var(--bg);border:1px solid var(--rule);border-radius:0;font:500 14px/1 var(--sans);white-space:nowrap}
-.more-btn:hover{background:var(--hover)}
+@media(hover:hover){.more-btn:hover{background:var(--hover)}}
 .more-btn[aria-expanded=true]{background:var(--inv);color:var(--on-inv)}
 .more-btn:focus-visible{outline-offset:-4px}
 .more-btn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:99px;font-size:12px}
@@ -89,7 +94,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .pls{display:flex;flex-wrap:wrap;gap:8px}
 .pl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:0;background:var(--bg);color:var(--text);font-size:14.5px;font-weight:500}
 .pl[hidden]{display:none}
-.pl:hover:not([disabled]):not([aria-pressed=true]){border-color:var(--rule);background:var(--hover)}
+@media(hover:hover){.pl:hover:not([disabled]):not([aria-pressed=true]){border-color:var(--rule);background:var(--hover)}}
 .pl small{font:500 14px/1 var(--sans);color:var(--text-3);font-variant-numeric:tabular-nums}
 .pl .sw{flex:none;width:9px;height:9px;border-radius:50%;background:var(--gc,var(--text-3))}
 .pl[aria-pressed=true]{background:var(--inv);border-color:var(--inv);color:var(--on-inv);font-weight:700}
@@ -99,7 +104,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
 .chk input{flex:none;width:18px;height:18px;accent-color:var(--inv);margin:0}
 .reset{min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line-2);border-radius:0;font:500 14px/1 var(--sans)}
-.reset:hover{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
+@media(hover:hover){.reset:hover{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}}
 .pf{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 .pf .chk{margin-right:auto}
 .pf .go{padding:0 20px;background:var(--inv);color:var(--on-inv);border-color:var(--inv);font-variant-numeric:tabular-nums}
@@ -108,13 +113,13 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .act[hidden]{display:none}
 .act button{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 11px;border:1px solid var(--line-2);border-radius:0;background:var(--hover);color:var(--text);font-size:14px;font-weight:500}
-.act button:hover{border-color:var(--rule)}
+@media(hover:hover){.act button:hover{border-color:var(--rule)}}
 .act button span{font-size:12px;color:var(--text-2)}
 .act .clr{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}
 .calh{display:flex;align-items:center;border:1px solid var(--line-2);border-bottom:0}
 .calh h4{margin:0;flex:1;text-align:center;font:600 14.5px/1.3 var(--sans)}
 .nav{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;font-size:20px;line-height:1}
-.nav:hover:not([disabled]){background:var(--inv);color:var(--on-inv)}
+@media(hover:hover){.nav:hover:not([disabled]){background:var(--inv);color:var(--on-inv)}}
 .nav[disabled]{opacity:.3;cursor:default}
 .nav:focus-visible{outline-offset:-3px}
 .wds,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -125,7 +130,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .d b{font-size:16px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .d em{font:500 12.5px/1 var(--sans);font-style:normal;color:var(--text-3)}
 .d.now b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.d:hover:not([disabled]):not([aria-pressed=true]){background:var(--hover)}
+@media(hover:hover){.d:hover:not([disabled]):not([aria-pressed=true]){background:var(--hover)}}
 .d.in{background:var(--hover)}
 .d[aria-pressed=true]{background:var(--inv);color:var(--on-inv)}
 .d[aria-pressed=true] em{color:var(--on-inv)}
@@ -136,7 +141,7 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 /* Faner: én visning ad gangen, altid på én række. Resten ligger i filteret, og favoritter bag hjertet */
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px;padding:1px 0 0 1px}
 .tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;margin:-1px 0 0 -1px;padding:0 8px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--text);font:500 14px/1 var(--sans);white-space:nowrap}
-.tab:hover{background:var(--hover)}
+@media(hover:hover){.tab:hover{background:var(--hover)}}
 .tab:focus-visible{outline-offset:-4px}
 .tab[aria-pressed=true]{background:var(--inv);color:var(--on-inv);font-weight:700}
 .tab small{font-size:12px;font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
@@ -169,14 +174,14 @@ input[type=search]:focus~.kh,input[type=search]:not(:placeholder-shown)~.kh{opac
 .srt{display:flex;flex:none}
 .srt[hidden]{display:none}
 .srt button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--text-3);font:500 14px/1 var(--sans)}
-.srt button:hover{color:var(--text)}
+@media(hover:hover){.srt button:hover{color:var(--text)}}
 .srt button[aria-pressed=true]{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .cnt .count{margin-right:auto}
 /* Liste eller billeder */
 .lay{display:flex;flex:none;padding-left:1px}
 .lay[hidden]{display:none}
 .lay button{display:grid;place-items:center;width:44px;height:44px;margin-left:-1px;padding:0;border:1px solid var(--line-2);border-radius:0;background:var(--bg);color:var(--text-2)}
-.lay button:hover{background:var(--hover);color:var(--text)}
+@media(hover:hover){.lay button:hover{background:var(--hover);color:var(--text)}}
 .lay button:focus-visible{outline-offset:-4px}
 .lay button[aria-pressed=true]{background:var(--inv);border-color:var(--inv);color:var(--on-inv)}
 /* Telefon: én linje, når der er plads; en lang tekst får sin egen linje */
@@ -225,14 +230,15 @@ ol.ev{list-style:none;margin:0;padding:0}
 .bd.out{color:var(--fg3);border-color:var(--ln)}
 .x{grid-area:x;display:flex;justify-content:flex-end;align-items:center}
 .r.past,.tile.past{opacity:.5}
-.r.past:hover,.r.past:focus-within,.tile.past:hover,.tile.past:focus-within{opacity:1}
+@media(hover:hover){.r.past:hover,.tile.past:hover{opacity:1}}
+.r.past:focus-within,.tile.past:focus-within{opacity:1}
 .r.out .an,.card.out h3{text-decoration:line-through;text-decoration-thickness:1px;color:var(--fg3)}
 .r.out .pv,.card.out .cp>span{text-decoration:line-through}
 .r.out .p,.card.out .cp{color:var(--fg3)}
 
 /* Knapper: kant, ingen fyld i hvile; hover inverterer */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:0;background:transparent;color:inherit;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap}
-.btn:hover{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
+@media(hover:hover){.btn:hover{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}}
 .fav{padding:0}
 .fav svg{fill:none;stroke:currentColor;stroke-width:2}
 .fav[aria-pressed=true] svg{fill:currentColor}
@@ -240,11 +246,12 @@ ol.ev{list-style:none;margin:0;padding:0}
 /* I rækker og kort: diskrete knapper uden kant; kanten kommer ved hover */
 .x .btn{border-color:transparent;color:var(--fg2)}
 .r .x .btn:not(.fav):not(.mo){padding:0 11px}
-.x .btn:hover,.x .mo[aria-expanded=true]{background:transparent;border-color:var(--fg);color:var(--fg)}
+@media(hover:hover){.x .btn:hover{background:transparent;border-color:var(--fg);color:var(--fg)}}
+.x .mo[aria-expanded=true]{background:transparent;border-color:var(--fg);color:var(--fg)}
 .x .fav[aria-pressed=true]{color:var(--fg)}
 .x .tix{color:var(--fg)}
 .x .btn:focus-visible{outline-offset:-3px}
-.share,.shr{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px;color:var(--text-2)}
+.share,.shr{margin-block:10px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px;color:var(--text-2)}
 .share[hidden],.shr[hidden]{display:none}
 .shr{padding:10px 14px;border:1px solid var(--rule);color:var(--text)}
 .shr .go{border-color:var(--rule)}
@@ -264,7 +271,8 @@ ol.ev{list-style:none;margin:0;padding:0}
 @media(max-width:1079px){.km.fromrow .mob:not([hidden]){display:flex}}
 .km.fromtile .mob:not([hidden]){display:flex}
 .km button svg{flex:none}
-.km button:hover,.km button:focus{background:var(--inv);color:var(--on-inv);outline:none}
+@media(hover:hover){.km button:hover{background:var(--inv);color:var(--on-inv);outline:none}}
+.km button:focus{background:var(--inv);color:var(--on-inv);outline:none}
 .km button:focus-visible{box-shadow:inset 0 0 0 2px var(--signal)}
 .km hr{margin:0;border:0;border-top:1px solid var(--line)}
 /* Besked nederst */
@@ -274,11 +282,11 @@ ol.ev{list-style:none;margin:0;padding:0}
 .toast svg{flex:none}
 .toast input{flex:1 1 200px;min-height:40px;padding:0 10px;border:1px solid var(--line-2);border-radius:0;background:var(--bg);color:var(--text);font:500 14px var(--sans);letter-spacing:0;text-transform:none}
 .toast button{flex:none;width:40px;height:40px;border:0;border-radius:0;background:transparent;color:var(--text);font-size:15px}
-.toast button:hover{background:var(--inv);color:var(--on-inv)}
+@media(hover:hover){.toast button:hover{background:var(--inv);color:var(--on-inv)}}
 /* Til toppen */
 .top{position:fixed;z-index:20;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--text);font:600 14px/1 var(--sans);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .2s,visibility 0s .2s}
 .top.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.top:hover{background:var(--inv);color:var(--on-inv)}
+@media(hover:hover){.top:hover{background:var(--inv);color:var(--on-inv)}}
 .top .tl{display:none}
 @media(min-width:1290px){.top{left:max(16px,calc(max(0px,50vw - 590px) + 4vw - 64px))}}
 @media(min-width:768px) and (max-width:1289px){
@@ -299,7 +307,7 @@ body.cpo{overflow:hidden}
 .cpb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:52px;min-height:52px;padding:0 16px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;color:var(--text);font:600 14px/1 var(--sans)}
 #cpx{border-left:0;border-right:1px solid var(--line)}
 #cpp,#cpq{padding:0;font-size:22px}
-.cpb:hover:not([disabled]){background:var(--inv);color:var(--on-inv)}
+@media(hover:hover){.cpb:hover:not([disabled]){background:var(--inv);color:var(--on-inv)}}
 .cpb[disabled]{opacity:.3;cursor:default}
 .cpb[hidden]{display:none}
 .cpb:focus-visible{outline-offset:-4px}
@@ -324,14 +332,14 @@ body.cpo{overflow:hidden}
 .cpa{display:flex;flex-wrap:wrap;margin:18px 0 0;padding:1px 0 0 1px}
 .cpa .btn{min-height:52px;margin:-1px 0 0 -1px;padding:0 16px;border:1px solid var(--rule)}
 .cpa .tix{flex:1 1 220px;justify-content:center;background:var(--inv);color:var(--on-inv);font-weight:700}
-.cpa .tix:hover{background:var(--text-2)}
+@media(hover:hover){.cpa .tix:hover{background:var(--text-2)}}
 .cpa .fav[aria-pressed=true]{background:var(--inv);color:var(--on-inv)}
 .cpage .ds{margin-top:18px}
 .cpl{margin-top:24px}
 .cpl iframe{display:block;width:100%;height:352px;border:0;background:transparent}
 .cpl iframe.dz{height:300px}
 .cpl .play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border:1px solid var(--line-2);background:none;color:var(--text);font:600 14.5px/1 var(--sans)}
-.cpl .play:hover{background:var(--inv);color:var(--on-inv)}
+@media(hover:hover){.cpl .play:hover{background:var(--inv);color:var(--on-inv)}}
 .cps{padding:clamp(28px,4vw,48px) clamp(16px,4vw,56px) calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);position:relative;background:var(--bg)}
 .cps h3.sh{margin:0;font:600 14px/1.2 var(--sans)}
 .cps .mo{display:none}
@@ -395,7 +403,7 @@ body.cpside .toast{left:calc((100vw - var(--cpw))/2)}
 .lpb iframe{display:block;width:100%;height:clamp(152px,42vh,352px);border:0;background:transparent}
 .lpf{padding:18px;border:1px solid var(--line-2);color:var(--text-2);font-size:15px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .lpf .lps{font:600 12.5px/1 var(--sans);color:var(--text-3);text-decoration:underline;text-underline-offset:3px;padding:16px 0;margin:-16px 0}
-.lpf .lps:hover{color:var(--text)}
+@media(hover:hover){.lpf .lps:hover{color:var(--text)}}
 .lpb iframe.dz{height:clamp(152px,42vh,300px)}
 .lpa{margin-top:12px;display:flex;gap:8px}
 .lpa .tix{flex:1}
@@ -419,14 +427,15 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .more1.ev{border-top:0}
 .see{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--text);font:600 14px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .see{position:relative;flex:none}.see .sr{left:0}
-.see:hover{text-decoration-thickness:2px}
+@media(hover:hover){.see:hover{text-decoration-thickness:2px}}
 .none{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
 .none .see{white-space:normal;text-align:start}
 .cards{list-style:none;margin:0;padding:0}
 /* Billede. Bag det (og i stedet for det, når der intet er) ligger en trykt plakat: navnet sat i linjer på genrens farve */
 .hero{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--pc);color:#000;border:1px solid var(--line)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.tile:hover .hero img,.tile:focus-within .hero img{transform:scale(1.03)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .5s}
+@media(hover:hover){.tile:hover .hero img{transform:scale(1.03)}}
+.tile:focus-within .hero img{transform:scale(1.03)}
 .hero img.bad{display:none}
 .pst{display:block;width:100%;height:100%;font-family:var(--sans);font-weight:900;fill:currentColor}
 .hero .pst{position:absolute;inset:0;padding:44px 12px 12px}
@@ -449,12 +458,15 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .day .tile:only-child .tp{grid-row:3;align-self:end;margin-bottom:12px}
 .tile .tdate{position:absolute;left:0;top:0;z-index:1;padding:6px 9px 5px;background:var(--bg);font:700 14px/1 var(--sans)}
 .tile .tdate small{font-size:12px;font-weight:500;color:var(--text-3)}
-.tile h3{margin:4px 12px 0;font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile h3{margin:4px 12px 0;font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
 h3 button[data-open]{all:unset;cursor:pointer;overflow-wrap:anywhere}
+/* Lange festivalnavne afkortes i oversigterne (på selve knappen: på h3 har det ingen virkning); hele navnet står på koncertsiden */
+.tile h3 button[data-open],.a h3 button[data-open]{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 .tile .fav{position:absolute;right:0;top:0;z-index:1;border:0;background:var(--bg)}
 .tile .mo{position:absolute;right:0;bottom:0;border:0;background:none}
-.tile .mo:hover,.tile .mo[aria-expanded=true]{background:var(--inv);color:var(--on-inv)}
+@media(hover:hover){.tile .mo:hover{background:var(--inv);color:var(--on-inv)}}
+.tile .mo[aria-expanded=true]{background:var(--inv);color:var(--on-inv)}
 .tile .tv{margin:0 12px;font-size:13.5px;color:var(--text-2);overflow-wrap:anywhere}
 .tile .tp{margin:auto 48px 0 12px;min-height:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 14.5px/1.3 var(--sans)}
 .tile .tp.unk{color:var(--text-3);font-weight:500}
@@ -477,8 +489,12 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .lead .x{justify-content:flex-start;margin:18px 0 0}
 .lead .x .btn{min-height:48px;padding:0 18px;border-color:#000;color:#000;font-size:16px;font-weight:700}
 .lead .x .btn+.btn{margin-inline-start:-1px}
-.lead .x .btn:hover,.lead .x .tix{background:#000;color:#fff}
-.lead .x .tix:hover{background:#fff;color:#000}
+@media(hover:hover){.lead .x .btn:hover{background:#000;color:#fff}}
+.lead .x .tix{background:#000;color:#fff}
+@media(hover:hover){.lead .x .tix:hover{background:#fff;color:#000}}
+.nw{white-space:nowrap}
+.nl{visibility:hidden}
+.lead .x .nl{display:none}
 .lead .x .fav{position:absolute;top:10px;right:10px;padding:0;border-color:transparent}
 .lead .x .mo{padding:0}
 .lead .btn:focus-visible,.lead .dch:focus-visible{outline-color:#000;outline-offset:3px}
@@ -504,6 +520,8 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  .lead .ds>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
  .lead .x .fav{top:0;right:0}
  .lead .x{grid-area:7/1/8/-1;margin:0;border-top:1px solid #000}
+ /* Alene på linjen: hold knappen i kortets farve, så den ikke flyder ud i den sorte side */
+ .lead .x:has(.nl) .tix{background:transparent;color:#000}
  .lead .x .btn:not(.fav){flex:1;border-width:0}
  .lead .x .btn.mo{flex:none;width:56px}
  .lead.np .pw{display:block}.lead.np .pn{display:none}
@@ -515,18 +533,18 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 .ds>span{margin-inline-end:4px}
 .dch{position:relative;isolation:isolate;min-height:44px;min-width:44px;padding:0 10px;border:0;background:transparent;color:var(--fg2);font:600 12.5px/1 var(--sans);white-space:nowrap}
 .dch::before{content:"";position:absolute;z-index:-1;inset:9px 0;border:1px solid var(--ln)}
-.dch:hover::before{border-color:var(--fg)}
+@media(hover:hover){.dch:hover::before{border-color:var(--fg)}}
 .dch[aria-pressed=true]{color:var(--on-inv)}
 .dch[aria-pressed=true]::before{background:var(--fg);border-color:var(--fg)}
 @media(hover:hover){.r:hover .dch[aria-pressed=true]{color:var(--inv)}}
 .dch.so{text-decoration:line-through}
 .dch:focus-visible{outline-offset:-5px}
 .allp{margin-top:56px}
-.allb{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;width:100%;min-height:64px;padding:20px 8px;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:none;text-align:start;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.allb{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 18px;width:100%;min-height:64px;padding:20px 8px;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:none;text-align:start;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .allb u{text-decoration-thickness:2px;text-underline-offset:5px}
 .allb small{letter-spacing:0;font:500 14px/1 var(--sans);color:var(--text-3)}
-.allb:hover{background:var(--inv);color:var(--on-inv)}
-.allb:hover small{color:var(--on-inv)}
+@media(hover:hover){.allb:hover{background:var(--inv);color:var(--on-inv)}}
+@media(hover:hover){.allb:hover small{color:var(--on-inv)}}
 .allb:focus-visible{outline-offset:-3px}
 /* I sektionen God pris siger mærket ikke noget nyt */
 .sec[aria-labelledby=h-deals] .bd.deal{display:none}
@@ -574,8 +592,9 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  .more-btn{padding:0 14px}
  .dnum{font-size:38px}
  .dh,.allb{padding-inline:0}
+ .dh{padding-block:13px 11px}
  .sec{margin-top:40px}
- input[type=search]{padding-right:12px;font-size:15px}
+ input[type=search]{padding-right:12px}
  .kh{display:none}
  .sech{gap:4px 14px}
  .tiles{grid-template-columns:1fr 1fr}
@@ -604,7 +623,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
    <div class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <label class="sr" for="q">Søg kunstner, spillested eller genre</label>
-    <input type="search" id="q" placeholder="Søg" autocomplete="off" aria-keyshortcuts="/">
+    <input type="search" id="q" placeholder="Søg" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-keyshortcuts="/">
     <button class="qx" id="qx" type="button" aria-label="Ryd søgning" hidden><span aria-hidden="true">✕</span></button>
     <kbd class="kh" aria-hidden="true" title="Tryk / for at søge">/</kbd>
    </div>
@@ -655,6 +674,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 <div class="km" id="km" role="menu" aria-labelledby="kml" hidden>
  <span class="sr" id="kml"></span>
  <button class="mob" type="button" role="menuitem" tabindex="-1" data-act="lyt"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Lyt</button>
+ <button type="button" role="menuitem" tabindex="-1" data-act="spot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Søg på Spotify</button>
  <button class="mob" type="button" role="menuitem" tabindex="-1" data-act="tix"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>Billetter</button>
  <button type="button" role="menuitem" tabindex="-1" data-act="cal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Tilføj til kalender</button>
  <hr>
@@ -685,10 +705,24 @@ function weekendRange(today) {
   return [lgIso(from), lgIso(to)];
 }
 
+// Søgning uden hensyn til accenter, ø/oe, å/aa og store bogstaver
+function foldText(s) {
+  return String(s || '').toLowerCase().replace(/ø/g, 'o').replace(/æ/g, 'ae').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’`´]/g, "'").replace(/oe/g, 'o').replace(/aa/g, 'a');
+}
+const SEARCH_TEXT = new WeakMap();
+// Alle ord skal findes, men rækkefølgen er ligegyldig: "jazz vega" finder jazz på VEGA
+function searchHit(e, q) {
+  const words = foldText(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  let h = SEARCH_TEXT.get(e);
+  if (h === undefined) { h = foldText([e.artist, e.venue, e.genre].join(' ')); SEARCH_TEXT.set(e, h); }
+  return words.every((w) => h.includes(w));
+}
+
 function matches(e, state, today, favs) {
   const s = state;
-  const q = (s.q || '').trim().toLowerCase();
-  if (q && !(e.artist + ' ' + e.venue + ' ' + e.genre).toLowerCase().includes(q)) return false;
+  if (!searchHit(e, s.q)) return false;
   if (s.month && !e.date.startsWith(s.month)) return false;
   if (s.genres && s.genres.length && !s.genres.includes(e.genre)) return false;
   if (s.venues && s.venues.length && !s.venues.includes(e.venue.split(' – ')[0])) return false;
@@ -713,7 +747,7 @@ function matches(e, state, today, favs) {
   return true;
 }
 
-// "Lige annonceret": dukket op på siden inden for de sidste 7 dage
+// "Nyt": dukket op på siden inden for de sidste 7 dage
 function weekAgo(today) { const d = lgParse(today); d.setDate(d.getDate() - 7); return lgIso(d); }
 
 function upcoming(events, today) { return events.filter((e) => e.date >= today); }
@@ -1213,7 +1247,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Pil – Ekstrakoncert",
+"artist": "Pil",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2026-12-26",
 "time": "16:00",
@@ -1282,7 +1316,7 @@ let D=[
 "img": "https://cdn.sanity.io/images/lfobj7pl/production/c29b59ba1b16972a4de35b0196e15d8556dc5c91-3508x4961.jpg?w=800&auto=format"
 },
 {
-"artist": "Pil – Ekstrakoncert",
+"artist": "Pil",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2026-12-26",
 "time": "20:00",
@@ -1673,7 +1707,7 @@ let D=[
 "img": "https://falkonersalen.dk/wp-content/uploads/2025/12/web-768x394-1.jpg"
 },
 {
-"artist": "Sort Sol - Ekstrakoncert",
+"artist": "Sort Sol",
 "venue": "VEGA – Store Vega",
 "date": "2026-12-28",
 "time": "20:00",
@@ -2409,29 +2443,6 @@ let D=[
 "img": "https://edge.churchdesk.com/event-45532276/span5_16-9/public/o/353/trio.vitruvi.2022.by.caroline.bittencourt.115.jpeg?c=NNN"
 },
 {
-"artist": "Peter Ingemann, Henrik Strube, Peer Frost, Hans Fagt & Jens Haack",
-"venue": "Drop Inn",
-"date": "2027-01-04",
-"time": "20:00",
-"price_min": 150,
-"price_max": 150,
-"price_text": "150 kr.",
-"genre": "blues",
-"sold_out": false,
-"url": "https://drop-inn.dk/event/peter-ingemann-henrik-strube-peer-frost-hans-fagt-jens-haack-copy/",
-"id": "5d3596b4d3",
-"q": "Peter Ingemann, Henrik Strube, Peer Frost, Hans Fagt & Jens Haack",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By",
-"seen": "2026-12-01",
-"img": "https://drop-inn.dk/wp-content/uploads/2026/04/Peter-Ingemann-1024x576.png"
-},
-{
 "artist": "Ray Weaver",
 "venue": "Mojo Blues Bar",
 "date": "2027-01-04",
@@ -2524,7 +2535,7 @@ let D=[
 "img": null
 },
 {
-"artist": "David Bowie – 80 års hyldestkoncert - 2. Ekstrakoncert",
+"artist": "David Bowie – 80 års hyldestkoncert",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-06",
 "time": "20:00",
@@ -2593,7 +2604,7 @@ let D=[
 "img": null
 },
 {
-"artist": "David Bowie – 80 års hyldestkoncert - Ekstrakoncert",
+"artist": "David Bowie – 80 års hyldestkoncert",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-07",
 "time": "20:00",
@@ -2961,7 +2972,7 @@ let D=[
 "img": "https://mojo.dk/images/com_eventbooking/Snowfox_Post_1080x1080.png"
 },
 {
-"artist": "Nytårskoncert – Ekstrakoncert",
+"artist": "Nytårskoncert",
 "venue": "Konservatoriets Koncertsal",
 "date": "2027-01-09",
 "time": "19:30",
@@ -3283,7 +3294,7 @@ let D=[
 "img": "https://www.drkoncerthuset.dk/media/cm0i0erz/event_32739.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "EKSTRAKONCERT: Dylan i kirken: Dissing & Las feat. Hemmer",
+"artist": "Dylan i kirken: Dissing & Las feat. Hemmer",
 "venue": "Christians Kirke",
 "date": "2027-01-10",
 "time": "16:00",
@@ -3444,7 +3455,7 @@ let D=[
 "img": "https://drop-inn.dk/wp-content/uploads/2026/02/nola-jazz-jam-1024x576.png"
 },
 {
-"artist": "Tina Dickow – Live 2027 - 1. ekstrakoncert",
+"artist": "Tina Dickow – Live 2027",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-12",
 "time": "20:00",
@@ -3536,7 +3547,7 @@ let D=[
 "img": "https://drop-inn.dk/wp-content/uploads/2026/05/jam-night-20-1920-x-1080-px-1024x576.png"
 },
 {
-"artist": "Tina Dickow – Live 2027 - 2. ekstrakoncert",
+"artist": "Tina Dickow – Live 2027",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-13",
 "time": "20:00",
@@ -4525,7 +4536,7 @@ let D=[
 "img": null
 },
 {
-"artist": "David Bowie – 80 års hyldestkoncert - 4. Ekstrakoncert",
+"artist": "David Bowie – 80 års hyldestkoncert",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-18",
 "time": "20:00",
@@ -4571,7 +4582,7 @@ let D=[
 "img": null
 },
 {
-"artist": "David Bowie – 80 års hyldestkoncert - 3. Ekstrakoncert",
+"artist": "David Bowie – 80 års hyldestkoncert",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-19",
 "time": "20:00",
@@ -4686,7 +4697,7 @@ let D=[
 "img": "https://pumpehuset.dk/wp-content/uploads/TBDM_20220702_0008_highres-wide_1000x700-C22website-kopi.jpg"
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 8. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-20",
 "time": "20:00",
@@ -4985,7 +4996,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 7. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-22",
 "time": "16:00",
@@ -5836,7 +5847,7 @@ let D=[
 "img": "https://cdn.tivoli.dk/media/b1fhe4te/cm27-billetlugen_meta-bild-1200x630.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 5. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-24",
 "time": "15:00",
@@ -5859,7 +5870,7 @@ let D=[
 "img": "https://www.drkoncerthuset.dk/media/3e4c2m1w/event_31138.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 4. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-24",
 "time": "19:00",
@@ -7239,7 +7250,7 @@ let D=[
 "img": "https://www.kglteater.dk/media/xyvfnoaz/kk_03-kammermusik-fra-tre-a-rhundreder_16-9.jpg?rxy=0.378825140429813,0.35612524996584316&width=1200&height=630&format=webp&v=1dd24c971767d00"
 },
 {
-"artist": "Sebastian & Lis – Tiderne Skifter – 2. Ekstrakoncert",
+"artist": "Sebastian & Lis – Tiderne Skifter",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-31",
 "time": "15:30",
@@ -7285,7 +7296,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Sebastian & Lis – Tiderne Skifter – Ekstrakoncert",
+"artist": "Sebastian & Lis – Tiderne Skifter",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-01-31",
 "time": "20:00",
@@ -7469,7 +7480,7 @@ let D=[
 "img": "https://static.wixstatic.com/media/0171dd_330b91fe95f9484b89ccdf7442f94d7a~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/magnus_carlson3_SQ.jpg"
 },
 {
-"artist": "Scientist JM – EKSTRA",
+"artist": "Scientist JM",
 "venue": "Alice",
 "date": "2027-02-02",
 "time": "20:00",
@@ -7814,7 +7825,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Vinterjazz Jam Session 3/2",
+"artist": "Vinterjazz Jam Session",
 "venue": "Jazzhus Montmartre",
 "date": "2027-02-03",
 "time": "21:30",
@@ -8343,29 +8354,6 @@ let D=[
 "img": "https://ab-b.dk/wp-content/uploads/2026/11/Kopia-av-BoyWithApple-FLekenstam-2025-6-scaled.jpg"
 },
 {
-"artist": "David Miilmann Group",
-"venue": "Kulturhuset Islands Brygge",
-"date": "2027-02-05",
-"time": "20:00",
-"price_min": 135,
-"price_max": 135,
-"price_text": "135 kr.",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/david-miilmann-group",
-"id": "db777b6d8d",
-"q": "David Miilmann Group",
-"listeners": 14,
-"fans": 14,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 139925532,
-"area": "Amager",
-"seen": "2026-12-01",
-"img": null
-},
-{
 "artist": "Metro-Line: Prompte + David Atlander + 4Gramz",
 "venue": "Stengade",
 "date": "2027-02-05",
@@ -8433,6 +8421,29 @@ let D=[
 "area": "Indre By",
 "seen": "2026-12-01",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/VJF27-chris-andersen--1024x576.png"
+},
+{
+"artist": "Vinterjazz: Pa Lo Santo",
+"venue": "Union",
+"date": "2027-02-05",
+"time": "20:00",
+"price_min": 100,
+"price_max": 130,
+"price_text": "Forsalg: 100 kr. Dørsalg: 130 kr.",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/vinterjazz-pa-lo-santo",
+"id": "39fdbebf48",
+"q": "Vinterjazz: Pa Lo Santo",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": true,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Nørrebro",
+"seen": "2026-12-01",
+"img": null
 },
 {
 "artist": "Young Gun Silver Fox",
@@ -8964,7 +8975,7 @@ let D=[
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/VJF27-boesen-city-1024x576.png"
 },
 {
-"artist": "EKSTRA: Bo Stief's Den Evige Drøm",
+"artist": "Bo Stief's Den Evige Drøm",
 "venue": "Jazzhus Montmartre",
 "date": "2027-02-07",
 "time": "15:00",
@@ -9240,7 +9251,7 @@ let D=[
 "img": null
 },
 {
-"artist": "David Bowie – 80 års hyldestkoncert - 5. Ekstrakoncert",
+"artist": "David Bowie – 80 års hyldestkoncert",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-08",
 "time": "20:00",
@@ -9654,7 +9665,7 @@ let D=[
 "img": "https://www.drkoncerthuset.dk/media/giigcrga/event_35545.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "Vinterjazz Jam Session 10/2",
+"artist": "Vinterjazz Jam Session",
 "venue": "Jazzhus Montmartre",
 "date": "2027-02-10",
 "time": "21:30",
@@ -9700,7 +9711,7 @@ let D=[
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/02/Virtuositet-og-Variationer-Elgar-og-Enigma.jpg"
 },
 {
-"artist": "Ned Evett - NY Dato",
+"artist": "Ned Evett",
 "venue": "Mojo Blues Bar",
 "date": "2027-02-11",
 "time": "19:00",
@@ -10459,7 +10470,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 9. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-13",
 "time": "16:00",
@@ -10574,7 +10585,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-13",
 "time": "20:00",
@@ -10712,7 +10723,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Vinterjazz: Causa Sui // Few Tickets Left",
+"artist": "Vinterjazz: Causa Sui",
 "venue": "Stengade",
 "date": "2027-02-13",
 "time": "20:00",
@@ -10754,29 +10765,6 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
-"img": null
-},
-{
-"artist": "Vinterjazz: El Perito Cuatro feat. La Kati",
-"venue": "BRØK",
-"date": "2027-02-13",
-"time": "20:00",
-"price_min": 150,
-"price_max": 150,
-"price_text": "150 kr.",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/vinterjazz-el-perito-cuatro-feat-la-kati",
-"id": "aa1e365163",
-"q": "Vinterjazz: El Perito Cuatro feat. La Kati",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": true,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -10919,7 +10907,7 @@ let D=[
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/VJF27-slyngler-brass-1024x576.png"
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 10. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-14",
 "time": "15:00",
@@ -10965,7 +10953,7 @@ let D=[
 "img": "https://drop-inn.dk/wp-content/uploads/2026/11/VJF27-bo-stief-mads-norgaard-1024x576.png"
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 2. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-14",
 "time": "19:00",
@@ -11149,7 +11137,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 11. ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-15",
 "time": "16:30",
@@ -11195,7 +11183,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 3. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-15",
 "time": "20:00",
@@ -11241,7 +11229,7 @@ let D=[
 "img": "https://payload.vega.dk/media/5dThn9f4-1200x630.jpg"
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 12. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-16",
 "time": "16:30",
@@ -11310,7 +11298,7 @@ let D=[
 "img": "https://pumpehuset.dk/wp-content/uploads/dagny.jpg"
 },
 {
-"artist": "Danmarks Underholdningsorkester hylder Kim Larsen – 6. Ekstrakoncert",
+"artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-16",
 "time": "20:00",
@@ -11471,7 +11459,7 @@ let D=[
 "img": null
 },
 {
-"artist": "10cc – Ekstrakoncert",
+"artist": "10cc",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-17",
 "time": "20:00",
@@ -11655,7 +11643,7 @@ let D=[
 "img": null
 },
 {
-"artist": "Vinterjazz Jam Session 17/2",
+"artist": "Vinterjazz Jam Session",
 "venue": "Jazzhus Montmartre",
 "date": "2027-02-17",
 "time": "21:30",
@@ -11724,7 +11712,7 @@ let D=[
 "img": null
 },
 {
-"artist": "10cc – Ekstrakoncert",
+"artist": "10cc",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-18",
 "time": "20:00",
@@ -11977,7 +11965,7 @@ let D=[
 "img": "https://poolen.dk/wp-content/uploads/Ecco2k.jpg"
 },
 {
-"artist": "Sebastian & Lis – Tiderne Skifter – 4. Ekstrakoncert",
+"artist": "Sebastian & Lis – Tiderne Skifter",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-19",
 "time": "16:00",
@@ -12092,7 +12080,7 @@ let D=[
 "img": "https://static.wixstatic.com/media/0171dd_770e93a54bf64578865f4da557e1653a~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/rosalia_vinter2_SQ.jpg"
 },
 {
-"artist": "Sebastian & Lis – Tiderne Skifter – 3. Ekstrakoncert",
+"artist": "Sebastian & Lis – Tiderne Skifter",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-02-19",
 "time": "20:00",
@@ -13449,7 +13437,7 @@ let D=[
 "img": "https://pumpehuset.dk/wp-content/uploads/Protomartyr-e1784017963491.jpg"
 },
 {
-"artist": "Vinterjazz Jam Session 24/2",
+"artist": "Vinterjazz Jam Session",
 "venue": "Jazzhus Montmartre",
 "date": "2027-02-24",
 "time": "21:30",
@@ -13679,7 +13667,7 @@ let D=[
 "img": "https://www.drkoncerthuset.dk/media/3wzf4pcg/event_35185.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "Total Hip Replacement & Anyankofo DK/GH – EKSTRA",
+"artist": "Total Hip Replacement & Anyankofo DK/GH",
 "venue": "Alice",
 "date": "2027-02-25",
 "time": "20:00",
@@ -14277,7 +14265,7 @@ let D=[
 "img": "https://cdn.tivoli.dk/media/zo1jjujr/2605-badehotellet-27-tivolidk-hero-anmeldelser-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
-"artist": "Himmelsk lys – Ekstrakoncert",
+"artist": "Himmelsk lys",
 "venue": "Marmorkirken (Frederikskirken)",
 "date": "2027-02-27",
 "time": "17:30",
@@ -14507,7 +14495,7 @@ let D=[
 "img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg"
 },
 {
-"artist": "Himmelsk lys – Ekstrakoncert",
+"artist": "Himmelsk lys",
 "venue": "Marmorkirken (Frederikskirken)",
 "date": "2027-02-27",
 "time": "20:00",
@@ -14802,7 +14790,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -14825,7 +14813,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://cdn.tivoli.dk/media/zo1jjujr/2605-badehotellet-27-tivolidk-hero-anmeldelser-1920x800px.jpg?height=450&width=800&format=jpeg&quality=75"
 },
 {
@@ -14848,7 +14836,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/VJF27-sahra-hans-1024x576.png"
 },
 {
@@ -14871,7 +14859,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -14894,7 +14882,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 137250682,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -14917,7 +14905,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4231855,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/DPS-STUDIO-03-705-Edit_PINK.jpg"
 },
 {
@@ -14940,7 +14928,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 171783617,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_Sunnan_2027-1200x630.jpg"
 },
 {
@@ -14963,7 +14951,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/11/VJF27-Niels-HP-1024x576.png"
 },
 {
@@ -14986,7 +14974,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://alicecph.com/content/uploads/2026/11/soccer-Committee-Fergus-Jones-001-please-credit-soccer-Committee-Fergus-Jones-.png"
 },
 {
@@ -15009,7 +14997,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15032,7 +15020,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 9208946,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/jz0pczij/event_33836.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -15055,7 +15043,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 6896519,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_Party_Cannon+Internal_Bleeding_2027-1200x630.jpg"
 },
 {
@@ -15078,7 +15066,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15101,7 +15089,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 2822,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/xwmj3i3a/event_35961.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -15124,7 +15112,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 176911417,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://alicecph.com/content/uploads/2026/11/Hesse-Kassel.jpg"
 },
 {
@@ -15147,7 +15135,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://kbhallen.dk/site/assets/files/4908/ols2_209_101215_0949_a.1648x863.jpg"
 },
 {
@@ -15170,7 +15158,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4750386,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/Sasha-Keable.jpg"
 },
 {
@@ -15193,7 +15181,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 13681561,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15216,7 +15204,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 12635619,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_ThisIsLorelei_2027-1200x630.jpg"
 },
 {
@@ -15239,7 +15227,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
 },
 {
@@ -15262,7 +15250,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15285,7 +15273,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 434525,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15308,7 +15296,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
 },
 {
@@ -15331,7 +15319,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 369056,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://kbhallen.dk/site/assets/files/5044/bicep_press-096_-_by_brennan_bucannan-1.1648x863.jpg"
 },
 {
@@ -15354,7 +15342,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 381397891,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15377,7 +15365,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 11166040,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/11/Cooper-Alan-2026-Approved-Photo-Credit_-Curt-Simshauser-scaled.jpeg"
 },
 {
@@ -15400,7 +15388,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/sk3bvg4q/event_33980.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -15423,7 +15411,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 94166992,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15446,7 +15434,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/05/jam-night-20-1920-x-1080-px-1024x576.png"
 },
 {
@@ -15469,7 +15457,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 56333,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15492,7 +15480,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15515,11 +15503,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": 53433642,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
-"artist": "Jam Session 3/3",
+"artist": "Jam Session",
 "venue": "Jazzhus Montmartre",
 "date": "2027-03-03",
 "time": "21:30",
@@ -15538,7 +15526,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://static.wixstatic.com/media/0171dd_50b54c9e035a4bddbedd598f1c4b7d32%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/0171dd_50b54c9e035a4bddbedd598f1c4b7d32%7Emv2.jpg"
 },
 {
@@ -15561,7 +15549,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg"
 },
 {
@@ -15584,7 +15572,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15607,7 +15595,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/09/Graveyard_1920x1005.jpg"
 },
 {
@@ -15630,7 +15618,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15653,7 +15641,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/gmwgvqxm/event_30980.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -15676,7 +15664,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 6741503,
 "area": "Refshaleøen",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://poolen.dk/wp-content/uploads/BUNT.jpg"
 },
 {
@@ -15699,7 +15687,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15722,7 +15710,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15745,7 +15733,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4772057,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15768,7 +15756,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 12817,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_MADSEN_2027-1200x630.jpg"
 },
 {
@@ -15791,7 +15779,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 133632762,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15814,7 +15802,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 149507112,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://alicecph.com/content/uploads/2026/11/Sulaf-04_cr_Elias-Borst-scaled.jpg"
 },
 {
@@ -15837,7 +15825,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg"
 },
 {
@@ -15860,7 +15848,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 339615871,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_SlushEyes_2027-1200x630.jpg"
 },
 {
@@ -15883,7 +15871,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15906,7 +15894,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
 },
 {
@@ -15929,7 +15917,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -15952,7 +15940,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/gmwgvqxm/event_30980.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -15975,7 +15963,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
 },
 {
@@ -15998,7 +15986,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16021,7 +16009,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1138351,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://kbhallen.dk/site/assets/files/4955/kaleo_press_shot.1648x863.jpg"
 },
 {
@@ -16044,7 +16032,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 366562572,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16067,7 +16055,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1644588,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/jlha5u22/event_36107.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16090,7 +16078,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 8552,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/10/SAXON-Promo-2023-Credit-Lea-Stephan-scaled.jpg"
 },
 {
@@ -16113,7 +16101,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16136,7 +16124,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 389647,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16159,11 +16147,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": 489669,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/Jersey-1.jpg"
 },
 {
-"artist": "Slush Eyes - Ekstrakoncert",
+"artist": "Slush Eyes",
 "venue": "VEGA – Lille Vega",
 "date": "2027-03-05",
 "time": "21:00",
@@ -16182,7 +16170,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 339615871,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_SlushEyes_2027-1200x630.jpg"
 },
 {
@@ -16205,7 +16193,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/3kpc41mx/event_32691.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16228,7 +16216,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16251,7 +16239,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/lffmxrwg/event_32692.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16274,7 +16262,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg"
 },
 {
@@ -16297,7 +16285,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16320,7 +16308,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 67614582,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16343,7 +16331,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 10623717,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://dynamicmedia.livenationinternational.com/y/c/i/3b088466-e800-4fa0-8c56-a23dd8eb0a87.jpg"
 },
 {
@@ -16366,7 +16354,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 12686143,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/ysac4bqw/event_35221.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16389,7 +16377,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 281038,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://kbhallen.dk/site/assets/files/4912/katinka_kbhallen01_danielbuchwald.1648x863.jpg"
 },
 {
@@ -16412,7 +16400,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16435,11 +16423,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
-"artist": "60 minutes of Mona Moroni – Ekstrakoncert",
+"artist": "60 minutes of Mona Moroni",
 "venue": "Konservatoriets Koncertsal",
 "date": "2027-03-06",
 "time": "21:00",
@@ -16458,7 +16446,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg"
 },
 {
@@ -16481,7 +16469,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16504,7 +16492,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/xxoh1nkl/event_32694.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16527,7 +16515,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
 },
 {
@@ -16550,7 +16538,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
 },
 {
@@ -16573,7 +16561,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 11350714,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/i1ydxva1/event_35187.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16596,7 +16584,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4562106,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_JacobBanks_2027-1200x630.jpg"
 },
 {
@@ -16619,7 +16607,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 467,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16642,7 +16630,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 64927672,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://dynamicmedia.livenationinternational.com/h/j/m/2440d96f-20d0-4638-b7f5-f2a316b7fcbd.jpg"
 },
 {
@@ -16665,7 +16653,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16688,7 +16676,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 286459,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16711,7 +16699,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 3244,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/gihltrln/event_35198.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16734,7 +16722,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 64927672,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://dynamicmedia.livenationinternational.com/h/j/m/2440d96f-20d0-4638-b7f5-f2a316b7fcbd.jpg"
 },
 {
@@ -16757,7 +16745,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 184762547,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/fseb0vse/event_35099.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16780,7 +16768,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://mojo.dk/images/com_eventbooking/Felice.jpg"
 },
 {
@@ -16803,11 +16791,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": 9411784,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://cdn.tivoli.dk/media/m13njq1l/the-rocket-man-hero-1.png?rxy=0.41945912966358356%2C0.5114549877151732&height=450&width=800&format=jpeg&quality=75"
 },
 {
-"artist": "Alberte Winding & Danmarks Underholdningsorkester – Ekstrakoncert",
+"artist": "Alberte Winding & Danmarks Underholdningsorkester",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-03-09",
 "time": "20:00",
@@ -16826,7 +16814,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16849,7 +16837,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/02/nola-jazz-jam-1024x576.png"
 },
 {
@@ -16872,7 +16860,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16895,7 +16883,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 9411784,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://cdn.tivoli.dk/media/m13njq1l/the-rocket-man-hero-1.png?rxy=0.41945912966358356%2C0.5114549877151732&height=450&width=800&format=jpeg&quality=75"
 },
 {
@@ -16918,7 +16906,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -16941,7 +16929,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -16964,7 +16952,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 130705932,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_kalender_Dina_Ãgon_2027-1200x630.jpg"
 },
 {
@@ -16987,7 +16975,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 8819978,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/Emei_Nato_23-e1793352038917.jpg"
 },
 {
@@ -17010,7 +16998,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/05/jam-night-20-1920-x-1080-px-1024x576.png"
 },
 {
@@ -17033,7 +17021,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 305,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://dynamicmedia.livenationinternational.com/x/z/t/f6619be7-e710-4c23-9d9f-ab7ce3f72865.png"
 },
 {
@@ -17056,7 +17044,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17079,7 +17067,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 417577522,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17102,7 +17090,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/2vbmrcvu/event_30981.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17125,7 +17113,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 405528352,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://alicecph.com/content/uploads/2026/10/18_Lyra-Pramuk-by-Frankie-Casillo-1-scaled.jpg"
 },
 {
@@ -17148,7 +17136,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 81648312,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_Bluai_2026-1200x630.jpg"
 },
 {
@@ -17171,7 +17159,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17194,7 +17182,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 161987,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/qgdj10l4/isam-b_2550x1275.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17217,7 +17205,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 12542054,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_School_of_X_2027-1200x630.jpg"
 },
 {
@@ -17240,7 +17228,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 66365,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17263,7 +17251,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 227241605,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/Chanpan-e1792565752999.jpg"
 },
 {
@@ -17286,7 +17274,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1648210,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_kalender_ROMES_2027-1200x630.jpg"
 },
 {
@@ -17309,7 +17297,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17332,7 +17320,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 338775051,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17355,7 +17343,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17378,7 +17366,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/g4wakuhi/event_33975.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17401,7 +17389,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 346487391,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17424,7 +17412,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17447,11 +17435,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": 118628202,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/GetdownServices_Hjemmeside_Kalender_2026-1200x630.jpg"
 },
 {
-"artist": "Mad Caddies (US) – FÅ BILLETTER",
+"artist": "Mad Caddies (US)",
 "venue": "RUST",
 "date": "2027-03-12",
 "time": "20:00",
@@ -17470,7 +17458,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 955,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17493,7 +17481,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://kbhallen.dk/site/assets/files/5088/msb_1200x628_image_only.1648x863.jpg"
 },
 {
@@ -17516,7 +17504,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nordvest",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17539,7 +17527,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 8542094,
 "area": "Brønshøj",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17562,7 +17550,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 260970,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17585,7 +17573,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/2vbmrcvu/event_30981.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17608,7 +17596,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 637,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://kbhallen.dk/site/assets/files/4869/skaermbillede_2026-02-25_kl__10_27_53.1648x863.png"
 },
 {
@@ -17631,7 +17619,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17654,7 +17642,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1491684,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17677,7 +17665,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 10470275,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://dynamicmedia.livenationinternational.com/u/z/l/28c19b7c-8a75-4d92-9c0e-24f5042da50d.jpg"
 },
 {
@@ -17700,7 +17688,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17723,7 +17711,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4046251,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/c2gpgxje/event_35882.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17746,7 +17734,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 63332512,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/08/Pressebillede-1-Foto_-August-Vinther-scaled.jpg"
 },
 {
@@ -17769,7 +17757,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17792,7 +17780,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nordvest",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://cdn.sanity.io/images/lfobj7pl/production/950d3f44b750fe27e95207916ca457f34ca194d5-2103x3000.jpg?w=800&auto=format"
 },
 {
@@ -17815,7 +17803,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1092036,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/10/OG-Main-v2-Press-Photo--scaled.jpg"
 },
 {
@@ -17838,7 +17826,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 16398,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_Passenger_2027-1200x630.jpg"
 },
 {
@@ -17861,7 +17849,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 96635632,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17884,7 +17872,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 172195367,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/iqhfrem4/event_35928.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17907,7 +17895,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 260970,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17930,7 +17918,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Østerbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -17953,7 +17941,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.kglteater.dk/media/ghwbz1tc/kk_04-fora-rsfornemmelser-og-tidens-ende_16-9.jpg?rxy=0.4092306402481625,0.23529704015600353&width=1200&height=630&format=webp&v=1dd24ca6ae06ef0"
 },
 {
@@ -17976,7 +17964,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -17999,7 +17987,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/pgabpeua/event_34060.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -18022,7 +18010,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 8531,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/The-Chameleons.jpg"
 },
 {
@@ -18045,7 +18033,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18068,11 +18056,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://static.wixstatic.com/media/0171dd_22be9e35b6c14f1fa33894061423e0d9~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/Malene_Barselskoncert_SQ.jpg"
 },
 {
-"artist": "Alberte Winding & Danmarks Underholdningsorkester – 4. Ekstrakoncert",
+"artist": "Alberte Winding & Danmarks Underholdningsorkester",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-03-15",
 "time": "17:00",
@@ -18091,7 +18079,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -18114,11 +18102,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "Alberte Winding & Danmarks Underholdningsorkester – 3. Ekstrakoncert",
+"artist": "Alberte Winding & Danmarks Underholdningsorkester",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-03-15",
 "time": "20:30",
@@ -18137,7 +18125,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -18160,7 +18148,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18183,7 +18171,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/inge-andersen-trio-1024x576.png"
 },
 {
@@ -18206,7 +18194,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 351995392,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_kalender_LumÃ¯_2027-1200x630.jpg"
 },
 {
@@ -18229,7 +18217,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 3714521,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_MarikaHackman_2027-1200x630.jpg"
 },
 {
@@ -18252,7 +18240,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 50179202,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/zxemlcm1/event_35509.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -18275,11 +18263,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
-"artist": "Alberte Winding & Danmarks Underholdningsorkester – 2. Ekstrakoncert",
+"artist": "Alberte Winding & Danmarks Underholdningsorkester",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-03-17",
 "time": "20:00",
@@ -18298,11 +18286,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
-"artist": "ILUKA (AU) – FÅ BILLETTER (support: PEGGY (US))",
+"artist": "ILUKA (AU) (support: PEGGY (US))",
 "venue": "RUST",
 "date": "2027-03-17",
 "time": "20:00",
@@ -18321,7 +18309,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1634629,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18344,7 +18332,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/05/jam-night-20-1920-x-1080-px-1024x576.png"
 },
 {
@@ -18367,7 +18355,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 8783186,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_kalender_Medium_Build_2026-1200x630.jpg"
 },
 {
@@ -18390,7 +18378,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18413,7 +18401,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/zleld1yu/event_32687.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -18436,7 +18424,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 154257272,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18459,7 +18447,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18482,7 +18470,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/2kxni1tc/event_30982.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -18505,7 +18493,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/10/astridbondo-1024x576.png"
 },
 {
@@ -18528,7 +18516,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 5222603,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_DanielSchulz_2027-1200x630.jpg"
 },
 {
@@ -18551,11 +18539,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": 112613602,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://alicecph.com/content/uploads/2026/11/iceboy_3-scaled.jpeg"
 },
 {
-"artist": "Kalaset – Ekstra",
+"artist": "Kalaset",
 "venue": "Amager Bio",
 "date": "2027-03-18",
 "time": "20:00",
@@ -18574,7 +18562,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 63332512,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/08/Pressebillede-1-Foto_-August-Vinther-scaled.jpg"
 },
 {
@@ -18597,7 +18585,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 11870749,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18620,7 +18608,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 75900882,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18643,7 +18631,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18666,7 +18654,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 12170976,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/jxzds5lw/event_35881.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -18689,7 +18677,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18712,7 +18700,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 102421912,
 "area": "Refshaleøen",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://poolen.dk/wp-content/uploads/Nessa-Barrett.jpg"
 },
 {
@@ -18735,7 +18723,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18758,7 +18746,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://copenhagenphil.dk/wp-content/uploads/2026/02/Nielsens-5-1.jpg"
 },
 {
@@ -18781,7 +18769,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 287,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://dynamicmedia.livenationinternational.com/e/x/g/a56e316c-56fd-44e4-b89b-e4f5575e5182.jpg"
 },
 {
@@ -18804,7 +18792,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 632970,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/09/MalloryKnox-July2026_web.jpg"
 },
 {
@@ -18827,7 +18815,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 201300177,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_Oskarmedk_2027-1200x630.jpg"
 },
 {
@@ -18850,7 +18838,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18873,7 +18861,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 67328722,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/Fimiguerrero_VEGA_Kalender_2026-700x550.jpg"
 },
 {
@@ -18896,7 +18884,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 5417305,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/King-Buffalo.jpg"
 },
 {
@@ -18919,7 +18907,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18942,7 +18930,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18965,7 +18953,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Brønshøj",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -18988,7 +18976,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://edge.churchdesk.com/event-70578573/span5_16-9/public/o/353/billede.5.jpeg?c=641845e933"
 },
 {
@@ -19011,7 +18999,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4844362,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/10/acidArab-Web.jpg"
 },
 {
@@ -19034,7 +19022,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -19057,7 +19045,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4617291,
 "area": "Amager",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/vcalqszf/event_35360.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -19080,7 +19068,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -19103,7 +19091,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 301564,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -19126,7 +19114,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 5210,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/2026_Kalender_TrentemÃ¸ller-1200x630.jpg"
 },
 {
@@ -19149,7 +19137,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/R27-Flyer2-H.jpg"
 },
 {
@@ -19172,7 +19160,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -19195,7 +19183,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 6397102,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -19218,7 +19206,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4325293,
 "area": "Vesterbro",
-"seen": "2026-12-01",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_Trepac_2027-1200x630.jpg"
 },
 {
@@ -19241,7 +19229,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-01",
+"seen": "",
 "img": null
 },
 {
@@ -19264,7 +19252,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Østerbro",
-"seen": "2026-12-21",
+"seen": "",
 "img": null
 },
 {
@@ -19287,7 +19275,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Østerbro",
-"seen": "2026-12-21",
+"seen": "",
 "img": null
 },
 {
@@ -19310,7 +19298,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-21",
+"seen": "",
 "img": "https://edge.churchdesk.com/event-70578853/span5_16-9/public/o/353/billede.5.jpeg?c=a6b015765b"
 },
 {
@@ -19333,7 +19321,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 13429791,
 "area": "Nørrebro",
-"seen": "2026-12-21",
+"seen": "",
 "img": null
 },
 {
@@ -19356,7 +19344,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4617291,
 "area": "Amager",
-"seen": "2026-12-21",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/vcalqszf/event_35360.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -19379,7 +19367,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4029489,
 "area": "Vesterbro",
-"seen": "2026-12-21",
+"seen": "",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_PalayeRoyale_2027-1200x630.jpg"
 },
 {
@@ -19402,7 +19390,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-21",
+"seen": "",
 "img": null
 },
 {
@@ -19425,7 +19413,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 63538312,
 "area": "Indre By",
-"seen": "2026-12-21",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/Chase-Matthew.jpg"
 },
 {
@@ -19448,7 +19436,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 8287736,
 "area": "Amager",
-"seen": "2026-12-21",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/02/Grade-2-web.jpg"
 },
 {
@@ -19471,7 +19459,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-22",
+"seen": "",
 "img": null
 },
 {
@@ -19494,7 +19482,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1631705,
 "area": "Indre By",
-"seen": "2026-12-22",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/ALIZADE-Photo-001-e1796739250293.jpg"
 },
 {
@@ -19517,7 +19505,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 14157839,
 "area": "Refshaleøen",
-"seen": "2026-12-22",
+"seen": "",
 "img": "https://poolen.dk/wp-content/uploads/Lizzy-McAlpine.jpg"
 },
 {
@@ -19540,7 +19528,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1709547,
 "area": "Nørrebro",
-"seen": "2026-12-22",
+"seen": "",
 "img": null
 },
 {
@@ -19563,7 +19551,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
-"seen": "2026-12-23",
+"seen": "",
 "img": null
 },
 {
@@ -19586,7 +19574,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 4502,
 "area": "Amager",
-"seen": "2026-12-23",
+"seen": "",
 "img": "https://ab-b.dk/wp-content/uploads/2026/11/CarcassPromo.jpg"
 },
 {
@@ -19609,7 +19597,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
-"seen": "2026-12-23",
+"seen": "",
 "img": null
 },
 {
@@ -19632,7 +19620,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-23",
+"seen": "",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/05/jam-night-20-1920-x-1080-px-1024x576.png"
 },
 {
@@ -19655,11 +19643,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-23",
+"seen": "",
 "img": "https://pumpehuset.dk/wp-content/uploads/LouiHenderson_FDSF_AsgerRyoeBorberg_20260624_53-e1790671911194.jpg"
 },
 {
-"artist": "Trine Dyrholm – Sange Jeg Har Sunget - 2. ekstrakoncert",
+"artist": "Trine Dyrholm – Sange Jeg Har Sunget",
 "venue": "DR Koncerthuset – Koncertsalen",
 "date": "2027-03-24",
 "time": "20:00",
@@ -19678,7 +19666,7 @@ let D=[
 "spotify_id": null,
 "deezer_id": 1459906,
 "area": "Amager",
-"seen": "2026-12-23",
+"seen": "",
 "img": "https://www.drkoncerthuset.dk/media/jv2hsjp1/event_34200.jpg?mode=crop&width=1200&height=630&quality=80"
 },
 {
@@ -19701,11 +19689,11 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
-"seen": "2026-12-23",
+"seen": "",
 "img": null
 }
 ];
-const SNAP="23. december 2026 kl. 14:47";
+const SNAP="23. december 2026 kl. 15:35";
 const START="2026-12-23",END="2027-03-24";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19783,7 +19771,7 @@ const curTab=()=>st.favs?$('fb'):TABS.find(b=>b.dataset.view===shown());
 // En søgning fra Udvalgte søger i hele programmet
 const shown=()=>st.view==='home'&&st.q.trim()?'all':st.view;
 function syncTabs(){
- const fb=$('fb');fb.setAttribute('aria-pressed',st.favs);fb.innerHTML=HEART+`<span class="sr">Favoritter</span><b>${favs.size||''}</b>`;
+ const fb=$('fb');fb.setAttribute('aria-pressed',st.favs&&!shared);fb.innerHTML=HEART+`<span class="sr">Favoritter</span><b>${favs.size||''}</b>`;
  for(const b of TABS){const v=b.dataset.view,on=v===shown(),n=b.querySelector('small');b.setAttribute('aria-pressed',on);b.tabIndex=on||st.favs&&b===TABS[0]?0:-1;
   if(n){const c=D.filter(e=>matches(e,{...st,...viewFlags(v),...(TIMES.includes(v)?{day:'',month:''}:{})},TODAY,favs)).length;n.textContent=c||''}}
 }
@@ -19924,7 +19912,7 @@ function syncFilters(total){
 // Sortering ligger ved listen
 $('srt').addEventListener('click',ev=>{const b=ev.target.closest('[data-sort]');if(b){sort=b.dataset.sort;draw()}});
 function syncSort(on){$('srt').hidden=!on;for(const b of $('srt').children){b.setAttribute('aria-pressed',b.dataset.sort===sort);if(b.dataset.sort==='d')b.textContent=st.ann?'Nyeste':'Dato'}}
-// Liste eller billeder. Indtil man vælger, vises forsiden og Lige annonceret som billeder og resten som liste; derefter gælder valget overalt
+// Liste eller billeder. Indtil man vælger, vises forsiden og Nyt som billeder og resten som liste; derefter gælder valget overalt
 const LKEY='kbhlive-visning-2';
 let lay=null;try{const v=localStorage.getItem(LKEY);if(v==='list'||v==='tiles')lay=v}catch(_){}
 const asTiles=()=>lay!=='list'; // billeder er standard; listen er et aktivt valg
@@ -19974,10 +19962,12 @@ function dates(g,sel){
  const head=one?xs.length+' forestillinger':xs.length+' datoer';
  return `<div class="ds" role="group" aria-label="${head}"><span aria-hidden="true">${head}:</span>`+xs.map(x=>`<button class="dch${x.sold_out?' so':''}" type="button" data-pick="${esc(x.id)}" aria-pressed="${x.id===sel.id}" aria-label="${esc(cap(longd(x.date)))}${x.time?' kl. '+esc(x.time):''}${x.sold_out?', udsolgt':''}">${esc(lab(x))}</button>`).join('')+'</div>';
 }
+const canPlay=e=>!!(spotifyEmbedUrl(e.spotify_id)||deezerEmbedUrl(e.deezer_id));
 function acts(e){
  const n=esc(e.artist);
  return `<div class="x"><button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit: ${n}">${HEART}</button>`+
-  `<button class="btn" type="button" data-lyt="${esc(e.id)}" aria-controls="lp" aria-label="Lyt til ${n}">${PLAY}<span class="lt">Lyt</span></button>`+
+  // Uden afspiller: pladsen holdes tom i listen, så knapperne flugter fra række til række
+  (canPlay(e)?`<button class="btn" type="button" data-lyt="${esc(e.id)}" aria-controls="lp" aria-label="Lyt til ${n}">${PLAY}<span class="lt">Lyt</span></button>`:`<span class="btn nl" data-lyt="" aria-hidden="true">${PLAY}<span class="lt">Lyt</span></span>`)+
   (/^https?:\/\//i.test(e.url||'')?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Billetter til ${n}">Billetter${ARR}</a>`:'')+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></div>`;
 }
@@ -20029,7 +20019,7 @@ function tile(g,e,day){
  const d=pd(e.date),n=esc(e.artist),more=g.events.length-1;
  return `<li class="tile${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)}>${hero(e)}${day===e.date?(e.time?`<span class="tdate">${esc(e.time)}</span>`:''):`<span class="tdate">${d.getDate()}. ${MO[d.getMonth()].slice(0,3)} <small>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</small></span>`}`+
   `<button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit: ${n}">${HEART}</button>`+
-  `<h3><button type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${n}</button></h3><p class="tv">${esc(vb(e))}${more?` · +${more} ${more===1?'dato':'datoer'}`:''}</p>`+
+  `<h3><button type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${n}</button></h3><p class="tv">${esc(vb(e))}${more?` · <span class="nw">+${more} ${more===1?'dato':'datoer'}</span>`:''}</p>`+
   `<p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span>${e.deal&&!st.deals?'<span class="bd deal">God pris</span>':''}${e.sold_out?'<span class="bd out">Udsolgt</span>':''}</p>`+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></li>`;
 }
@@ -20044,6 +20034,7 @@ function card(g,e){
 // Bedste dato i en gruppe: højeste score, tidligste ved lighed (udsolgte havner bagest)
 const best=g=>g.events.reduce((a,b)=>score(b,null)>score(a,null)?b:a);
 const isHome=()=>shown()==='home'&&!shared;
+const allLink=n=>`<div class="allp"><button class="allb" type="button" data-see="all"><u>Hele programmet</u><small>${n} koncerter efter dato</small></button></div>`;
 function drawHome(P,S){
  $('count').innerHTML='';
  const see=(k,n,what)=>n?`<button class="see" type="button" data-see="${k}">Se alle (${n})<span class="sr"> ${what}</span></button>`:'';
@@ -20064,7 +20055,7 @@ function drawHome(P,S){
  if(week.length)h+=sec('week','Denne uge','',rows(byWhen(week)),S.week.total,'koncerter de næste 7 dage');
  if(S.deals.items.length)h+=sec('deals','God pris','Kendte navne til lav pris og billige aftener på små scener',rows(byWhen(asTiles()?S.deals.items.slice(0,4):S.deals.items)),S.deals.total,'koncerter til god pris');
  if(!h&&!P.length){$('list').innerHTML=emptyHtml();return}
- h+=`<div class="allp"><button class="allb" type="button" data-see="all"><u>Hele programmet</u><small>${S.all.total} koncerter efter dato</small></button></div>`;
+ h+=allLink(S.all.total);
  $('list').innerHTML=h;
  // Skiftet mellem liste og billeder står ved den første liste, det gælder for
  const hd=$('list').querySelector('[aria-labelledby=h-week] .sech,[aria-labelledby=h-deals] .sech');if(hd)hd.append($('lay'));else $('lay').hidden=true;
@@ -20094,21 +20085,21 @@ function drawList(){
  syncTabs();syncFilters(r.length);syncSort(!isHome()&&r.length>1);syncLay(isHome()?P.length>0:r.length>0);
  if(isHome()){drawHome(P,S);return}
  if(sort==='p')r=[...r].sort((a,b)=>(a.price_min??1e9)-(b.price_min??1e9)||a.date.localeCompare(b.date));
- $('count').innerHTML=st.favs&&!shared&&!r.length?'':st.favs&&!shared?`<b>${r.length}</b> ${r.length===1?'favorit':'favoritter'}`:(r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':st.ann?' annonceret den seneste uge':'');
+ $('count').innerHTML=shared||st.favs&&!r.length?'':st.favs&&!shared?`<b>${r.length}</b> ${r.length===1?'favorit':'favoritter'}`:(st.ann?`<b>${r.length}</b> ${r.length===1?'ny koncert':'nye koncerter'}`:r.length===D.length?`<b>${D.length}</b> koncerter`:`<b>${r.length}</b> af ${D.length} koncerter`)+(st.time==='week'?' de næste 7 dage':'');
  if(!r.length){$('list').innerHTML=emptyHtml();return}
  const gs=groupRepeats(r).map(reg);
- // Lige annonceret: det senest annoncerede først
+ // Nyt: det senest annoncerede først
  const seenOn=g=>g.events.reduce((m,e)=>e.seen>m?e.seen:m,'');
  if(st.ann&&sort!=='p'){gs.sort((a,b)=>seenOn(b).localeCompare(seenOn(a))||firstOpen(a).date.localeCompare(firstOpen(b).date))}
  const T=asTiles(),k=g=>{const e=firstOpen(g);return e.date+(e.time||'99')};
  // Rækker eller billeder under samme overskrift; day: datoen, som overskriften allerede viser
  const body=(xs,day)=>T?tiles(xs,firstOpen,day):`<ol class="ev">${xs.map(g=>row(firstOpen(g),day||false,g)).join('')}</ol>`;
- const text=(s,n)=>`<h2 class="dh"><span class="dtx">${s}</span>${dc(n)}</h2>`;
+ const text=(s,n)=>`<h2 class="dh"><span class="dtx">${s}</span>${n?dc(n):''}</h2>`;
  const day=(head,b)=>`<section class="day">${head}${b}</section>`;
  let h=T?'':colh(sort==='p'||st.ann?'Dato':'Tid');
- if(sort==='p')h+=day(text('Billigste først',gs.length),body(gs));
+ if(sort==='p')h+=day(text('Billigste først'),body(gs));
  else if(st.ann){
-  // Lige annonceret deles efter, hvornår koncerten dukkede op
+  // Nyt deles efter, hvornår koncerten dukkede op
   const by=Map.groupBy?Map.groupBy(gs,seenOn):gs.reduce((m,g)=>m.set(seenOn(g),[...(m.get(seenOn(g))||[]),g]),new Map());
   for(const [d,xs] of by)h+=day(text('Annonceret '+(d===TODAY?'i dag':d===iso(add(pd(TODAY),-1))?'i går':esc(longd(d))),xs.length),body(xs));
  }else{
@@ -20117,6 +20108,8 @@ function drawList(){
   const by=new Map();for(const g of gs){const d=firstOpen(g).date;if(!by.has(d))by.set(d,[]);by.get(d).push(g)}
   for(const [d,xs] of [...by].sort((a,b)=>a[0].localeCompare(b[0])))h+=day(dayHead(d,xs.length),body(xs,d));
  }
+ // En kort fane (I dag, Weekend, Nyt) ender ikke blindt: vejen videre står under listen
+ if(['tonight','weekend','ann'].includes(shown())&&P.length>r.length)h+=allLink(S.all.total);
  $('list').innerHTML=h;
 }
 // Billedvæg: pick vælger den dato, kortet viser
@@ -20273,6 +20266,7 @@ function openKm(b,last){
  kmBtn=b;km.dataset.id=e.id;$('kml').textContent='Valg for '+e.artist;
  // Fra en række på smal skærm: Lyt og Billetter ligger her i stedet for i rækken
  km.classList.toggle('fromrow',!!b.closest('.r'));km.classList.toggle('fromtile',!!b.closest('.tile'));km.querySelector('[data-act=tix]').hidden=!/^https?:\/\//i.test(e.url||'');
+ km.querySelector('[data-act=lyt]').hidden=!canPlay(e);km.querySelector('[data-act=spot]').hidden=canPlay(e);
  km.hidden=false;placeKm();km.offsetHeight;km.classList.add('open');
  b.setAttribute('aria-expanded','true');
  const L=kmItems();(last?L[L.length-1]:L[0]).focus({preventScroll:true});
@@ -20299,6 +20293,7 @@ km.addEventListener('click',ev=>{
  const e=BYID.get(km.dataset.id);closeKm(true);if(!e)return;
  const act=a.dataset.act;
  if(act==='lyt')listen(e,liOf(e.id));
+ else if(act==='spot')window.open(spotifyUrl(e.q||e.artist),'_blank','noopener');
  else if(act==='tix')window.open(e.url,'_blank','noopener');
  else if(act==='cal')addToCal(e);
  else if(act==='share')shareK(e);
@@ -20401,7 +20396,7 @@ function drawCp(e,play){
  const det=pnote(e);
  const place=e.venue+(e.area&&e.area!=='Andet'?', '+e.area:'');
  const sim=similar(D,e,TODAY,6);
- cpc.innerHTML=`<div class="cpg">${hero(bigImg(e),'cpi',cpSide?54:isPhone()?80:110)}<div class="cpd${hasImg(e)?'':' np'}">`+
+ cpc.innerHTML=`<div class="cpg">${hero(bigImg(e),'cpi',cpSide?54:isPhone()?80:110)}<div class="cpd${hasImg(e)||e.artist.split(/\s+/).length>14?'':' np'}">`+
   `<p class="cpw">${esc(cap(longd(e.date)))}${e.time?' kl. '+esc(e.time):''}<small>${past(e)?'Er gået i gang':inDays(e.date)}</small></p>`+
   `<h2 id="cpt" tabindex="-1"${L>60?' class="xl"':L>26?' class="l"':''}>${n}</h2><p class="cpv">${esc(place)}</p>`+
   `<p class="cpt">${gtag(e.genre)}${badges(e)}</p>${dates(g,e)}`+
