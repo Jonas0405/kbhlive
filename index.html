@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Menlo,Consolas,monospace' font-size='15' font-weight='700' fill='%23fff'%3EK%3Ctspan fill='%23ff4d1f'%3E/%3C/tspan%3EL%3C/text%3E%3C/svg%3E">
+<!-- Ikon: K/ fra logoet, tegnet som former. PNG til browsere uden SVG-ikoner og til hjemmeskærmen -->
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAB5ElEQVR42u2YIWyDQBSGmy3ZVrYsS0OXJV2YmUDNdMkUaslQE+h6dDUaXY9Go9H11dVodH33EpKG3Hjv3j1gnbg/p8rl+Mr77+cdk4mVlZXVqFotbrO3WXsEs+tzAhXv8+P3S3tET9NzAtVfzwqQe3WBP8/VKuuS53nKzCiKMkRhGGLrw70VGuCj8GG5Y5eWy2V7GvAdDofOmVVVOY6DrQ/VUYCgggMAlWV5RKTMVJT6DwpQ8nrfF2i9XmM0aZrSBio/HhWgcH7TC8j3faxY+/2eKJbE0Ryg3W7XOQEogZWm8aaXCk31udDsSRooSRKsWHBJu+GNHU0DEcWCx8ZJIGNH00BEsX6nFNPR+ozGgIqiwIoVx/EoGU0DYYJAYtJIHG0KVNc1s1hCR5sCcXZWL0cLnpA2Cft2HaYe0r4rejlaAMQJaEnXIQZibjSho2VAIKIjawT+VYDA4yMCad/zkozWAkErCKEsiwCho2mgpi7b7db0jSbMaBrotL2DIMCI8zwf2NHMFhZujDEB7mAZzQeC4CHcPfDJkHnq2Gw2GBMcAQZzNB/IdV2se4Tf4SqR0QaO5gPR/TUscpoGpxy5o5tNFHep/acbQRLGuIZx9BiSZ/S/+NbxB4q9O2XYT3ZWVlaqfgCnZ2Q50wF53QAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M3 7L8.2 7L8.2 13.2L12.4 7L18.4 7L12.9 15L18.8 25L12.7 25L9.6 19.3L8.2 21.2L8.2 25L3 25z'/%3E%3Cpath fill='%23ff4d1f' d='M25 5L29 5L24.6 27L20.6 27z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEXklEQVR42u3dLUxjWRgG4MnshuySzYzpqE26ZkV916JGoFZU16PRaDQeXV2Nrkejq9F49kvGkNnAcG+/e346zxMsTHJ45573nvtx++EDAAAAAAAAAAAAAAAAAAAAAAAAAAAAUM3891+Wn0+Gflm3n8L2ny/P//416Gv/9U/r9lOI3/TQcESerNvxm518HJqM+Lr6+5OlO37nX34bEY74Lkt3/OIaMCIccb2xdNqoNqqNaqNoo9+7ONhqtar1T780n8+10WTPB7u/vx/T9a6unvM8PDycnp5qo8cQjsVi8fT0lJWM+FHL5VIbPZJwxLckXjbiIqSNHkk4cjeUcZuaNtpiOOL6n5iM2FBih3I2egzhiM4YzTExHHGT4mz0SMJxfX2dmIy7uztno0cSjvQNJf1gQxutE470DWX0yZs22lw4cjeU7XY76Zpoo+XCcX5+npiMx8fH2Ww26Zpoo4XCERvKfr9PDEdEbeo10UYLheP29jYxGfHTCqyJNloiHLkbSlyB0p+uaaN1wpG+oZydnRVYEG20RDhyN5S43ymzINro5OFYrVaNj2too3XCEbeaccPZ+LiGNlonHNvttv1xDW20QjhyN5SJxjW00QrhSN9QJhrX0EYrhCN3Q5luXEMbLR2O9Xrdy7iGNlo0HPP5PHegfNJxDW20aDjiP3ov4xraaNFwRDnoaFxDGy0Xjv1+n7ihFBjX0EbLhSNXgXENbbTLcJQZ19BG+wtHmXENbbTLcJQZ19BG+wtHsXENbbSzcJQc19BGewpH4XENbbSncNzc3FRfBG200XDUvUnRRlvvHNqocDQ01KON9nQrW+thmzbaxyFYracq2mgH4ah12qGNdhCOcHl5qY0Kx6vNtPwwhzbaRzjCZrPRRoWjicez2mhn4Yhmqo0KR/0/Z9JG+wtHsTFjbbS/cJSZJ9VGew1HmHrOQxvtOBy73U4bFY5XrddrbVQ4Xm2m0z1w0UYrhCP3DyQnmiPURiuE49vAcPxGGx8F0kYrhOPbk9XYCxLf/zTFi1y00dLheDnQFSlJ/Mnpb+zQRouGI6rGy2PN3A/gSR9S10aLhuP/T1Nz3xKW+EJSbbRoOF77zSV+vnDii8K00XLheKMwxuWkwSF1bbRQOOKu5O3/0LvdrrVRIG20UDh++AbqxWLR2iiQNtpKOMJms2lnSF0bbSsc6a+wPWQUSBttKxwh8UD9wCF1bbS5cOR+oMIho0DaaHPhSD9QH/1RLNpoi+FI/7zIEUPq2mij4Ug/UB8xpK6NthuOkPg0bsQokDbadDhyD9TDoFEgbbTpcKQfqA8aUtdGWw9H3IVWGVLXRjsIR/qB+jtHgbTRPsIRRSHxQP35fe+r1Eb7CEf6gfp7htS10W7CMZvNci8ePxxS10aHuTjYIXPhcVt7keqN5qGNoo0ynDaKNspw2ijaKNoo2ijaKPUs/vh1+flk0Fd8i3UDAAAAAAAAAAAAAAAAAAAAAAAAAACgSf8BWYF4QcB3MvsAAAAASUVORK5CYII=">
 <title>KBH/LIVE · Koncerter i København</title>
 <meta name="description" content="KBH/LIVE: alle koncerter i København de næste tre måneder, med dato, spillested, genre og billetpris.">
 <meta property="og:title" content="KBH/LIVE">
@@ -8354,6 +8357,29 @@ let D=[
 "img": "https://ab-b.dk/wp-content/uploads/2026/11/Kopia-av-BoyWithApple-FLekenstam-2025-6-scaled.jpg"
 },
 {
+"artist": "David Miilmann Group",
+"venue": "Kulturhuset Islands Brygge",
+"date": "2027-02-05",
+"time": "20:00",
+"price_min": 135,
+"price_max": 135,
+"price_text": "135 kr.",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/david-miilmann-group",
+"id": "db777b6d8d",
+"q": "David Miilmann Group",
+"listeners": 14,
+"fans": 14,
+"pic": null,
+"deal": false,
+"spotify_id": null,
+"deezer_id": 139925532,
+"area": "Amager",
+"seen": "2026-12-01",
+"img": null
+},
+{
 "artist": "Metro-Line: Prompte + David Atlander + 4Gramz",
 "venue": "Stengade",
 "date": "2027-02-05",
@@ -10765,6 +10791,29 @@ let D=[
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
+"seen": "2026-12-01",
+"img": null
+},
+{
+"artist": "Vinterjazz: El Perito Cuatro feat. La Kati",
+"venue": "BRØK",
+"date": "2027-02-13",
+"time": "20:00",
+"price_min": 150,
+"price_max": 150,
+"price_text": "150 kr.",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/vinterjazz-el-perito-cuatro-feat-la-kati",
+"id": "aa1e365163",
+"q": "Vinterjazz: El Perito Cuatro feat. La Kati",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": true,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Brønshøj",
 "seen": "2026-12-01",
 "img": null
 },
@@ -19693,7 +19742,7 @@ let D=[
 "img": null
 }
 ];
-const SNAP="23. december 2026 kl. 15:35";
+const SNAP="23. december 2026 kl. 16:13";
 const START="2026-12-23",END="2027-03-24";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
