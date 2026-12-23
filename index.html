@@ -339,6 +339,14 @@ body.cpo{overflow:hidden}
 @media(hover:hover){.cpa .tix:hover{background:var(--text-2)}}
 .cpa .fav[aria-pressed=true]{background:var(--inv);color:var(--on-inv)}
 .cpage .ds{margin-top:18px}
+/* Udsolgt: vejene til en billet */
+.cpf{margin:18px 0 0;padding:18px;border:1px solid var(--rule)}
+.cpf h3{margin:0 0 14px;font-size:18px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.cpf p{margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--text-2)}
+.cpfl{display:flex;flex-wrap:wrap;gap:8px}
+.cpf .btn{flex:1 1 200px;justify-content:center;min-height:52px;padding:0 16px;border:1px solid var(--rule);white-space:normal;text-align:center}
+.cpf .btn:first-child{background:var(--inv);color:var(--on-inv);font-weight:700}
+@media(hover:hover){.cpf .btn:first-child:hover{background:var(--text-2)}}
 .cpl{margin-top:24px}
 .cpl iframe{display:block;width:100%;height:352px;border:0;background:transparent}
 .cpl iframe.dz{height:300px}
@@ -551,7 +559,9 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
 @media(hover:hover){.allb:hover small{color:var(--on-inv)}}
 .allb:focus-visible{outline-offset:-3px}
 /* I sektionen God pris siger mærket ikke noget nyt */
-.sec[aria-labelledby=h-deals] .bd.deal{display:none}
+.sec[aria-labelledby=h-deals] .bd.deal,.sec[aria-labelledby=h-sold] .bd.out{display:none}
+/* Her er pointen, at der stadig er en vej: navnene streges ikke ud */
+:is(.sec[aria-labelledby=h-sold],#list.sold) .out :is(.an,h3){text-decoration:none;color:var(--text)}
 /* Footer */
 /* Plads under teksten, så den faste Til toppen-knap (48px + 16px luft) aldrig dækker stregen eller teksten */
 .foot{border-top:1px solid var(--rule);padding-block:16px calc(96px + env(safe-area-inset-bottom));font:500 12.5px/1.5 var(--sans);color:var(--text-3)}
@@ -669,6 +679,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
        <div class="days" id="days"></div>
        <div class="pls" id="fm"></div>
       </div></div>
+     <div class="fs" role="group" aria-labelledby="fh-s"><h3 id="fh-s">Billetter</h3><div class="pls" id="fs"></div></div>
      <div class="fs" role="group" aria-labelledby="fh-h"><h3 id="fh-h">Skjul</h3>
       <div class="chks" id="fh"><label class="chk"><input type="checkbox" data-hide="hideSold">Udsolgte</label><label class="chk"><input type="checkbox" data-hide="noKids">Børnekoncerter</label><label class="chk"><input type="checkbox" data-hide="noChurch">Koncerter i kirker</label><label class="chk"><input type="checkbox" data-hide="noOther">Uden genre</label></div></div>
     </div>
@@ -754,6 +765,7 @@ function matches(e, state, today, favs) {
   if (s.maxPrice === '0' && !(e.price_min === 0 && !e.price_max)) return false;
   if (s.maxPrice && s.maxPrice !== '0' && !(e.price_min != null && e.price_min <= +s.maxPrice)) return false;
   if (s.hideSold && e.sold_out) return false;
+  if (s.onlySold && !e.sold_out) return false;
   if (tasteHides(e, s)) return false;
   if (s.day && e.date !== s.day) return false;
   if (s.time === 'tonight' && e.date !== today) return false;
@@ -790,6 +802,20 @@ function parseFavHash(hash, knownIds) {
 
 function favHash(ids) { return '#fav=' + [...ids].sort().join(','); }
 
+// Udsolgt: vejene til en billet, bedste først. TicketSwap og Ticketmaster er søgelinks; vi ved ikke, om der er billetter.
+// Ticketmaster kun hos steder, der sælger dér. Viagogo, StubHub o.l. er bevidst ikke med (overpris og usikre handler).
+const LG_TM_HOSTS = ['ticketmaster.dk', 'royalarena.dk', 'ab-b.dk'];
+function ticketLinks(e) {
+  if (!e.sold_out) return [];
+  const q = encodeURIComponent(e.q || e.artist);
+  const m = /^https?:\/\/(?:www\.)?([^/?#:]+)/i.exec(e.url || ''), host = m ? m[1].toLowerCase() : '';
+  const atTm = host === 'ticketmaster.dk';
+  const out = [{ k: 'ticketswap', label: 'Søg på TicketSwap', url: 'https://www.ticketswap.dk/search?query=' + q }];
+  if (LG_TM_HOSTS.includes(host)) out.push({ k: 'ticketmaster', label: atTm ? 'Se på Ticketmaster' : 'Søg på Ticketmaster', url: atTm ? e.url : 'https://www.ticketmaster.dk/search?q=' + q });
+  if (m && !atTm) out.push({ k: 'sted', label: e.waitlist ? 'Venteliste hos ' + lgBase(e) : 'Se hos spillestedet', url: e.url });
+  return out;
+}
+
 function spotifyUrl(q) { return 'https://open.spotify.com/search/' + encodeURIComponent(q); }
 
 // Spotify-artist-id er 22 tegn base62; alt andet giver ingen iframe.
@@ -823,7 +849,7 @@ function facetCounts(events, state, key, get, today, favs) {
 // Antal aktive filtre i filterpanelet. Fanerne (I aften, Weekend, Nyt ...), søgning og sortering tæller ikke.
 function filterCount(s) {
   return (s.genres || []).length + (s.areas || []).length + (s.venues || []).length +
-    [s.month, s.day, s.time === 'week', s.deals, s.maxPrice, s.hideSold, s.noKids, s.noChurch, s.noOther].filter(Boolean).length;
+    [s.month, s.day, s.time === 'week', s.deals, s.maxPrice, s.hideSold, s.onlySold, s.noKids, s.noChurch, s.noOther].filter(Boolean).length;
 }
 
 // Gemte filtre ("Husk mine valg"). Ugyldigt indhold giver null; ukendte felter ignoreres.
@@ -1121,9 +1147,12 @@ function pickSections(events, today, taste, newIdSet, now) {
   const wk = vis.filter((e) => e.date > today && e.date <= wEnd);
   const dl = vis.filter((e) => e.deal);
   const fr = newIdSet && newIdSet.size ? vis.filter((e) => newIdSet.has(e.id)) : [];
+  // Udsolgt: kun kunstnere uden en eneste ledig dato; ellers er en anden dato den nemme vej
+  const so = vis.filter((e) => e.sold_out);
+  const gone = (e) => (e.date > today || notStarted(e)) && demand.get(groupRepeats([e])[0].key).every((x) => x.sold_out);
   const tonight = pick(tn, 3, 0, (e) => notStarted(e) && !e.sold_out);
   return {
-    tonight, week: pick(wk, 9, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null,
+    tonight, week: pick(wk, 9, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null, sold: pick(so, 5, 0, gone),
     all: { total: vis.length }, hidden: events.filter((e) => e.date >= today).length - vis.length,
   };
 }
@@ -1151,7 +1180,7 @@ function similar(events, e, today, max) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, facetCounts, filterCount, parsePrefs, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, priceNote, posterLines, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, firstOpen, pickSections, similar };
+if (typeof module !== 'undefined') module.exports = { ticketLinks, upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, facetCounts, filterCount, parsePrefs, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, priceNote, posterLines, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, firstOpen, pickSections, similar };
 
 {
 let D=[
@@ -1521,7 +1550,8 @@ let D=[
 "deezer_id": 158528882,
 "area": "Refshaleøen",
 "seen": "2026-12-01",
-"img": "https://poolen.dk/wp-content/uploads/Kind-mod-Kind.jpg"
+"img": "https://poolen.dk/wp-content/uploads/Kind-mod-Kind.jpg",
+"waitlist": true
 },
 {
 "artist": "Magtens Korridorer",
@@ -1590,7 +1620,8 @@ let D=[
 "deezer_id": 167558,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_SortSol_2026-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SortSol_2026-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "DEPECHE MODE TRIBUTE",
@@ -1843,7 +1874,8 @@ let D=[
 "deezer_id": 1571847,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://pumpehuset.dk/wp-content/uploads/Christian-Broens.jpg"
+"img": "https://pumpehuset.dk/wp-content/uploads/Christian-Broens.jpg",
+"waitlist": true
 },
 {
 "artist": "Outlandish",
@@ -2050,7 +2082,8 @@ let D=[
 "deezer_id": 185923,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_MagtensKorridorer_2026-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_MagtensKorridorer_2026-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Drop Inn Jazz Jam – The NYE Session",
@@ -2579,7 +2612,8 @@ let D=[
 "deezer_id": 997,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -2648,7 +2682,8 @@ let D=[
 "deezer_id": 997,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "MOJO BLUES JAM w/Simon & Co.",
@@ -2740,7 +2775,8 @@ let D=[
 "deezer_id": 997,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "RUST In Peace: Sweet Sessions",
@@ -2786,7 +2822,8 @@ let D=[
 "deezer_id": 6310248,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_SYL_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SYL_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "the BOWIE tribute",
@@ -2878,7 +2915,8 @@ let D=[
 "deezer_id": 8645926,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_Wesmo_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Wesmo_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Out Of Season",
@@ -2924,7 +2962,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Nytårskoncert",
@@ -2970,7 +3009,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "SNOWFOX - FOXTAIL PREPARTY",
@@ -3223,7 +3263,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -3269,7 +3310,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/u5yiebd2/event_32603.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Music House Brønshøj: Trio From Hell (+nytårsbord)",
@@ -3430,7 +3472,8 @@ let D=[
 "deezer_id": 4529,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/3vrpicor/event_33772.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/3vrpicor/event_33772.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "David Bowie 80 – En Hyldestkoncert",
@@ -3499,7 +3542,8 @@ let D=[
 "deezer_id": 4529,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/3vrpicor/event_33772.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/3vrpicor/event_33772.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "SLIM TUESDAY - Copenhagen Slim and Heidi Lindahl",
@@ -3591,7 +3635,8 @@ let D=[
 "deezer_id": 4529,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/3vrpicor/event_33772.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/3vrpicor/event_33772.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Kasper Sundby Trio",
@@ -4258,7 +4303,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Slagger Lund (support: ROXY JULES)",
@@ -4511,7 +4557,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/hpzbqdu2/event_35548.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/hpzbqdu2/event_35548.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Bryan Bielanski",
@@ -4580,7 +4627,8 @@ let D=[
 "deezer_id": 997,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Live Nights",
@@ -4626,7 +4674,8 @@ let D=[
 "deezer_id": 997,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Inge Andersen Trio",
@@ -5224,7 +5273,8 @@ let D=[
 "deezer_id": 1563138,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://dynamicmedia.livenationinternational.com/u/l/a/4f4e252e-2ec0-4ea9-915a-f4d30cd53ede.png"
+"img": "https://dynamicmedia.livenationinternational.com/u/l/a/4f4e252e-2ec0-4ea9-915a-f4d30cd53ede.png",
+"waitlist": true
 },
 {
 "artist": "RUST In Peace: PITCHBLACK (support: At The Beach)",
@@ -5569,7 +5619,8 @@ let D=[
 "deezer_id": 1563138,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://dynamicmedia.livenationinternational.com/u/l/a/4f4e252e-2ec0-4ea9-915a-f4d30cd53ede.png"
+"img": "https://dynamicmedia.livenationinternational.com/u/l/a/4f4e252e-2ec0-4ea9-915a-f4d30cd53ede.png",
+"waitlist": true
 },
 {
 "artist": "Marstein",
@@ -5592,7 +5643,8 @@ let D=[
 "deezer_id": 183268547,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_Marstein_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Marstein_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Stygg",
@@ -6075,7 +6127,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "MOJO MØDER KLUBB - bigbandmusik med kant, energi og nærvær",
@@ -6282,7 +6335,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "VEX+ NEW MONEY + supp. Slyngel",
@@ -6328,7 +6382,8 @@ let D=[
 "deezer_id": 306607671,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://ab-b.dk/wp-content/uploads/2026/08/Adela_AmagerBio2027_web.jpg"
+"img": "https://ab-b.dk/wp-content/uploads/2026/08/Adela_AmagerBio2027_web.jpg",
+"waitlist": true
 },
 {
 "artist": "FLAIR – EP RELEASE (support: Altid.Marcus)",
@@ -6535,7 +6590,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Electro Werkz",
@@ -6857,7 +6913,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/j5jgbg2b/event_31106.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "DR Big Band & Joyce Moreno - Jobim for evigt",
@@ -6949,7 +7006,8 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_WhenCopenhellFreezesOver_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_WhenCopenhellFreezesOver_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Part Time Records præsenterer: Pleaser / Bubbling Well / Pelts",
@@ -7294,7 +7352,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Pumpegris (NO)",
@@ -7340,7 +7399,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Jamsession – Claus Waidtløw, Daniel Franck & Jacob Lindberg",
@@ -7685,7 +7745,8 @@ let D=[
 "deezer_id": 1714,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": "https://alicecph.com/content/uploads/2026/10/Scientist-press.jpeg"
+"img": "https://alicecph.com/content/uploads/2026/10/Scientist-press.jpeg",
+"waitlist": true
 },
 {
 "artist": "TWO DOOR CINEMA CLUB",
@@ -8355,29 +8416,6 @@ let D=[
 "img": "https://ab-b.dk/wp-content/uploads/2026/11/Kopia-av-BoyWithApple-FLekenstam-2025-6-scaled.jpg"
 },
 {
-"artist": "David Miilmann Group",
-"venue": "Kulturhuset Islands Brygge",
-"date": "2027-02-05",
-"time": "20:00",
-"price_min": 135,
-"price_max": 135,
-"price_text": "135 kr.",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/david-miilmann-group",
-"id": "db777b6d8d",
-"q": "David Miilmann Group",
-"listeners": 14,
-"fans": 14,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": 139925532,
-"area": "Amager",
-"seen": "2026-12-01",
-"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252819%2529.png.avif?itok=BQMxOeXz"
-},
-{
 "artist": "Metro-Line: Prompte + David Atlander + 4Gramz",
 "venue": "Stengade",
 "date": "2027-02-05",
@@ -8513,7 +8551,8 @@ let D=[
 "deezer_id": 130746632,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_EeeGee_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_EeeGee_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Madra Salach",
@@ -8536,7 +8575,8 @@ let D=[
 "deezer_id": 294001461,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_MadraSalach_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_MadraSalach_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "PRIMITIVE RING",
@@ -8881,7 +8921,8 @@ let D=[
 "deezer_id": 130746632,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_EeeGee_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_EeeGee_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Carlina de Place",
@@ -9295,7 +9336,8 @@ let D=[
 "deezer_id": 997,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ejnnrycr/event_32745.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Dirty Honey",
@@ -9847,7 +9889,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/1vedepwj/event_32953.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/1vedepwj/event_32953.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Duo Ruut (EE)",
@@ -10008,7 +10051,8 @@ let D=[
 "deezer_id": 1834,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": "https://falkonersalen.dk/wp-content/uploads/2026/11/1920x1080-1-1.png"
+"img": "https://falkonersalen.dk/wp-content/uploads/2026/11/1920x1080-1-1.png",
+"waitlist": true
 },
 {
 "artist": "Hilal Kaya (DK/TR)",
@@ -10793,29 +10837,6 @@ let D=[
 "img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/EFIA%2520WEB.jpg.avif?itok=5iRpcwZA"
 },
 {
-"artist": "Vinterjazz: El Perito Cuatro feat. La Kati",
-"venue": "BRØK",
-"date": "2027-02-13",
-"time": "20:00",
-"price_min": 150,
-"price_max": 150,
-"price_text": "150 kr.",
-"genre": "jazz",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/vinterjazz-el-perito-cuatro-feat-la-kati",
-"id": "aa1e365163",
-"q": "Vinterjazz: El Perito Cuatro feat. La Kati",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Brønshøj",
-"seen": "2026-12-01",
-"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/hjemmesiden-25_0.png.avif?itok=EdMj9JVv"
-},
-{
 "artist": "Warhaus",
 "venue": "Amager Bio",
 "date": "2027-02-13",
@@ -11112,7 +11133,8 @@ let D=[
 "deezer_id": 75706492,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://pumpehuset.dk/wp-content/uploads/Slomosa.jpg"
+"img": "https://pumpehuset.dk/wp-content/uploads/Slomosa.jpg",
+"waitlist": true
 },
 {
 "artist": "feeo UK + Yngel DK",
@@ -11526,7 +11548,8 @@ let D=[
 "deezer_id": 6111,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/zkfhjex3/event_33733.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/zkfhjex3/event_33733.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Casper Hejlesen",
@@ -12032,7 +12055,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Madison McFerrin (US)",
@@ -12147,7 +12171,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/mlvhryl5/event_30642.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Snuggle",
@@ -12538,7 +12563,8 @@ let D=[
 "deezer_id": 311434351,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://ab-b.dk/wp-content/uploads/2026/05/Amble-2026-Press-Shot-web.jpg"
+"img": "https://ab-b.dk/wp-content/uploads/2026/05/Amble-2026-Press-Shot-web.jpg",
+"waitlist": true
 },
 {
 "artist": "RUST In Peace: Foo Fighters Tribute DK",
@@ -13619,7 +13645,8 @@ let D=[
 "deezer_id": 83723872,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Himmelsk lys",
@@ -13642,7 +13669,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Jeff Ballard / Jesper Bodilsen / Niclas Knudsen - Transatlantic Power Trio",
@@ -13688,7 +13716,8 @@ let D=[
 "deezer_id": 327374,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_Keisha_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Keisha_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Michael Learns To Rock – MLTR | DK 2027",
@@ -13803,7 +13832,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "INTET GLEMT INTET TILGIVET, 20 ÅR! DAG 1!: DØDNAVN + SVART LÄDER + DUCK SOUP + GUDDOMMELIG GALSKAB + SORT P-SKILT + RASKE PENGE + PIRAT RADIO DJ CREW + DEUTSCHE CLUB + RIBE UNDERGROUND / DJ HARDCORE BAJER + GULDMINEN",
@@ -13964,7 +13994,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/1fpff3u1/event_32743.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/1fpff3u1/event_32743.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "HUGORM",
@@ -13987,7 +14018,8 @@ let D=[
 "deezer_id": 83723872,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Himmelsk lys",
@@ -14010,7 +14042,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "I Think You're Awesome",
@@ -14217,7 +14250,8 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": "https://alicecph.com/content/uploads/2026/09/THR-ANYANKOFO-press-1-by-SebastianVistisen-scaled.jpg"
+"img": "https://alicecph.com/content/uploads/2026/09/THR-ANYANKOFO-press-1-by-SebastianVistisen-scaled.jpg",
+"waitlist": true
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -14332,7 +14366,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "INTET GLEMT INTET TILGIVET, 20 ÅR! DAG 2!: ASSASSINATORS + THE CHAINS + DE HØJE HÆLE + DREAM WARRIORS + KRIGSSKRÆMT + KRIME + SKATOL + VIDRO + ZYFILIS + DJ NIGHT GAUNT + DJ GORILLAFAR",
@@ -14470,7 +14505,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/1fpff3u1/event_32743.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/1fpff3u1/event_32743.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "DUSCH",
@@ -14539,7 +14575,8 @@ let D=[
 "deezer_id": 83723872,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_kalender_HUGORM_2026-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Himmelsk lys",
@@ -14562,7 +14599,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ek3oclxr/event_32686.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Jan Lundgren & Arild Andersen - Spring",
@@ -14769,7 +14807,8 @@ let D=[
 "deezer_id": 4784352,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": "https://alicecph.com/content/uploads/2026/04/01-DNGDNGDNG-Photo-by-Alejandro-Loayza-Grisi-_-Masks-by-Twee-Muizen-scaled.jpg"
+"img": "https://alicecph.com/content/uploads/2026/04/01-DNGDNGDNG-Photo-by-Alejandro-Loayza-Grisi-_-Masks-by-Twee-Muizen-scaled.jpg",
+"waitlist": true
 },
 {
 "artist": "Vinterjazz 27. Alaska Blonde – Release Koncert",
@@ -15068,7 +15107,8 @@ let D=[
 "deezer_id": 9208946,
 "area": "Amager",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/jz0pczij/event_33836.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/jz0pczij/event_33836.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Party Cannon + Internal Bleeding",
@@ -15252,7 +15292,8 @@ let D=[
 "deezer_id": 12635619,
 "area": "Vesterbro",
 "seen": "",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_ThisIsLorelei_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_ThisIsLorelei_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -15344,7 +15385,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg",
+"waitlist": true
 },
 {
 "artist": "Bicep",
@@ -15413,7 +15455,8 @@ let D=[
 "deezer_id": 11166040,
 "area": "Amager",
 "seen": "",
-"img": "https://ab-b.dk/wp-content/uploads/2026/11/Cooper-Alan-2026-Approved-Photo-Credit_-Curt-Simshauser-scaled.jpeg"
+"img": "https://ab-b.dk/wp-content/uploads/2026/11/Cooper-Alan-2026-Approved-Photo-Credit_-Curt-Simshauser-scaled.jpeg",
+"waitlist": true
 },
 {
 "artist": "De Største Sange med Dirch Passer – Fortolket af Peter Mygind & Cecilie Stenspil",
@@ -15597,7 +15640,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg",
+"waitlist": true
 },
 {
 "artist": "B-Joe's Blues Joint",
@@ -15873,7 +15917,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg",
+"waitlist": true
 },
 {
 "artist": "Slush Eyes",
@@ -15896,7 +15941,8 @@ let D=[
 "deezer_id": 339615871,
 "area": "Vesterbro",
 "seen": "",
-"img": "https://payload.vega.dk/media/VEGA_Kalender_SlushEyes_2027-1200x630.jpg"
+"img": "https://payload.vega.dk/media/VEGA_Kalender_SlushEyes_2027-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -15919,7 +15965,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg",
+"waitlist": true
 },
 {
 "artist": "Vesterbro Rock Fest 2027",
@@ -15988,7 +16035,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg",
+"waitlist": true
 },
 {
 "artist": "Bob Rockwell Quintet - Sonny Rollins Night",
@@ -16287,7 +16335,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/Mona-Moroni.jpg",
+"waitlist": true
 },
 {
 "artist": "Vesterbro Rock Fest 2027",
@@ -16356,7 +16405,8 @@ let D=[
 "deezer_id": 10623717,
 "area": "Amager",
 "seen": "",
-"img": "https://dynamicmedia.livenationinternational.com/y/c/i/3b088466-e800-4fa0-8c56-a23dd8eb0a87.jpg"
+"img": "https://dynamicmedia.livenationinternational.com/y/c/i/3b088466-e800-4fa0-8c56-a23dd8eb0a87.jpg",
+"waitlist": true
 },
 {
 "artist": "Haiden Henderson",
@@ -16517,7 +16567,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/xxoh1nkl/event_32694.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/xxoh1nkl/event_32694.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -16540,7 +16591,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg",
+"waitlist": true
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -16563,7 +16615,8 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg"
+"img": "https://copenhagenphil.dk/wp-content/uploads/2026/06/The-Savage-Rose-webbillede.jpg",
+"waitlist": true
 },
 {
 "artist": "Hazlett",
@@ -16655,7 +16708,8 @@ let D=[
 "deezer_id": 64927672,
 "area": "Amager",
 "seen": "",
-"img": "https://dynamicmedia.livenationinternational.com/h/j/m/2440d96f-20d0-4638-b7f5-f2a316b7fcbd.jpg"
+"img": "https://dynamicmedia.livenationinternational.com/h/j/m/2440d96f-20d0-4638-b7f5-f2a316b7fcbd.jpg",
+"waitlist": true
 },
 {
 "artist": "Jamsession – Jan Harbeck, Morten Ankarfeldt & Janus Templeton",
@@ -16839,7 +16893,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "New Orleans Jam Session",
@@ -16931,7 +16986,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
@@ -17460,7 +17516,8 @@ let D=[
 "deezer_id": 118628202,
 "area": "Vesterbro",
 "seen": "",
-"img": "https://payload.vega.dk/media/GetdownServices_Hjemmeside_Kalender_2026-1200x630.jpg"
+"img": "https://payload.vega.dk/media/GetdownServices_Hjemmeside_Kalender_2026-1200x630.jpg",
+"waitlist": true
 },
 {
 "artist": "Mad Caddies (US)",
@@ -17713,7 +17770,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Isak Danielson",
@@ -17989,7 +18047,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Kærligheden med Muff & Hammer – og hvordan vi har sunget den gennem tiden",
@@ -18127,7 +18186,8 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/x0rknl00/event_32757.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester",
@@ -18311,7 +18371,8 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/ar4hovp1/event_33873.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "ILUKA (AU) (support: PEGGY (US))",
@@ -19070,7 +19131,8 @@ let D=[
 "deezer_id": 4617291,
 "area": "Amager",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/vcalqszf/event_35360.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/vcalqszf/event_35360.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "RUST In Peace: AC/DC Powerjam",
@@ -19369,7 +19431,8 @@ let D=[
 "deezer_id": 4617291,
 "area": "Amager",
 "seen": "",
-"img": "https://www.drkoncerthuset.dk/media/vcalqszf/event_35360.jpg?mode=crop&width=1200&height=630&quality=80"
+"img": "https://www.drkoncerthuset.dk/media/vcalqszf/event_35360.jpg?mode=crop&width=1200&height=630&quality=80",
+"waitlist": true
 },
 {
 "artist": "Palaye Royale",
@@ -19717,7 +19780,7 @@ let D=[
 "img": "https://www.lafontaine.dk/wp-content/uploads/2024/09/Fini-1920.jpg"
 }
 ];
-const SNAP="23. december 2026 kl. 21:10";
+const SNAP="23. december 2026 kl. 21:22";
 const START="2026-12-23",END="2027-03-24";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19791,7 +19854,7 @@ $('sum').textContent=cap(longd(TODAY));
 $('stat').hidden=!GC;$('snap').textContent='Opdateret '+SNAP;$('copy').textContent='KBH/LIVE © '+TODAY.slice(0,4);
 
 // Fanen (view) bestemmer, hvad man ser; de øvrige felter er filtre, der snævrer ind i alle faner.
-const st={view:'home',time:'',deals:false,favs:false,ann:false,q:'',genres:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false};
+const st={view:'home',time:'',deals:false,onlySold:false,favs:false,ann:false,q:'',genres:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false};
 const favs=new Set();
 const KNOWN=new Set(D.map(e=>e.id));
 const FKEY='koncert-favs';
@@ -19815,7 +19878,7 @@ let sort='d';
 // Faner
 const VIEWS=[['home','Udvalgte'],['tonight','I dag'],['weekend','Weekend'],['ann','Nyt'],['all','Alle']];
 // Visninger uden egen fane: favoritter (hjertet) og to genveje til "Alle" med et filter sat. De har stadig deres eget link
-const HIDDEN=['favs','week','deals'];
+const HIDDEN=['favs','week','deals','sold'];
 let hv='home'; // den visning, adressen peger på
 const TIMES=['tonight','weekend','week'];
 const viewFlags=v=>({time:TIMES.includes(v)?v:'',ann:v==='ann',favs:v==='favs'});
@@ -19833,8 +19896,8 @@ function syncTabs(){
 // Skift fane. push: læg den i historikken, så Tilbage går til forrige fane i stedet for væk fra siden
 function setView(v,push){
  if(push)tael('fane-'+v);
- if(hv==='deals'&&v!=='deals'||v==='home')st.deals=false;
- st.view=v==='week'||v==='deals'?'all':v;Object.assign(st,viewFlags(v));if(v==='deals')st.deals=true;if(st.time)st.day=st.month='';hv=v;
+ if(hv==='deals'&&v!=='deals'||v==='home')st.deals=false;if(hv==='sold'&&v!=='sold'||v==='home')st.onlySold=false;
+ st.view=['week','deals','sold'].includes(v)?'all':v;Object.assign(st,viewFlags(v));if(v==='deals')st.deals=true;if(v==='sold'){st.onlySold=true;st.hideSold=false}if(st.time)st.day=st.month='';hv=v;
  if(push){if(cpOpen()){cpPushed=false;hideCp(true)}shared=null;const h=v==='home'?location.pathname+location.search:'#v='+v;if(location.hash!==(v==='home'?'':'#v='+v))history.pushState(null,'',h)}
 }
 const viewFromHash=()=>{const m=/^#v=(\w+)$/.exec(location.hash);return m&&(HIDDEN.includes(m[1])||VIEWS.some(x=>x[0]===m[1]))?m[1]:null};
@@ -19868,6 +19931,7 @@ const syncVenues=()=>{[...$('fv').children].forEach((b,i)=>{b.hidden=!vAll&&i>=V
  $('fvm').hidden=venues.length<=VTOP;$('fvm').setAttribute('aria-expanded',vAll);$('fvm').textContent=vAll?'Vis færre':`Vis alle ${venues.length} spillesteder`};
 $('fvm').addEventListener('click',()=>{vAll=!vAll;syncVenues()});
 $('fp').innerHTML=PRICES.map(([v,l])=>pill('maxPrice',v,l)).join('')+pill('deals','1','God pris');
+$('fs').innerHTML=pill('onlySold','1','Kun udsolgte');
 $('ft').innerHTML=pill('time','week','De næste 7 dage');
 const isPhone=()=>matchMedia('(max-width:767px)').matches;
 const slide=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:260;
@@ -19905,14 +19969,14 @@ function filtered(){if(st.view==='home')setView('all',true);savePrefs();draw()}
 panel.addEventListener('click',ev=>{
  const b=ev.target.closest('.pl');if(!b)return;const k=b.dataset.f,v=b.dataset.v;
  if(k==='time'){const on=st.time===v;setView(on?'all':v,true);savePrefs();draw();return}
- if(k==='deals'&&st.deals){clearFilter(k);return}
+ if((k==='deals'||k==='onlySold')&&st[k]){clearFilter(k);return}
  if(Array.isArray(st[k]))st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v];
- else if(typeof st[k]==='boolean')st[k]=!st[k];
+ else if(typeof st[k]==='boolean'){st[k]=!st[k];if(k==='onlySold')st.hideSold=false}
  else st[k]=st[k]===v?'':v;
  if(k==='month'){st.day='';if(st.time)setView('all',true);}
  filtered();if(k==='month')$('fm').querySelector(`[data-v="${v}"]`)?.focus();
 });
-$('fh').addEventListener('change',ev=>{st[ev.target.dataset.hide]=ev.target.checked;savePrefs();draw()});
+$('fh').addEventListener('change',ev=>{st[ev.target.dataset.hide]=ev.target.checked;if(st.hideSold&&st.onlySold){st.onlySold=false;offShortcut()}savePrefs();draw()});
 
 // Husk mine valg: genre, pris og Skjul gemmes i browseren. Dato, spillested og søgning gør ikke.
 const PKEY='kbhlive-filtre',PREFS=['genres','maxPrice','hideSold','noKids','noChurch','noOther'];
@@ -19930,6 +19994,7 @@ function active(){
  for(const g of st.genres)L.push(['genres',g,cap(g)]);
  if(st.maxPrice)L.push(['maxPrice','',PRICES.find(x=>x[0]===st.maxPrice)[1]]);
  if(st.deals)L.push(['deals','','God pris']);
+ if(st.onlySold)L.push(['onlySold','','Kun udsolgte']);
  for(const v of st.venues)L.push(['venues',v,v]);
  if(st.time==='week')L.push(['time','','De næste 7 dage']);
  if(st.day)L.push(['day','',cap(longd(st.day))]);else if(st.month)L.push(['month','',mname(st.month)]);
@@ -19937,7 +20002,7 @@ function active(){
  return L;
 }
 // Fjernes filteret bag en genvej (7 dage, God pris), peger adressen på "Alle" i stedet
-function offShortcut(){if(hv==='week'&&!st.time||hv==='deals'&&!st.deals){hv='all';if(!cpOpen())history.replaceState(null,'','#v=all')}}
+function offShortcut(){if(hv==='week'&&!st.time||hv==='deals'&&!st.deals||hv==='sold'&&!st.onlySold){hv='all';if(!cpOpen())history.replaceState(null,'','#v=all')}}
 function clearFilter(k,v){
  if(Array.isArray(st[k]))st[k]=st[k].filter(x=>x!==v);else st[k]=typeof st[k]==='boolean'?false:'';
  if(k==='day')st.month='';
@@ -19948,13 +20013,13 @@ $('act').addEventListener('click',ev=>{
  if(b.dataset.clr!=null)clearFilters();else clearFilter(b.dataset.f,b.dataset.v);
  const L=$('act').children;(L[Math.min(i,L.length-1)]||mb).focus({preventScroll:true});
 });
-const NOF=()=>({deals:false,genres:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false});
+const NOF=()=>({deals:false,onlySold:false,genres:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false});
 function clearFilters(){Object.assign(st,NOF());if(st.time==='week')st.time='';calM=0;offShortcut();savePrefs();draw()}
 $('rs').addEventListener('click',clearFilters);
 function syncFilters(total){
  const cnt={genres:facetCounts(D,st,'genres',e=>e.genre,TODAY,view()).by,venues:facetCounts(D,st,'venues',vb,TODAY,view()).by};
  for(const b of panel.querySelectorAll('.pl')){
-  const k=b.dataset.f,v=b.dataset.v,on=Array.isArray(st[k])?st[k].includes(v):k==='month'?!st.day&&st.month===v:k==='deals'?st.deals:st[k]===v;
+  const k=b.dataset.f,v=b.dataset.v,on=Array.isArray(st[k])?st[k].includes(v):k==='month'?!st.day&&st.month===v:k==='deals'||k==='onlySold'?st[k]:st[k]===v;
   b.setAttribute('aria-pressed',on);
   if(cnt[k]){const n=cnt[k][v]||0;b.querySelector('small').textContent=n;b.disabled=!n&&!on}
  }
@@ -20024,7 +20089,8 @@ function acts(e){
  return `<div class="x"><button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit: ${n}">${HEART}</button>`+
   // Uden afspiller: pladsen holdes tom i listen, så knapperne flugter fra række til række
   (canPlay(e)?`<button class="btn" type="button" data-lyt="${esc(e.id)}" aria-controls="lp" aria-label="Lyt til ${n}">${PLAY}<span class="lt">Lyt</span></button>`:`<span class="btn nl" data-lyt="" aria-hidden="true">${PLAY}<span class="lt">Lyt</span></span>`)+
-  (/^https?:\/\//i.test(e.url||'')?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Billetter til ${n}">Billetter${ARR}</a>`:'')+
+  // Udsolgt: koncertsiden samler vejene til en billet (gensalg, venteliste)
+  (e.sold_out?`<button class="btn tix" type="button" data-open="${esc(e.id)}" aria-haspopup="dialog" aria-label="Find billet til ${n}">Find billet</button>`:/^https?:\/\//i.test(e.url||'')?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Billetter til ${n}">Billetter${ARR}</a>`:'')+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></div>`;
 }
 const badges=e=>(NEW.has(e.id)?'<span class="bd new" title="Ny siden dit sidste besøg">Ny</span>':'')+(e.deal?'<span class="bd deal">God pris</span>':'')+(e.sold_out&&e.price_min!=null?'<span class="bd out">Udsolgt</span>':'');
@@ -20113,11 +20179,12 @@ function drawHome(P,S){
  if(near.length&&!filterCount(st))h+=sec('favs','Dine koncerter','De næste to uger',asTiles()?tiles(near.map(e=>({events:[e]})),best):`<ol class="ev">${near.map(e=>row(e)).join('')}</ol>`,mine.length,'favoritter');
  if(week.length)h+=sec('week','Denne uge','',rows(byWhen(week)),S.week.total,'koncerter de næste 7 dage');
  if(S.deals.items.length)h+=sec('deals','God pris','Kendte navne til lav pris og billige aftener',rows(byWhen(asTiles()?S.deals.items.slice(0,4):S.deals.items)),S.deals.total,'koncerter til god pris');
+ if(S.sold.items.length)h+=sec('sold','Udsolgt? Prøv gensalg','Populære koncerter, hvor du måske stadig kan finde en billet',rows(byWhen(asTiles()?S.sold.items.slice(0,4):S.sold.items)),S.sold.total,'udsolgte koncerter');
  if(!h&&!P.length){$('list').innerHTML=emptyHtml();return}
  h+=allLink(S.all.total);
  $('list').innerHTML=h;
  // Skiftet mellem liste og billeder står ved den første liste, det gælder for
- const hd=$('list').querySelector('[aria-labelledby=h-favs] .sech,[aria-labelledby=h-week] .sech,[aria-labelledby=h-deals] .sech');if(hd)hd.append($('lay'));else $('lay').hidden=true;
+ const hd=$('list').querySelector('[aria-labelledby=h-favs] .sech,[aria-labelledby=h-week] .sech,[aria-labelledby=h-deals] .sech,[aria-labelledby=h-sold] .sech');if(hd)hd.append($('lay'));else $('lay').hidden=true;
 }
 // Kolonneoverskrift og dagsoverskrift med stort dagstal
 const colh=t=>`<div class="colh" aria-hidden="true"><span>${t}</span><span>Kunstner</span><span>Spillested</span><span>Genre</span><span>Pris</span></div>`;
@@ -20141,6 +20208,7 @@ function drawList(){
  const P=D.filter(e=>matches(e,F,TODAY,favs));
  const S=pickSections(P,TODAY,{genres:st.genres,noKids:false,noChurch:false,noOther:false},null,cphClock(new Date()));
  let r=D.filter(e=>matches(e,st,TODAY,view()));
+ $('list').classList.toggle('sold',st.onlySold);
  syncTabs();syncFilters(r.length);syncSort(!isHome()&&r.length>1);syncLay(isHome()?P.length>0:r.length>0);
  if(isHome()){drawHome(P,S);return}
  if(sort==='p')r=[...r].sort((a,b)=>(a.price_min??1e9)-(b.price_min??1e9)||a.date.localeCompare(b.date));
@@ -20211,7 +20279,7 @@ function toggleFav(id,b){
  else{syncTabs();shareUi()}
  for(const x of document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`))x.setAttribute('aria-pressed',favs.has(id));
 }
-document.addEventListener('click',ev=>{if(ev.target.closest?.('a.tix'))tael('billetter')},true);
+document.addEventListener('click',ev=>{if(ev.target.closest?.('a.tix'))tael('billetter');const r=ev.target.closest?.('a[data-rs]');if(r)tael('udsolgt-'+r.dataset.rs)},true);
 // "Se alle" på forsiden: åbn den fulde liste med det tilsvarende filter
 function seeAll(k){
  if(k==='tomorrow'){setView('all',true);st.day=iso(add(pd(TODAY),1))}else setView(k,true);
@@ -20219,6 +20287,7 @@ function seeAll(k){
  const c0=$('count');c0.tabIndex=-1;(k==='tomorrow'?c0:curTab()).focus({preventScroll:true});
 }
 
+$('lpa').addEventListener('click',ev=>{if(ev.target.closest('[data-find]')&&lpId)openCp(lpId,liOf(lpId))});
 // Lyt-panel: iframen oprettes først ved klik, så siden ikke kontakter Spotify før
 const BYID=new Map(D.map(e=>[e.id,e]));
 const lp=$('lp'),lpb=$('lpb');
@@ -20243,7 +20312,7 @@ function openLp(e){
   // Ingen afspiller: siden bliver, hvor den er; Spotify-søgningen er kun et lille sekundært link (ny fane)
   else lpb.innerHTML=`<div class="lpf">Ingen afspiller fundet for denne kunstner<a class="lps" href="${esc(spotifyUrl(e.q||e.artist))}" target="_blank" rel="noopener">Søg på Spotify<span class="sr"> (åbner i ny fane)</span></a></div>`;
   lpSrc=src;
-  $('lpa').innerHTML=tixOk?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Billetter til ${esc(e.artist)}">Billetter</a>`:'';
+  $('lpa').innerHTML=e.sold_out?`<button class="btn tix" type="button" data-find aria-haspopup="dialog" aria-label="Find billet til ${esc(e.artist)}">Find billet</button>`:tixOk?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Billetter til ${esc(e.artist)}">Billetter</a>`:'';
   $('lpl').textContent=swap?'Skiftet til '+e.artist:'';
  }
  lp.hidden=false;lp.style.transform='';
@@ -20326,7 +20395,7 @@ function openKm(b,last){
  const e=BYID.get(b.dataset.more);if(!e)return;
  kmBtn=b;km.dataset.id=e.id;$('kml').textContent='Valg for '+e.artist;
  // Fra en række på smal skærm: Lyt og Billetter ligger her i stedet for i rækken
- km.classList.toggle('fromrow',!!b.closest('.r'));km.classList.toggle('fromtile',!!b.closest('.tile'));km.querySelector('[data-act=tix]').hidden=!/^https?:\/\//i.test(e.url||'');
+ km.classList.toggle('fromrow',!!b.closest('.r'));km.classList.toggle('fromtile',!!b.closest('.tile'));const kt=km.querySelector('[data-act=tix]');kt.hidden=!e.sold_out&&!/^https?:\/\//i.test(e.url||'');kt.lastChild.textContent=e.sold_out?'Find billet':'Billetter';
  km.querySelector('[data-act=lyt]').hidden=!canPlay(e);km.querySelector('[data-act=spot]').hidden=canPlay(e);
  km.hidden=false;placeKm();km.offsetHeight;km.classList.add('open');
  b.setAttribute('aria-expanded','true');
@@ -20355,6 +20424,7 @@ km.addEventListener('click',ev=>{
  const act=a.dataset.act;
  if(act==='lyt')listen(e,liOf(e.id));
  else if(act==='spot')window.open(spotifyUrl(e.q||e.artist),'_blank','noopener');
+ else if(act==='tix'&&e.sold_out)openCp(e.id,liOf(e.id));
  else if(act==='tix'){tael('billetter');window.open(e.url,'_blank','noopener');}
  else if(act==='cal')addToCal(e);
  else if(act==='share')shareK(e);
@@ -20469,7 +20539,8 @@ function drawCp(e,play){
   `<h2 id="cpt" tabindex="-1"${L>60?' class="xl"':L>26?' class="l"':''}>${n}</h2><p class="cpv">${esc(place)}</p>`+
   `<p class="cpt">${gtag(e.genre)}${badges(e)}</p>${dates(g,e)}`+
   `<p class="cpr${unk?' unk':''}">${esc(cap(ptxt(e)))}${det}</p>`+
-  `<div class="cpa">${tix?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener">${e.sold_out?'Se hos spillestedet':unk?'Se pris og billetter':'Billetter'}${ARR}</a>`:''}`+
+  (e.sold_out?`<section class="cpf" aria-labelledby="cpfh"><h3 id="cpfh">Sådan kan du stadig få billet</h3><div class="cpfl">${ticketLinks(e).map(l=>`<a class="btn" data-rs="${l.k}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${ARR}</a>`).join('')}</div><p>Gensalg er mellem private. Vi ved ikke, om der er billetter lige nu.</p></section>`:'')+
+  `<div class="cpa">${tix&&!e.sold_out?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener">${unk?'Se pris og billetter':'Billetter'}${ARR}</a>`:''}`+
   `<button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit">${HEART}</button>`+
   ['cal',canShare?'share':'copy'].map(a=>`<button class="btn" type="button" data-cpa="${a}" aria-label="${{cal:'Tilføj til kalender',share:'Del koncert',copy:'Kopiér link'}[a]}" title="${{cal:'Tilføj til kalender',share:'Del koncert',copy:'Kopiér link'}[a]}">${km.querySelector(`[data-act=${a}] svg`).outerHTML}</button>`).join('')+`</div>`+
   `<div class="cpl">${has?(play?player(e):`<button class="play" type="button" data-play>${PLAY}Lyt til ${L>24?'kunstneren':n}</button>`):`<div class="lpf">Ingen afspiller fundet for denne kunstner<a class="lps" href="${esc(spotifyUrl(e.q||e.artist))}" target="_blank" rel="noopener">Søg på Spotify<span class="sr"> (åbner i ny fane)</span></a></div>`}</div>`+
