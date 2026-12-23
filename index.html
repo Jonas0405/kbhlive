@@ -765,7 +765,7 @@ function matches(e, state, today, favs) {
   if (s.maxPrice === '0' && !(e.price_min === 0 && !e.price_max)) return false;
   if (s.maxPrice && s.maxPrice !== '0' && !(e.price_min != null && e.price_min <= +s.maxPrice)) return false;
   if (s.hideSold && e.sold_out) return false;
-  if (s.onlySold && !e.sold_out) return false;
+  if (s.onlySold && (!e.sold_out || e.other_open)) return false; // other_open: se markOpenDates
   if (tasteHides(e, s)) return false;
   if (s.day && e.date !== s.day) return false;
   if (s.time === 'tonight' && e.date !== today) return false;
@@ -1102,6 +1102,15 @@ function groupRepeats(events) {
   return out;
 }
 
+// Sætter other_open på udsolgte datoer, hvor samme koncert har en ledig dato fra i dag: de hører ikke til under "Kun udsolgte".
+function markOpenDates(events, today) {
+  for (const g of groupRepeats(events)) {
+    const open = g.events.some((e) => !e.sold_out && e.date >= today);
+    for (const e of g.events) e.other_open = open && !!e.sold_out;
+  }
+  return events;
+}
+
 // Den første dato i en gruppe, der ikke er udsolgt; er alle udsolgt, den første.
 function firstOpen(g) { return g.events.find((e) => !e.sold_out) || g.events[0]; }
 
@@ -1148,8 +1157,8 @@ function pickSections(events, today, taste, newIdSet, now) {
   const dl = vis.filter((e) => e.deal);
   const fr = newIdSet && newIdSet.size ? vis.filter((e) => newIdSet.has(e.id)) : [];
   // Udsolgt: kun kunstnere uden en eneste ledig dato; ellers er en anden dato den nemme vej
-  const so = vis.filter((e) => e.sold_out);
-  const gone = (e) => (e.date > today || notStarted(e)) && demand.get(groupRepeats([e])[0].key).every((x) => x.sold_out);
+  const so = vis.filter((e) => e.sold_out && demand.get(groupRepeats([e])[0].key).every((x) => x.sold_out));
+  const gone = (e) => e.date > today || notStarted(e);
   const tonight = pick(tn, 3, 0, (e) => notStarted(e) && !e.sold_out);
   return {
     tonight, week: pick(wk, 9, MAX_PER_GENRE_WEEK), deals: pick(dl, 5), fresh: fr.length ? pick(fr, 5) : null, sold: pick(so, 5, 0, gone),
@@ -1180,7 +1189,7 @@ function similar(events, e, today, max) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { ticketLinks, upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, facetCounts, filterCount, parsePrefs, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, priceNote, posterLines, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, firstOpen, pickSections, similar };
+if (typeof module !== 'undefined') module.exports = { ticketLinks, upcoming, weekendRange, matches, parseFavHash, favHash, spotifyUrl, spotifyEmbedUrl, deezerEmbedUrl, facetCounts, filterCount, parsePrefs, dayLabel, parseKHash, kHash, icsText, icsCalendar, icsStamp, parseSeen, newIds, pruneSeen, cphToday, cphClock, samePriceText, priceNote, posterLines, parseTaste, tasteSize, tasteHides, score, artistKey, groupRepeats, markOpenDates, firstOpen, pickSections, similar };
 
 {
 let D=[
@@ -20746,7 +20755,7 @@ let D=[
 "img": "https://www.lafontaine.dk/wp-content/uploads/2024/09/Fini-1920.jpg"
 }
 ];
-const SNAP="23. december 2026 kl. 22:57";
+const SNAP="23. december 2026 kl. 23:07";
 const START="2026-12-23",END="2027-03-24";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20779,7 +20788,7 @@ const TODAY=cphToday(new Date());
 {const T0=Date.now(),stale=()=>{if(navigator.onLine!==false&&(cphToday(new Date())!==TODAY||Date.now()-T0>216e5))location.reload()};
  addEventListener('pageshow',ev=>{if(ev.persisted)stale()});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')stale()})}
-D=upcoming(D,TODAY);const FROM=TODAY>START?TODAY:START;
+D=markOpenDates(upcoming(D,TODAY),TODAY);const FROM=TODAY>START?TODAY:START;
 const HEART='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" stroke-linejoin="round"/></svg>';
 const MORE='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 const CALI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
