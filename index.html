@@ -614,6 +614,20 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  .day .tile:last-child:nth-child(odd) h3{grid-row:1}.day .tile:last-child:nth-child(odd) .tv{grid-row:2}
 .day .tile:last-child:nth-child(odd) .tp{grid-row:3;align-self:end;margin-bottom:12px}
 }
+.gem{display:inline-flex;justify-self:end;align-items:center;gap:7px;min-height:44px;margin-block:-8px;padding:0;border:0;background:none;color:var(--text);font:500 14.5px/1 var(--sans);white-space:nowrap}
+.gem[hidden]{display:none}
+.gb{width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0 18px 20px;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.45}
+.gb::backdrop{background:var(--scrim)}
+.gbh{display:flex;align-items:center;justify-content:space-between;margin-right:-18px}
+.gbh h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.gbh .btn{min-width:52px;min-height:52px;border:0;font-size:16px}
+.gb p{margin:0;color:var(--text-2)}
+.gb ol{list-style:none;margin:16px 0;padding:0;counter-reset:g}
+.gb li{counter-increment:g;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 8px;align-items:center;min-height:52px;padding:10px 0;border-top:1px solid var(--line)}
+.gb li::before{content:counter(g);font-weight:800}
+.gb li:last-child{border-bottom:1px solid var(--line)}
+.gb .gbn{font-size:14px}
+.gb .gbn:empty{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -622,7 +636,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  <div class="wrap">
   <div class="bar">
    <h1 id="top" tabindex="-1"><a href="./" id="home">KBH<span class="sl">/</span>LIVE<span class="sr"> – koncerter i København, til forsiden</span></a></h1>
-   <p class="sum" id="sum"></p>
+   <p class="sum" id="sum"></p><button class="gem" id="gem" type="button" aria-haspopup="dialog" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 8.5v7M8.5 12h7"/></svg>Gem som app</button>
   <div class="ctl" role="search">
    <div class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -668,7 +682,7 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  </div>
 </header>
 <main><div class="wrap" id="list"></div></main>
-<footer class="foot"><div class="wrap"><span id="snap"></span><span>Fans og billeder: Deezer</span><span id="copy"></span></div></footer>
+<footer class="foot"><div class="wrap"><span id="snap"></span><span>Fans og billeder: Deezer</span><span id="stat" hidden>Anonym statistik uden cookies</span><span id="copy"></span></div></footer>
 <aside class="lp off" id="lp" role="dialog" aria-modal="false" aria-labelledby="lpt" hidden>
  <div class="lph" id="lph"><span class="grab" aria-hidden="true"></span><div class="lpi"><h2 id="lpt"></h2><p id="lpm"></p></div><button class="btn lpx" id="lpx" type="button" aria-label="Luk afspiller">✕</button></div>
  <div class="lpb" id="lpb"></div>
@@ -689,6 +703,12 @@ h3 button[data-open]:focus-visible{outline:2px solid var(--signal);outline-offse
  <div class="cpbar"><button class="cpb" id="cpx" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span id="cpxl">Tilbage</span></button><span class="cpn" id="cpn"></span><button class="cpb" id="cpp" type="button" aria-label="Forrige koncert">‹</button><button class="cpb" id="cpq" type="button" aria-label="Næste koncert">›</button></div>
  <div id="cpc"></div>
 </div>
+<dialog class="gb" id="gb" aria-labelledby="gbt">
+ <div class="gbh"><h2 id="gbt">Gem som app</h2><button class="btn" id="gbx" type="button" aria-label="Luk">✕</button></div>
+ <p>Læg KBH/LIVE på hjemmeskærmen, så åbner den i fuld skærm som en app.</p>
+ <ol id="gbl"></ol>
+ <p class="gbn" id="gbn"></p>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="top" id="totop" type="button" aria-label="Til toppen" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg><span class="tl" aria-hidden="true">Til toppen</span></button>
 <script>
@@ -1151,7 +1171,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -1179,7 +1199,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/mojo%20julebillede.webp"
 },
 {
 "artist": "Delta Blues Band opv Jake Green",
@@ -1202,7 +1222,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Delta%20Blues%20Band2025.jpg"
 },
 {
 "artist": "FUNKERIET",
@@ -1243,12 +1263,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Untitled%2520design_4.png.avif?itok=rQb76rS2"
 },
 {
 "artist": "Pil",
@@ -1363,7 +1383,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Andreas-Toftemark-v2-1920.jpg"
 },
 {
 "artist": "Aske Jacoby Trio",
@@ -1386,7 +1406,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/aske%202021%202.webp"
 },
 {
 "artist": "Funky Crime",
@@ -1432,7 +1452,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/hjemmesiden-10%2520%25283%2529.png.avif?itok=Vfz60F2K"
 },
 {
 "artist": "Pil",
@@ -1616,7 +1636,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/10/claus-1920.jpg"
 },
 {
 "artist": "Lunn og Vang",
@@ -1639,7 +1659,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Lunn%20og%20Vang%202.jpg"
 },
 {
 "artist": "noisefest 2026",
@@ -1777,7 +1797,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/09/Fini-1920.jpg"
 },
 {
 "artist": "Bobo Moreno & The Soul Shakers",
@@ -1869,7 +1889,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/11/Soeren_Hoest.jpg"
 },
 {
 "artist": "Tuesday Night Brass Band",
@@ -1892,7 +1912,7 @@ let D=[
 "deezer_id": 5918889,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/TNBB%20-%20nyt%20billede.jpg"
 },
 {
 "artist": "Nytårsgalla 2026",
@@ -2076,7 +2096,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/JacobFischer-1920.jpg"
 },
 {
 "artist": "Sahra da Silva, Hans Knudsen og Laust Nielsen",
@@ -2099,7 +2119,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Hans%20og%20Sahra.jpg"
 },
 {
 "artist": "Nytårskoncert i Operaen 2026",
@@ -2248,7 +2268,7 @@ let D=[
 "price_max": 1495,
 "price_text": "255 - 1.495 kr. inkl. serviceomkostninger",
 "genre": "klassisk",
-"sold_out": false,
+"sold_out": true,
 "url": "https://www.kglteater.dk/koncert/2627/nytaarskoncert-i-operaen-2026/",
 "id": "c66fd37fe9",
 "q": "Nytårskoncert i Operaen 2026",
@@ -2283,7 +2303,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/nytr%20med%20jake%20green%20band%203.webp"
 },
 {
 "artist": "ALAIN APALOO",
@@ -2329,7 +2349,7 @@ let D=[
 "deezer_id": 4476701,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/11/marlene-1920.jpg"
 },
 {
 "artist": "Wild Wax Five",
@@ -2352,7 +2372,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Wild%20Wax%20Five%20m.webp"
 },
 {
 "artist": "Børnenes Nytårskoncert",
@@ -2421,7 +2441,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/05/Rasmus-Soerensen-1920.jpg"
 },
 {
 "artist": "Kammermusikforeningen af 1887: Nytårskoncert med Niklas Walentin og Snorre Kirk Trio",
@@ -2431,7 +2451,7 @@ let D=[
 "price_min": 150,
 "price_max": 150,
 "price_text": "150 kr i døren, fri entré for medlemmer, studerende og børn",
-"genre": "jazz",
+"genre": "klassisk",
 "sold_out": false,
 "url": "https://www.christianskirke.dk/b/kammermusikforeningen-45532276",
 "id": "c3c0117595",
@@ -2467,7 +2487,7 @@ let D=[
 "deezer_id": 1102174,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Ray%20Veawer.jpg"
 },
 {
 "artist": "Original Schönbrunn Slottsfilharmonikere",
@@ -2536,7 +2556,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Piano%20Blues%20Night%202.jpg"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert",
@@ -2600,12 +2620,12 @@ let D=[
 "listeners": 6,
 "fans": 6,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/08/Gunde-1920.jpg"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert",
@@ -2646,12 +2666,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Simon%20xxxx.jpg"
 },
 {
 "artist": "DAVID BOWIE – EN HYLDESTKONCERT PÅ DROP INN",
@@ -2669,7 +2689,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 997,
 "area": "Indre By",
@@ -2743,7 +2763,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.01.08-Sweet-Sessions-800x1000.png"
 },
 {
 "artist": "SYL",
@@ -2812,7 +2832,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/04/Alice2-1920.jpg"
 },
 {
 "artist": "JOACHIM SVENSMARK Plays HENDRIX",
@@ -2830,12 +2850,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Joachim%20S%202024%20B.jpg"
 },
 {
 "artist": "Wesmo",
@@ -2876,7 +2896,7 @@ let D=[
 "listeners": 25,
 "fans": 25,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -3088,7 +3108,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.01.09-Ozzy-Jam-800x1000.png"
 },
 {
 "artist": "Rådne Lunger + Beskidt Service + Mussepunk + NATFEST: DJ luk røven",
@@ -3111,7 +3131,7 @@ let D=[
 "deezer_id": 141976472,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b044e586239322c644ec5f0/1797330509185/header-rl-bs-mp4.jpg?format=1500w"
 },
 {
 "artist": "Ditlev & Skiholdet",
@@ -3129,7 +3149,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -3157,7 +3177,7 @@ let D=[
 "deezer_id": 4663896,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/12/schackv3-1920.jpg"
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -3180,7 +3200,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Hjemmeside%2520%2528Nyt%2520format%2529%2520%25282%2529_0.png.avif?itok=L1QbTFjB"
 },
 {
 "artist": "Sallys Far",
@@ -3226,7 +3246,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Hjemmeside%2520%2528Nyt%2520format%2529%2520%25282%2529_0.png.avif?itok=L1QbTFjB"
 },
 {
 "artist": "Sallys Far",
@@ -3272,7 +3292,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/trio_from_hell_bartof_fb_foto-kopi%25202_0.jpeg.avif?itok=lbxS3tVz"
 },
 {
 "artist": "DR Big Bands nytårskoncert – Med Miho Hazama, Cécile McLorin Salvant & Sullivan Fortner",
@@ -3341,7 +3361,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/2027.01.10-Mamas-Broke-800x1000.png"
 },
 {
 "artist": "Nytårskoncert: Dylan i kirken, Dissing & Las feat. Hemmer",
@@ -3387,7 +3407,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Jan-Harbeck-1920.jpg"
 },
 {
 "artist": "Tina Dickow – Live 2027",
@@ -3502,7 +3522,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Nisse%20og%20Heidi.jpg"
 },
 {
 "artist": "Absalon Rieper (support: Kamille Molano)",
@@ -3512,7 +3532,7 @@ let D=[
 "price_min": 95,
 "price_max": 95,
 "price_text": "95 kr.",
-"genre": "andet",
+"genre": "pop",
 "sold_out": false,
 "url": "https://www.ticketmaster.dk/event/1139137090",
 "id": "f95b1d5a7d",
@@ -3525,7 +3545,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.01.13-Absalon-Rieper-800x1000.png"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -3589,12 +3609,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/06/sundby-1920.jpg"
 },
 {
 "artist": "Orden Ogan",
@@ -3663,7 +3683,7 @@ let D=[
 "deezer_id": 297573221,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/1080x1350-1-800x1000.png"
 },
 {
 "artist": "Kvadrillers",
@@ -3704,12 +3724,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/jake%20green%20-%20solo.webp"
 },
 {
 "artist": "Barselskoncert – Musikalsk nærvær for forælder og baby",
@@ -3732,7 +3752,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Sk%25C3%25A6rmbillede%25202026-11-24%2520kl.%252010.18.54_0.png.avif?itok=V1HNVKdI"
 },
 {
 "artist": "ANTI CIMEX \"JAWBREAKER\" DOCUMENTARY + Q&A WITH MEMBERS / KONCERT: URIN 3000 + PRISÃO + TACTICAL SURVIVAL UNIT + SVART LÄDER",
@@ -3788,7 +3808,7 @@ let D=[
 "price_min": 160,
 "price_max": 160,
 "price_text": "Fra 160 kr. inkl. gebyr",
-"genre": "andet",
+"genre": "pop",
 "sold_out": false,
 "url": "https://pumpehuset.dk/koncerter/vinterbyhaven-2027/",
 "id": "e615798c1f",
@@ -3842,12 +3862,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/raahuset%2520poster.jpg.avif?itok=78zo0rU5"
 },
 {
 "artist": "Ébène Kvartetten: Beethovens strygekvartetter (1:6)",
@@ -3870,7 +3890,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2024-02/qe_julienmignot_10-1.jpeg?h=f377acc8&itok=kvy03FV9"
 },
 {
 "artist": "Bras Live ft. Betongkeps + Bjørg + Philip Dominique",
@@ -3893,7 +3913,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6afc0ef68a8d8b27671f64e9/1796208854239/header-bl.jpg?format=1500w"
 },
 {
 "artist": "RUST In Peace: Big Game Hunter + QAISOR + Red King Cult",
@@ -3911,12 +3931,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/9CA078B4-E137-4C39-89EC-B8D5527FCDE6-800x1200.png"
 },
 {
 "artist": "Rigmor",
@@ -3985,7 +4005,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Johnny%20Rockin%20Burgin%202.jpg"
 },
 {
 "artist": "Schantz Segment",
@@ -4008,7 +4028,7 @@ let D=[
 "deezer_id": 102046,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2022/11/morten_schant1181.jpg"
 },
 {
 "artist": "Fuglen Pippin og den musikalske samling",
@@ -4031,7 +4051,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Sk%25C3%25A6rmbillede%25202026-11-26%2520kl.%252013.09.02_0.png.avif?itok=RCZcW938"
 },
 {
 "artist": "Lyt til himlen (3-9 år)",
@@ -4054,7 +4074,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Lyt_til_himlen_bred_Papirskoven%2520%25281%2529.jpg.avif?itok=amtNqoO_"
 },
 {
 "artist": "Lyt til himlen (3-9 år)",
@@ -4077,7 +4097,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Lyt_til_himlen_bred_Papirskoven%2520%25281%2529.jpg.avif?itok=amtNqoO_"
 },
 {
 "artist": "Beatles For Børn",
@@ -4100,7 +4120,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/BeAtLeS_0.PNG.avif?itok=9GsXUTyD"
 },
 {
 "artist": "Ébène Kvartetten: Beethovens strygekvartetter (2:6)",
@@ -4123,7 +4143,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-03/qe_julienmignot_10-1.jpg?h=c262be78&itok=hTlhM24O"
 },
 {
 "artist": "Folkets Festival 2027",
@@ -4169,7 +4189,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-03/qe_julienmignot_12-1.jpg?h=e131be6c&itok=7VzWUOy5"
 },
 {
 "artist": "FEMMES TO THE FRONT!: ALVILDA + BIG TEARS + SMOOCH!",
@@ -4210,12 +4230,12 @@ let D=[
 "listeners": 13,
 "fans": 13,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": 268448482,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6ad9c2d581347d69bf4adad6/1792659678574/header-hwsta%2Bnn%2Be1.jpg?format=1500w"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter",
@@ -4261,7 +4281,7 @@ let D=[
 "deezer_id": 53433642,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/2027.01.16-Slagger-Lund-800x1000.png"
 },
 {
 "artist": "BIG CREEK SLIM - BAND",
@@ -4284,7 +4304,7 @@ let D=[
 "deezer_id": 54180592,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Big%20Creek%20Slim%20B.jpg"
 },
 {
 "artist": "FABRÄK",
@@ -4330,7 +4350,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/10/zapolskadesign_snorre-1920.jpg"
 },
 {
 "artist": "Åbningskoncert: SVIN DK",
@@ -4376,7 +4396,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Lyt_til_himlen_bred_Papirskoven%2520%25281%2529.jpg.avif?itok=amtNqoO_"
 },
 {
 "artist": "Lyt til himlen (3-9 år)",
@@ -4399,7 +4419,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Lyt_til_himlen_bred_Papirskoven%2520%25281%2529.jpg.avif?itok=amtNqoO_"
 },
 {
 "artist": "Sebastian og Lis Sørensen",
@@ -4514,7 +4534,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Bryan%20Bielanski.jpg"
 },
 {
 "artist": "Jamsession – Andreas Fryland, Per Møllehøj & Richard Andersson",
@@ -4537,7 +4557,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/08/Andreas-1920.jpg"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert",
@@ -4583,7 +4603,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/LiveNights2027-FBbegivenhed1920x10051.jpg.avif?itok=STkBV8u-"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert",
@@ -4652,7 +4672,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Music%2520House%2520Br%25C3%25B8nsh%25C3%25B8j%25202027.png.avif?itok=gmgp6aEo"
 },
 {
 "artist": "AFRICAN NIGHT",
@@ -4675,7 +4695,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/african%20night%202019.webp"
 },
 {
 "artist": "The Black Dahlia Murder",
@@ -4767,7 +4787,7 @@ let D=[
 "deezer_id": 288993901,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.01.20-Tiffi-M-800x1000.png"
 },
 {
 "artist": "Søren Baun",
@@ -4785,12 +4805,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/03/BAUN-1920.jpg"
 },
 {
 "artist": "Joyce DiDonato & DR Symfoniorkestret",
@@ -4831,12 +4851,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Facebook%2520header.jpg.avif?itok=0V-hy9Re"
 },
 {
 "artist": "Els Pets",
@@ -4882,7 +4902,7 @@ let D=[
 "deezer_id": 136406182,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b06a713727af7278e377637/1795599270870/header-ggf.jpg?format=1500w"
 },
 {
 "artist": "Knitting (CA)",
@@ -4905,7 +4925,7 @@ let D=[
 "deezer_id": 119806292,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/2027.01.21-Knitting-800x1000.png"
 },
 {
 "artist": "Lukas Graham",
@@ -4946,7 +4966,7 @@ let D=[
 "listeners": 265,
 "fans": 265,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 13754689,
 "area": "Indre By",
@@ -4992,12 +5012,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/chris%203.jpg"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
@@ -5107,12 +5127,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/938189365_1822275199535489_3087528270450307660_n.jpg.avif?itok=2sUeFLBs"
 },
 {
 "artist": "Splay",
@@ -5135,7 +5155,7 @@ let D=[
 "deezer_id": 14312685,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/53d530d2-2849-4238-bf9c-81b5ca4c7d3a_0.png.avif?itok=TdLqyG1y"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
@@ -5181,7 +5201,7 @@ let D=[
 "deezer_id": 6155028,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6ae85bea38b2275fe74c7437/1793613737152/header-kr%C3%B8yer-stdigue1.jpg?format=1500w"
 },
 {
 "artist": "Lukas Graham",
@@ -5227,7 +5247,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.01.22-Pitchblack-800x1000.png"
 },
 {
 "artist": "wicky",
@@ -5268,12 +5288,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/soul.png.avif?itok=NESL0QMm"
 },
 {
 "artist": "Alain Apaloo Trio",
@@ -5291,12 +5311,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Alain%20Apaloo%20beskaret.jpg"
 },
 {
 "artist": "Boesen & Gaardmand: A Saxophone Masterclass Live",
@@ -5319,7 +5339,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Gaarman-1920.jpg"
 },
 {
 "artist": "Mala",
@@ -5388,7 +5408,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/IMG_0885.jpeg.avif?itok=rYetVEE1"
 },
 {
 "artist": "Joyce DiDonato & DR Symfoniorkestret",
@@ -5444,7 +5464,7 @@ let D=[
 "price_min": 495,
 "price_max": 590,
 "price_text": "495–590 kr. inkl. billetgebyr",
-"genre": "pop",
+"genre": "folk",
 "sold_out": false,
 "url": "https://www.tivoli.dk/program/musik/cornamusa-world-of-pipe-rock-and-irish-dance",
 "id": "e46863e879",
@@ -5475,12 +5495,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Web%2520poster.png.avif?itok=ye_TIVrn"
 },
 {
 "artist": "Elektro Shock Therapy: NEOTEK, MONOSPORE & BIONIC BITCH",
@@ -5503,7 +5523,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/696128423_1586749876789958_3367138830087504442_n_0.jpg.avif?itok=BqLsxbin"
 },
 {
 "artist": "Kaya Brüel - Synger Jomfru Ane Band",
@@ -5526,7 +5546,7 @@ let D=[
 "deezer_id": 128728,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Design%2520uden%2520navn%2520%252817%2529_5.png.avif?itok=mQJNXenB"
 },
 {
 "artist": "Lukas Graham",
@@ -5595,7 +5615,7 @@ let D=[
 "deezer_id": 10138238,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6afd64adf5301f0a05464fdf/1794992533608/FACEBOOK+EVENT+COVER.png?format=1500w"
 },
 {
 "artist": "1-2-The Groove",
@@ -5613,7 +5633,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
@@ -5710,7 +5730,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/JacobFischer-1920.jpg"
 },
 {
 "artist": "SONIC SALIVA",
@@ -5728,12 +5748,12 @@ let D=[
 "listeners": 16,
 "fans": 16,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 245719082,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Sonic%20Saliva%203.jpg"
 },
 {
 "artist": "THE MUSIC OF STAR WARS",
@@ -5779,7 +5799,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/FMK.jpg.avif?itok=NYML0Tbj"
 },
 {
 "artist": "Familiekoncert med Musiksanseriet (0-6 år)",
@@ -5797,12 +5817,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/hjemmesiden_musiksanseriet.png.avif?itok=eKjZwCyU"
 },
 {
 "artist": "Halv12: Nielsen og Arbejdersangbogen",
@@ -5820,7 +5840,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -5835,7 +5855,7 @@ let D=[
 "price_min": 495,
 "price_max": 590,
 "price_text": "495–590 kr. inkl. billetgebyr",
-"genre": "pop",
+"genre": "folk",
 "sold_out": false,
 "url": "https://www.tivoli.dk/program/musik/cornamusa-world-of-pipe-rock-and-irish-dance",
 "id": "320160acbd",
@@ -5958,7 +5978,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
@@ -5986,7 +6006,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Music%2520House%2520Br%25C3%25B8nsh%25C3%25B8j%25202027-3_0.png.avif?itok=rH17Ersu"
 },
 {
 "artist": "Testmann Jazz",
@@ -6032,7 +6052,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/F%25C3%25A6llessang_0.png.avif?itok=iDxMVQG_"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -6073,12 +6093,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-21",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/klubb%202.jpg"
 },
 {
 "artist": "Jazz Jam Sessions",
@@ -6147,7 +6167,7 @@ let D=[
 "deezer_id": 60769052,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.01.27-Moyka-Poster-800x1000.png"
 },
 {
 "artist": "Sourdure FR + Tropico del Cancer DK",
@@ -6188,12 +6208,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2026/01/Bo-Moeller-1-copy.jpg"
 },
 {
 "artist": "GILLA BAND",
@@ -6211,12 +6231,12 @@ let D=[
 "listeners": 7041,
 "fans": 7041,
 "pic": "https://cdn-images.dzcdn.net/images/artist/9adf57165c884ce78baa2c69766d449a/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 152385282,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/456ef7b0__DSF3691_webres.png?itok=LHvfkCfi"
 },
 {
 "artist": "Balloh & Ajay7",
@@ -6234,12 +6254,12 @@ let D=[
 "listeners": 7,
 "fans": 7,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 148221752,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/907872419_4105746256234560_2818862641686447635_n.jpg.avif?itok=bg-yY-wo"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -6285,7 +6305,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "2026-12-23",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/FB%2520Header%2520%25282%2529.jpg.avif?itok=aClAw5Np"
 },
 {
 "artist": "Adéla",
@@ -6331,7 +6351,7 @@ let D=[
 "deezer_id": 86180,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/1B1EF6E2-7BCF-4F24-81A1-27A922FA02D2-2-800x1067.jpeg"
 },
 {
 "artist": "T.K MEADOWS",
@@ -6354,7 +6374,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/T.K1920x1005.jpg?itok=c_VHjOZt"
 },
 {
 "artist": "Albertslund Terror Korps",
@@ -6410,7 +6430,7 @@ let D=[
 "price_min": 165,
 "price_max": 165,
 "price_text": "165 kr.",
-"genre": "blues",
+"genre": "folk",
 "sold_out": false,
 "url": "https://mojo.dk/comming-events/caleb-caudle-usa",
 "id": "94553a8424",
@@ -6492,7 +6512,7 @@ let D=[
 "deezer_id": 134693,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_2_0.png.avif?itok=7o9JIx8Z"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -6533,12 +6553,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/782298625_1714546970678594_8560325729320958464_n_0.jpg.avif?itok=beUNmpUk"
 },
 {
 "artist": "JUNO",
@@ -6561,7 +6581,7 @@ let D=[
 "deezer_id": 8499,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/JUNO_02.JPG.avif?itok=4wJSDYme"
 },
 {
 "artist": "DR Big Band & Joyce Moreno - Jobim for evigt",
@@ -6602,12 +6622,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%25287%2529_1.png.avif?itok=nD8Ut-AM"
 },
 {
 "artist": "RUST In Peace: Celebrating DIO",
@@ -6630,7 +6650,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.01.29-Celebrating-Dio-800x1000.png"
 },
 {
 "artist": "Undergang – ERDM Vol. 34",
@@ -6694,12 +6714,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6ad7274eee5a236051f14756/1796910258552/header-dddo.jpg?format=1500w"
 },
 {
 "artist": "Elsked",
@@ -6745,7 +6765,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Louise%20Bruel%20mindre.jpg"
 },
 {
 "artist": "Mads Hansen/Henrik Gunde kvartet",
@@ -6768,7 +6788,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/08/Gunde-1920.jpg"
 },
 {
 "artist": "UNDER THE SPELL",
@@ -6791,7 +6811,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/loppenwebsite-final.jpg?itok=I0idIcXs"
 },
 {
 "artist": "Klassiske minikoncerter for små lyttere",
@@ -6814,7 +6834,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/klassisk%2520mini%2520web_0.jpg.avif?itok=bSflresO"
 },
 {
 "artist": "Duellen – Morricone og den sidste blodsdråbe",
@@ -6952,7 +6972,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/BANNER_KBH.jpg.avif?itok=1rVCOlBb"
 },
 {
 "artist": "RELOAD RAP BATTLES",
@@ -6970,12 +6990,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%25283%2529_1_1.png.avif?itok=1QR0h7fa"
 },
 {
 "artist": "The Natural Disasters + Drone of the Dragonfly",
@@ -6993,12 +7013,12 @@ let D=[
 "listeners": 65,
 "fans": 65,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 7045997,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/932737575_1435114605274573_4784947984062607255_n.jpg.avif?itok=41E10KaY"
 },
 {
 "artist": "Dawn Of Demise",
@@ -7067,7 +7087,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/2027.01.30-Wasted-support-Exelerate-800x1000.png"
 },
 {
 "artist": "Vinterjazz: De to Flade Mænd af Staal",
@@ -7090,7 +7110,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b0d74cd2b3ce74d31b60956/1796044705220/header-dtfmas.jpg?format=1500w"
 },
 {
 "artist": "Elsked",
@@ -7136,7 +7156,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/Jeppe-Zacho-1920.jpg"
 },
 {
 "artist": "Julian Maraboto Trio",
@@ -7154,7 +7174,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -7182,7 +7202,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/ShuffleSyndicate_Presse%20Mindre.jpg"
 },
 {
 "artist": "TOO MANY ZOOZ",
@@ -7192,7 +7212,7 @@ let D=[
 "price_min": 200,
 "price_max": 200,
 "price_text": "Forsalg 200 kr.",
-"genre": "elektronisk",
+"genre": "soul/funk",
 "sold_out": false,
 "url": "https://loppen.dk/kalender/too-many-zooz",
 "id": "0cbb7bc15a",
@@ -7205,7 +7225,7 @@ let D=[
 "deezer_id": 5894192,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/TMZ%20-%20Monfalcone_full%20res-15.jpg?itok=3W4362pB"
 },
 {
 "artist": "Syng og leg med Silja Okking",
@@ -7228,7 +7248,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/image0.png.avif?itok=bj9FHBuM"
 },
 {
 "artist": "Kammermusik fra tre århundreder",
@@ -7292,12 +7312,12 @@ let D=[
 "listeners": 69,
 "fans": 69,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": 286674421,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_2_4.png.avif?itok=Bw6mC06F"
 },
 {
 "artist": "Sebastian & Lis – Tiderne Skifter",
@@ -7343,7 +7363,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/10/claus-1920.jpg"
 },
 {
 "artist": "Bootleg Beatles",
@@ -7435,7 +7455,7 @@ let D=[
 "deezer_id": 1102174,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Ray%20Veawer.jpg"
 },
 {
 "artist": "The Music of Hans Zimmer",
@@ -7522,7 +7542,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -7550,7 +7570,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Lydens%2520Hule%25204.jpg.avif?itok=NhCK10my"
 },
 {
 "artist": "DEEP TISSUE - Feel the sound. Move your body. Stay connected.",
@@ -7573,7 +7593,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Hjemmeside-coverbillede%2520-%25201400x552%2520%25281%2529.jpg.avif?itok=CsfUZcag"
 },
 {
 "artist": "Palmspree x HUSET præsenterer: Omasta (PL)",
@@ -7596,7 +7616,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_1_4.png.avif?itok=1oZqv1Fe"
 },
 {
 "artist": "Rumpistol Ensemble - Piano Trilogy Revisited",
@@ -7698,7 +7718,7 @@ let D=[
 "price_min": 340,
 "price_max": 340,
 "price_text": "340 kr. inkl. gebyr",
-"genre": "rock",
+"genre": "folk",
 "sold_out": false,
 "url": "https://vega.dk/event/the-mary-wallopers-2027-02-03",
 "id": "6179e36070",
@@ -7734,7 +7754,7 @@ let D=[
 "deezer_id": 173710687,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.02.03-Timm-Mehli-800x1000.png"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Tornemark & HP featuring….",
@@ -7780,7 +7800,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Von_Bulow.png.avif?itok=hDaQ7OWJ"
 },
 {
 "artist": "DA GOOGIE + CARA TIVEY",
@@ -7798,12 +7818,12 @@ let D=[
 "listeners": 31,
 "fans": 31,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": 243326081,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/da%20Googie%20%2B%20Cara%20Tivey%202%20no%20writing.jpg?itok=kENwkF5v"
 },
 {
 "artist": "Michael Bladt",
@@ -7821,12 +7841,12 @@ let D=[
 "listeners": 4,
 "fans": 4,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 4719204,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/01/Kjeldv2_1920.jpg"
 },
 {
 "artist": "Vinterjazz Jam Session",
@@ -7872,7 +7892,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/feb%25204%2520stairway%2520-%2520press%2520photos%2520merged.jpg.avif?itok=Qv9wNY0Y"
 },
 {
 "artist": "Kashmirr",
@@ -7890,12 +7910,12 @@ let D=[
 "listeners": 0,
 "fans": 0,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/IMG_1910.jpeg.avif?itok=y3F-CAT8"
 },
 {
 "artist": "Popelka & Missa Solemnis",
@@ -7941,7 +7961,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6ae0a28baf344a4b7a67c196/1795529221169/header-upupa.jpg?format=1500w"
 },
 {
 "artist": "Beaks",
@@ -8033,7 +8053,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Music%2520House%2520Br%25C3%25B8nsh%25C3%25B8j%25202027-5.png.avif?itok=B5eFha_T"
 },
 {
 "artist": "Schæfer",
@@ -8066,7 +8086,7 @@ let D=[
 "price_min": 160,
 "price_max": 160,
 "price_text": "160 kr.",
-"genre": "andet",
+"genre": "rock",
 "sold_out": false,
 "url": "https://www.ticketmaster.dk/event/1972457798",
 "id": "e577212e49",
@@ -8079,7 +8099,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/2027.02.04-The-Bird-Experience-800x1000.png"
 },
 {
 "artist": "Vinterjazz: Yegor Zabelov + Gemini Duo",
@@ -8097,12 +8117,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Website_0.jpg.avif?itok=R8by_X8t"
 },
 {
 "artist": "almost monday – THANK GOD IT’S ALMOST MONDAY TOUR",
@@ -8166,12 +8186,12 @@ let D=[
 "listeners": 127,
 "fans": 127,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": 163243187,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/TVofyD7zC9nGtbDY.jpg?itok=du0JaNJ5"
 },
 {
 "artist": "ROCK SENSATION – THE CONTRACT",
@@ -8197,29 +8217,6 @@ let D=[
 "img": "https://falkonersalen.dk/wp-content/uploads/2026/07/768x394-04-02-2027--falkoner-copenhagen-denmark-copy-2.png"
 },
 {
-"artist": "mini SPOILR",
-"venue": "Union",
-"date": "2027-02-05",
-"time": "16:00",
-"price_min": 0,
-"price_max": 0,
-"price_text": "Gratis",
-"genre": "andet",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/mini-spoilr",
-"id": "e3f27e86e3",
-"q": "mini SPOILR",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Nørrebro",
-"seen": "2026-12-01",
-"img": null
-},
-{
 "artist": "Phil Closer – ny lyd, gamle rødder",
 "venue": "Konservatoriets Koncertsal",
 "date": "2027-02-05",
@@ -8235,7 +8232,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Frederiksberg",
@@ -8327,12 +8324,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/929984629_1175100462140203_1345271378203600591_n.jpg.avif?itok=9wQ17BC9"
 },
 {
 "artist": "Boy With Apple",
@@ -8378,7 +8375,7 @@ let D=[
 "deezer_id": 139925532,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252819%2529.png.avif?itok=BQMxOeXz"
 },
 {
 "artist": "Metro-Line: Prompte + David Atlander + 4Gramz",
@@ -8396,12 +8393,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b1bfc7976e0de1ba7e2ad8c/1797172817940/haeder-metroline.jpg?format=1500w"
 },
 {
 "artist": "Sinne Eeg & Thomas Fonnesbæk",
@@ -8442,12 +8439,35 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
 "img": "https://drop-inn.dk/wp-content/uploads/2026/12/VJF27-chris-andersen--1024x576.png"
+},
+{
+"artist": "Vinterjazz: Pa Lo Santo",
+"venue": "Union",
+"date": "2027-02-05",
+"time": "20:00",
+"price_min": 100,
+"price_max": 130,
+"price_text": "Forsalg: 100 kr. Dørsalg: 130 kr.",
+"genre": "jazz",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/vinterjazz-pa-lo-santo",
+"id": "39fdbebf48",
+"q": "Vinterjazz: Pa Lo Santo",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": true,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Nørrebro",
+"seen": "2026-12-01",
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/PaLoSantoWEB_0.jpg.avif?itok=TtVi-RBI"
 },
 {
 "artist": "Young Gun Silver Fox",
@@ -8539,7 +8559,7 @@ let D=[
 "deezer_id": 298127861,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/SHEVA-KAFAI-PRIMITIVE-RING-26%401x_1.jpg?itok=RYSSe8wp"
 },
 {
 "artist": "Sara Oschlag",
@@ -8562,7 +8582,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/Sara-1920-2.jpg"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -8580,7 +8600,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -8631,7 +8651,7 @@ let D=[
 "deezer_id": 13620329,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_10.png.avif?itok=FUZagNi9"
 },
 {
 "artist": "Subterranean Street Society + The VP",
@@ -8649,12 +8669,12 @@ let D=[
 "listeners": 335,
 "fans": 335,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 11023842,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/2%2520Photo%2520SSS%2520-%2520Edward%2520Freije_0.jpg.avif?itok=4GtdLS43"
 },
 {
 "artist": "DR Big Band & Joe Lovano",
@@ -8723,7 +8743,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%25289%2529.png.avif?itok=dDeoz1e9"
 },
 {
 "artist": "Mork [NO] + Support: Gluttony [SE]",
@@ -8746,7 +8766,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b180690a3c87408d1b9f2f0/1796742097888/header-mork.jpg?format=1500w"
 },
 {
 "artist": "Nana Jacobi m. band",
@@ -8756,7 +8776,7 @@ let D=[
 "price_min": null,
 "price_max": null,
 "price_text": null,
-"genre": "andet",
+"genre": "pop",
 "sold_out": false,
 "url": "https://studenterhuset.com/saturday-6-feb-20-00/",
 "id": "d6ffe92cfb",
@@ -8815,7 +8835,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.02.06-Whitesnakes-Experience-800x1000.png"
 },
 {
 "artist": "Vinterjazz: Lyonne",
@@ -8838,7 +8858,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/LYONNEVinterjazz2027WEB.jpg.avif?itok=FF2vnSq5"
 },
 {
 "artist": "eee gee",
@@ -8907,7 +8927,7 @@ let D=[
 "deezer_id": 209742547,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/Pressebillede%20%281%29.png?itok=LTxLRmtj"
 },
 {
 "artist": "Jan Harbeck Live Jive Jungle",
@@ -8930,7 +8950,7 @@ let D=[
 "deezer_id": 12243040,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Jan-Harbeck-1920.jpg"
 },
 {
 "artist": "Mazaher EG",
@@ -8971,7 +8991,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -9022,7 +9042,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252820%2529.png.avif?itok=_r0ouh_e"
 },
 {
 "artist": "Enslaved & Solstafir",
@@ -9114,7 +9134,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b0f3f94c5012142a02fd5bd/1796850787850/header-nad%2Bnm.jpg?format=1500w"
 },
 {
 "artist": "Chris Brain (UK)",
@@ -9137,7 +9157,7 @@ let D=[
 "deezer_id": 73946122,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.02.07-Chris-Brain-800x1000.png"
 },
 {
 "artist": "Etenesh Wassié ET/FR",
@@ -9206,7 +9226,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Andreas-Toftemark-v2-1920.jpg"
 },
 {
 "artist": "Vanishing Twin",
@@ -9230,6 +9250,29 @@ let D=[
 "area": "Vesterbro",
 "seen": "2026-12-01",
 "img": "https://payload.vega.dk/media/VEGA_Kalender_VanishingTwin_2027-1200x630.jpg"
+},
+{
+"artist": "Angry Cat Præsenterer: Johnny Dynamite",
+"venue": "Råhuset",
+"date": "2027-02-08",
+"time": "19:30",
+"price_min": 100,
+"price_max": 120,
+"price_text": "Forsalg 100 kr. Dørsalg 120 kr.",
+"genre": "rock",
+"sold_out": false,
+"url": "https://brugbyen.kk.dk/det-sker/angry-cat-praesenterer-johnny-dynamite",
+"id": "2a05c3bc1a",
+"q": "Angry Cat Præsenterer: Johnny Dynamite",
+"listeners": null,
+"fans": null,
+"pic": null,
+"deal": true,
+"spotify_id": null,
+"deezer_id": null,
+"area": "Vesterbro",
+"seen": "2026-12-01",
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Johnny%2520Tow%2520Truck.JPG.avif?itok=Ctt4qOsB"
 },
 {
 "artist": "David Bowie – 80 års hyldestkoncert",
@@ -9367,7 +9410,7 @@ let D=[
 "deezer_id": 205021357,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.02.09-Thee-Marloes-800x1000.png"
 },
 {
 "artist": "Vinterjazz 27. Fat Tuesday/Mardi Gras Jam w. Dusty Rag Jazz Band",
@@ -9413,7 +9456,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/Slim%20Tuesday%202025%20A.jpg"
 },
 {
 "artist": "Onsdagskoncert med Det Kongelige Danske Musikkonservatorium",
@@ -9436,7 +9479,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-05/dkdm-foto-britt-lindemann.jpg?h=f5e2ca01&itok=MICZn1o1"
 },
 {
 "artist": "Mike Zito (USA)",
@@ -9454,12 +9497,12 @@ let D=[
 "listeners": 7060,
 "fans": 7060,
 "pic": "https://cdn-images.dzcdn.net/images/artist/5d7f53e6fc790a10a1396ba3e890de68/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 389679,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Mike%20Zito%202025.jpg"
 },
 {
 "artist": "Kwamie Liv – forår 2027",
@@ -9551,7 +9594,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Kristiansen_Fonnesbk.png.avif?itok=_cnzU4hc"
 },
 {
 "artist": "WOLTER",
@@ -9592,12 +9635,12 @@ let D=[
 "listeners": 14018,
 "fans": 14018,
 "pic": "https://cdn-images.dzcdn.net/images/artist/9e77a3d8704aa53f0de712795d3c7c62/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 9834474,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/2027.02.10-Yonaka-Feed-scaled.png"
 },
 {
 "artist": "Michele Ribeiro",
@@ -9620,7 +9663,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/Michele-Ribeiro-1920.jpg"
 },
 {
 "artist": "Sampa The Great",
@@ -9707,12 +9750,12 @@ let D=[
 "listeners": 56,
 "fans": 56,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Ned%20Evett.jpg"
 },
 {
 "artist": "Udsyn Releasekoncert",
@@ -9722,7 +9765,7 @@ let D=[
 "price_min": 80,
 "price_max": 120,
 "price_text": "Almindelig 120 kr. Studerende 80 kr.",
-"genre": "andet",
+"genre": "jazz",
 "sold_out": false,
 "url": "https://brugbyen.kk.dk/det-sker/udsyn-releasekoncert",
 "id": "a001900bb0",
@@ -9735,7 +9778,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_1_7.png.avif?itok=hDGvP7ql"
 },
 {
 "artist": "Painted Vein + The Devil's Radio",
@@ -9753,12 +9796,12 @@ let D=[
 "listeners": 130,
 "fans": 130,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 257196562,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/01%2520Painted%2520Vein%2520by%2520explorateur_0.jpg.avif?itok=tgMjrGyE"
 },
 {
 "artist": "Viotti, Ravel & Strauss",
@@ -9827,7 +9870,7 @@ let D=[
 "deezer_id": 81465252,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/2027.02.11-DUO-RUUT-800x1000.png"
 },
 {
 "artist": "Fulu Miziki CD",
@@ -9891,7 +9934,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -9919,7 +9962,7 @@ let D=[
 "deezer_id": 15209871,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.02.11-t0ni-800x1000.png"
 },
 {
 "artist": "BANDE À PART",
@@ -9942,7 +9985,7 @@ let D=[
 "deezer_id": 1533165,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/%40lilymaguirexox%20Lily%20Maguire%20Horizontal.jpg?itok=WBlFfgJj"
 },
 {
 "artist": "LEONARD COHEN – JUBILÆUMSKONCERT",
@@ -9988,7 +10031,7 @@ let D=[
 "deezer_id": 11322488,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Billetto_1_1.png.avif?itok=Of1MLuuf"
 },
 {
 "artist": "ELI",
@@ -10011,7 +10054,7 @@ let D=[
 "deezer_id": 14530809,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/PHOTO%2520BY%2520JASMINE%2520AMBER%2520%25281%2529.JPG.avif?itok=XIz9bffh"
 },
 {
 "artist": "Keywest (IE)",
@@ -10034,7 +10077,7 @@ let D=[
 "deezer_id": 408952,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/Copenhagen-Keywest-4_5-800x1000.png"
 },
 {
 "artist": "Viotti, Ravel & Strauss",
@@ -10080,7 +10123,7 @@ let D=[
 "deezer_id": 101990,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252810%2529.png.avif?itok=cTNeHK3_"
 },
 {
 "artist": "DR Big Band præsenterer Robinson Khoury",
@@ -10149,7 +10192,7 @@ let D=[
 "deezer_id": 320920651,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6af6dca771c4ca6f5459200d/1796291716488/header-maunah.jpg?format=1500w"
 },
 {
 "artist": "Nix & The Nothings",
@@ -10195,7 +10238,7 @@ let D=[
 "deezer_id": 123375,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1%2520Poster%2520for%2520website.png.avif?itok=uogG2QYA"
 },
 {
 "artist": "Vinterjazz 27. David Miilmann Group",
@@ -10213,7 +10256,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -10241,7 +10284,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-21",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/FTPVinterjazz2027WEB.jpg.avif?itok=oOLwCbLw"
 },
 {
 "artist": "Elder",
@@ -10297,7 +10340,7 @@ let D=[
 "price_min": null,
 "price_max": null,
 "price_text": null,
-"genre": "pop",
+"genre": "folk",
 "sold_out": false,
 "url": "https://kbhallen.dk/event/jonah-blacksmith_2027-02-12/",
 "id": "8de4de8d63",
@@ -10333,7 +10376,7 @@ let D=[
 "deezer_id": 4727027,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2026/03/Marott.jpg"
 },
 {
 "artist": "THE LEGENDARY PINK DOTS",
@@ -10356,7 +10399,7 @@ let D=[
 "deezer_id": 1827,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/LPD1_credit_Michael_McGrath.jpg?itok=3v7G7Xdx"
 },
 {
 "artist": "jigitz",
@@ -10402,7 +10445,7 @@ let D=[
 "deezer_id": 173688937,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_kalender_Muskila%20&%20Simona%20Abdallah_2026-1200x630.jpg"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -10420,7 +10463,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -10512,12 +10555,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_3_4.png.avif?itok=BSekvfjU"
 },
 {
 "artist": "Night Teacher",
@@ -10540,7 +10583,7 @@ let D=[
 "deezer_id": 92295932,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Album%2520Cover%2520w%2520Title-%2520%2528Kristen%2520Finn%2529.jpg.avif?itok=YvfFae_s"
 },
 {
 "artist": "ROT AWAY",
@@ -10558,12 +10601,12 @@ let D=[
 "listeners": 88,
 "fans": 88,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": 65080662,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/hq0xfhnawp8vznalnpw0kwi3n0wg.jpg.avif?itok=5Y3EXwze"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
@@ -10678,7 +10721,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/2027.02.13-Red-Warszawa-800x1000.png"
 },
 {
 "artist": "Viktoria Søndergaard: SECRETS",
@@ -10701,7 +10744,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252811%2529.png.avif?itok=FFLehHRB"
 },
 {
 "artist": "Vinterjazz: Causa Sui",
@@ -10724,7 +10767,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-22",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b0ac062dc211c31b30611f9/1797952088808/header-causasui.jpg?format=1500w"
 },
 {
 "artist": "Vinterjazz: Efia Abu",
@@ -10747,7 +10790,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/EFIA%2520WEB.jpg.avif?itok=5iRpcwZA"
 },
 {
 "artist": "Vinterjazz: El Perito Cuatro feat. La Kati",
@@ -10765,12 +10808,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/hjemmesiden-25_0.png.avif?itok=EdMj9JVv"
 },
 {
 "artist": "Warhaus",
@@ -10839,7 +10882,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/09/Fini-1920.jpg"
 },
 {
 "artist": "Holy Tongue UK/IT",
@@ -10885,7 +10928,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/Jonny%20Hefty%20%26%20J%C3%B8den%20credit%20Morten%20Holmsgaard%20%281%29.jpg?itok=NM-rl73y"
 },
 {
 "artist": "Vinterjazz 27. Slyngler Brass",
@@ -10903,7 +10946,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -10949,7 +10992,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -11056,7 +11099,7 @@ let D=[
 "price_min": 265,
 "price_max": 265,
 "price_text": "265 kr. inkl. gebyr",
-"genre": "metal",
+"genre": "rock",
 "sold_out": true,
 "url": "https://pumpehuset.dk/koncerter/slomosa/",
 "id": "7e3c4c299e",
@@ -11115,7 +11158,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/11/Janus_1920.jpg"
 },
 {
 "artist": "Fortællekoncert: Lyt til himlen (3-9 år)",
@@ -11133,12 +11176,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/hjemmesiden-64.png.avif?itok=p37AvZBW"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
@@ -11179,12 +11222,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6adf6c8e02e7ed58f0a9c3ee/1793027885190/header-mm.jpg?format=1500w"
 },
 {
 "artist": "Danmarks Underholdningsorkester hylder Kim Larsen",
@@ -11378,7 +11421,7 @@ let D=[
 "price_min": 200,
 "price_max": 200,
 "price_text": "200 kr.",
-"genre": "jazz",
+"genre": "folk",
 "sold_out": false,
 "url": "https://drop-inn.dk/event/jake-vaadeland-the-sturgeon-river-boys/",
 "id": "41d46560a4",
@@ -11414,7 +11457,7 @@ let D=[
 "deezer_id": 287915201,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/12/2027.02.16-Zokovstheworld-800x1000-1.png"
 },
 {
 "artist": "Hollywood Undead",
@@ -11455,12 +11498,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/864830502_1702256415238601_5112312438522870734_n.jpg.avif?itok=JynHIjvo"
 },
 {
 "artist": "10cc",
@@ -11547,7 +11590,7 @@ let D=[
 "listeners": 11237,
 "fans": 11237,
 "pic": "https://cdn-images.dzcdn.net/images/artist/eca722222374f3a10dfbd4f67759f640/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 10738018,
 "area": "Indre By",
@@ -11598,7 +11641,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/hexora%2520%25281%2529.png.avif?itok=MUN_s2DW"
 },
 {
 "artist": "Artur Tuznik/Thomas Fonnesbæk/Cornelia Nilsson",
@@ -11616,12 +11659,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/09/Artur-Tuznik-1920-1.jpg"
 },
 {
 "artist": "SALLY DIGE",
@@ -11644,7 +11687,7 @@ let D=[
 "deezer_id": 4267362,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/Sally%20Dige%2001_Photo%20by%20Anni%20Porrasm%C3%A4ki%20%281%29.jpg?itok=tw9OFISc"
 },
 {
 "artist": "Vinterjazz Jam Session",
@@ -11690,7 +11733,7 @@ let D=[
 "deezer_id": 10025370,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/3XB%2520P1.jpg.avif?itok=fvzH9LDP"
 },
 {
 "artist": "Maline",
@@ -11708,12 +11751,12 @@ let D=[
 "listeners": 67,
 "fans": 67,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 318177661,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Maline_foto_af_magnus_munk_t%25C3%25A6kker-1.jpg.avif?itok=_MFUUYBD"
 },
 {
 "artist": "10cc",
@@ -11828,7 +11871,7 @@ let D=[
 "deezer_id": 1059040,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/07/2027.02.18-Mary-Ocher-800x1000.png"
 },
 {
 "artist": "Music House Brønshøj: Hurdy Gurdy",
@@ -11851,7 +11894,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Music%2520House%2520Br%25C3%25B8nsh%25C3%25B8j%25202027-7.png.avif?itok=z3iZlQWP"
 },
 {
 "artist": "Tabloid",
@@ -11915,7 +11958,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -11938,12 +11981,12 @@ let D=[
 "listeners": 47,
 "fans": 47,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": 5484550,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/kristof-05357BW%20%281%29_0.jpg?itok=yqpw9OQS"
 },
 {
 "artist": "Ecco2k",
@@ -12012,7 +12055,7 @@ let D=[
 "deezer_id": 11049226,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_3_1.png.avif?itok=J4Nax8yL"
 },
 {
 "artist": "Bloodred Hourglass",
@@ -12030,7 +12073,7 @@ let D=[
 "listeners": 5813,
 "fans": 5813,
 "pic": "https://cdn-images.dzcdn.net/images/artist/fb51295d2f4e8c2ff16e0e4e99fbdba8/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 3668191,
 "area": "Amager",
@@ -12046,7 +12089,7 @@ let D=[
 "price_max": null,
 "price_text": null,
 "genre": "rock",
-"sold_out": true,
+"sold_out": false,
 "url": "https://www.christianskirke.dk/b/poul-krebs-send-lige-en-engel-68360211",
 "id": "53447f4559",
 "q": "Poul Krebs: Send lige en engel",
@@ -12173,7 +12216,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6aabb17259e22b773fdefc9b/1793024219063/header-tl.jpg?format=1500w"
 },
 {
 "artist": "Vinterjazz: Tegn + Claire Dickson, Marius Wankel & Halfdan Magnus Stefansson",
@@ -12196,7 +12239,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/MSLAH%2520WEB_0.png.avif?itok=BpIEzdFA"
 },
 {
 "artist": "Zinssou Quartet",
@@ -12214,12 +12257,12 @@ let D=[
 "listeners": 5,
 "fans": 5,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 301506291,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252814%2529.png.avif?itok=_-9kIayD"
 },
 {
 "artist": "anamē (SE)",
@@ -12242,7 +12285,7 @@ let D=[
 "deezer_id": 10095674,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/Portrait-800x1000.png"
 },
 {
 "artist": "CKlub EriCKa",
@@ -12265,7 +12308,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Din%2520afsnitstekst%2520%2528Facebook-annonce%2529%2520-%25203.png.avif?itok=B7EMwGXV"
 },
 {
 "artist": "JazzKamikaze",
@@ -12311,7 +12354,7 @@ let D=[
 "deezer_id": 4897988,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/04/Kira_1920.jpg"
 },
 {
 "artist": "LILLE FUCKER",
@@ -12334,7 +12377,7 @@ let D=[
 "deezer_id": 59190442,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/lillefucker.PNG?itok=Bng8jFzl"
 },
 {
 "artist": "Vinterjazz 27. Jam Session – Fonnesbæk & Christoffersen featuring…",
@@ -12352,7 +12395,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -12403,7 +12446,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-03/concerto-copenhagen-london-underground-8-nov-2025-flemmingbojensen-12.jpg?h=e0ba466d&itok=W4dT7r3o"
 },
 {
 "artist": "Palmspree x HUSET præsenterer: Àbáse (HU/DE)",
@@ -12426,7 +12469,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_0_5.png.avif?itok=h9_jRi8j"
 },
 {
 "artist": "Bowery Room Præsenterer: The First Eloi (DE) + Catch The Breeze + Pinemoon",
@@ -12444,12 +12487,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/bfd7cf43-98ea-4ca2-a130-1a4f479f14da.png.avif?itok=KjNiF1Q6"
 },
 {
 "artist": "DATA x Basement",
@@ -12472,7 +12515,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/LTN2611_DATA-FEB27_RAM_Instragramsize.jpg.avif?itok=Zyu0EYeC"
 },
 {
 "artist": "Amble",
@@ -12518,7 +12561,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.02.20-Foo-Fighters-Tribute-1-800x1000.png"
 },
 {
 "artist": "Rosalia De Souza Quarteto 55°",
@@ -12564,7 +12607,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252815%2529.png.avif?itok=9mTF1Bz_"
 },
 {
 "artist": "Vinterjazz: Delphine Joussein CALAMITY + Npaksji",
@@ -12587,7 +12630,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Delphine%2520Union%2520WEB_0.png.avif?itok=bNehOh0F"
 },
 {
 "artist": "Vinterjazz: Seoi Nage [DE] + Special Guests: Killing + Blodmåne",
@@ -12610,7 +12653,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6ae469db0f683b0c4d603485/1796856951861/header-sn.jpg?format=1500w"
 },
 {
 "artist": "Warhammer",
@@ -12679,7 +12722,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/05/MB_Gadd_1920.jpg"
 },
 {
 "artist": "tonser",
@@ -12748,7 +12791,7 @@ let D=[
 "deezer_id": 401235,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Chris%20Cain%2021.2%202027%20B.jpg"
 },
 {
 "artist": "Dogbite [DE] + Support: Heva Vaupel",
@@ -12766,12 +12809,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b193187e6e32504a15226e1/1796821210893/header-db.jpg?format=1500w"
 },
 {
 "artist": "WIKI",
@@ -12794,7 +12837,7 @@ let D=[
 "deezer_id": 5858274,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/34a7e2fe_WIKI_LEAD_%20JABARI_CANADA_hires-wide.jpg?itok=kkNgjU-3"
 },
 {
 "artist": "Whitechapel",
@@ -12840,7 +12883,7 @@ let D=[
 "deezer_id": 9846392,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/Bombargo-ALBUM-Tour-Editable-IG-Post-4x5-1-800x1000.png"
 },
 {
 "artist": "Charlotte Wessels & The Obsessions",
@@ -12932,7 +12975,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/Marek-Konarski-1920.jpg"
 },
 {
 "artist": "Babykoncert med Malene Kjærgaard",
@@ -13001,7 +13044,7 @@ let D=[
 "deezer_id": 126769732,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.02.22-Aevestaden-1-800x1000.png"
 },
 {
 "artist": "Frozen Soul",
@@ -13047,7 +13090,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-03/cover-final-hi-resla-ikkala.jpg?h=a7812bf8&itok=JXBVQSLZ"
 },
 {
 "artist": "Comedy Tragedy Parody - Dominic Fike In Europe",
@@ -13093,7 +13136,7 @@ let D=[
 "deezer_id": 11278844,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/2027.02.23-Mad-Foxes4.png"
 },
 {
 "artist": "Science & Cocktails – The Universe: Reality or Simulation?",
@@ -13162,16 +13205,16 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6aad20a18b6ea3163908aae0/1794478261549/header-ch.jpg?format=1500w"
 },
 {
 "artist": "Open Orchestra – Baltoppen",
 "venue": "Baltoppen LIVE",
 "date": "2027-02-24",
 "time": "17:00",
-"price_min": null,
-"price_max": null,
-"price_text": null,
+"price_min": 170,
+"price_max": 170,
+"price_text": "170 kr.",
 "genre": "klassisk",
 "sold_out": false,
 "url": "https://copenhagenphil.dk/koncerter/open-orchestra-baltoppen/",
@@ -13208,7 +13251,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/F%25C3%25A6llessang_0.png.avif?itok=iDxMVQG_"
 },
 {
 "artist": "Julia Jacklin",
@@ -13254,7 +13297,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-03/anouar-brahem020_s2_photo-marco-borggreve.jpg?h=8a372bdc&itok=CHrS5T2M"
 },
 {
 "artist": "Eivør",
@@ -13264,7 +13307,7 @@ let D=[
 "price_min": 395,
 "price_max": 395,
 "price_text": "395 kr. inkl. gebyr",
-"genre": "rock",
+"genre": "folk",
 "sold_out": false,
 "url": "https://vega.dk/event/eivor-2027-02-24",
 "id": "a821bb8f7b",
@@ -13369,7 +13412,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Andorra.png.avif?itok=IIcprcvO"
 },
 {
 "artist": "Jacob Fischer Hammond Organ Trio – Blues og Big Band",
@@ -13387,12 +13430,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/JacobFischer-1920.jpg"
 },
 {
 "artist": "THE VELVETEERS",
@@ -13410,12 +13453,12 @@ let D=[
 "listeners": 2389,
 "fans": 2389,
 "pic": "https://cdn-images.dzcdn.net/images/artist/bd93278cd31f1748bad8eb59fc290253/250x250-000000-80-0-0.jpg",
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": 11121598,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/Photo%20Mar%2015%202026%2C%209%2039%2005%20AM.jpg?itok=H98A-zT6"
 },
 {
 "artist": "Protomartyr",
@@ -13471,7 +13514,7 @@ let D=[
 "price_min": 220,
 "price_max": 300,
 "price_text": "Voksen 300,- Studerende 220,-",
-"genre": "andet",
+"genre": "klassisk",
 "sold_out": false,
 "url": "https://www.rundetaarn.dk/event/fra-stjerneborg-til-rosenborg-en-aften-i-christian-ivs-koebenhavn/",
 "id": "e42ccf5c6e",
@@ -13502,12 +13545,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/804365677_1068344679453742_188597148645367330_n.jpg.avif?itok=1MmgLhJ7"
 },
 {
 "artist": "Marcin – An Evening With Marcin",
@@ -13553,7 +13596,7 @@ let D=[
 "deezer_id": 187287697,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/2027.02.25-BIG-WETT-800x1000.png"
 },
 {
 "artist": "HUGORM",
@@ -13622,7 +13665,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_e847c8ed1dd64da7b3153b49afddb240~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/ballard_SQ.jpg"
 },
 {
 "artist": "Keisha",
@@ -13714,7 +13757,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b1927b1a137721912d939e9/1796812122901/header-rakta.jpg?format=1500w"
 },
 {
 "artist": "Vinterjazz 27. Caroline Bugala / Thomas Fonnesbæk / Eliel Lazo (FR/DK/CU)",
@@ -13806,7 +13849,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_8.png.avif?itok=OYdL4yi6"
 },
 {
 "artist": "35plus-core: MADSEN & HANSEN / EKS-MÆND / HOLD KÆFT",
@@ -13816,7 +13859,7 @@ let D=[
 "price_min": 100,
 "price_max": 120,
 "price_text": "Forsalg 100 kr. Dørsalg 120 kr.",
-"genre": "folk",
+"genre": "rock",
 "sold_out": false,
 "url": "https://brugbyen.kk.dk/det-sker/35plus-core-madsen-hansen-eks-maend-hold-kaeft",
 "id": "15329d5632",
@@ -13824,12 +13867,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/49fc921a-36a1-4c0c-9985-f6d5150910f1_0.png.avif?itok=brTchQsc"
 },
 {
 "artist": "Operettebar",
@@ -13990,7 +14033,7 @@ let D=[
 "deezer_id": 5637407,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252816%2529.png.avif?itok=AFtd0rib"
 },
 {
 "artist": "Jan Lundgren & Arild Andersen - Spring",
@@ -14013,7 +14056,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_d9dd5dbb63e74c85897535591b529247~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/jan_arild_SQ.jpg"
 },
 {
 "artist": "OKAYNICO",
@@ -14082,7 +14125,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6af1b2617329045203615b18/1794225796955/header-ca-new.jpg?format=1500w"
 },
 {
 "artist": "Utopia",
@@ -14128,7 +14171,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/Anton-Eger-1920.jpg"
 },
 {
 "artist": "DEA MATRONA",
@@ -14146,12 +14189,12 @@ let D=[
 "listeners": 5551,
 "fans": 5551,
 "pic": "https://cdn-images.dzcdn.net/images/artist/de98071d1980648ef9b049ef25dd04da/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 52077002,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/ba6cb6ec_1T0A2882_1_1_50.jpg?itok=WUzuRuxJ"
 },
 {
 "artist": "Total Hip Replacement & Anyankofo DK/GH",
@@ -14192,7 +14235,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -14243,7 +14286,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/klassisk%2520mini%2520web_0.jpg.avif?itok=bSflresO"
 },
 {
 "artist": "Toner fra Badehotellet",
@@ -14330,12 +14373,12 @@ let D=[
 "listeners": 10,
 "fans": 10,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 15058103,
 "area": "Vesterbro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/wide%2520format%2520%25281%2529_0.jpg.avif?itok=Fhw6nAjK"
 },
 {
 "artist": "Teitur & Pernille",
@@ -14381,7 +14424,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/868259807_122289799928182206_3492097400061813150_n_0.jpg.avif?itok=qMuVbC16"
 },
 {
 "artist": "Bygdetrapen (NO)",
@@ -14391,7 +14434,7 @@ let D=[
 "price_min": 200,
 "price_max": 200,
 "price_text": "200 kr.",
-"genre": "andet",
+"genre": "hiphop",
 "sold_out": true,
 "url": "https://www.ticketmaster.dk/event/1278734714",
 "id": "9217a88431",
@@ -14404,7 +14447,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/1080x1350-800x1000.jpg"
 },
 {
 "artist": "DR Big Band elsker Weather Report",
@@ -14445,12 +14488,12 @@ let D=[
 "listeners": 0,
 "fans": 0,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252817%2529.png.avif?itok=Lxnt0TdF"
 },
 {
 "artist": "Guttural Disgorge",
@@ -14542,7 +14585,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_d9dd5dbb63e74c85897535591b529247~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/jan_arild_SQ.jpg"
 },
 {
 "artist": "NEBULAH",
@@ -14611,7 +14654,7 @@ let D=[
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "2026-12-01",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/p%25C3%25A5_sporet_af_proust_hjemmeside_0.png.avif?itok=bI-Si194"
 },
 {
 "artist": "Roxy Jules + Green Tea Bitches",
@@ -14657,7 +14700,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "2026-12-01",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6aaa4a45efd9391a7b749947/1789547468381/header-wb.jpg?format=1500w"
 },
 {
 "artist": "Anders Gaardmand Kvartet",
@@ -14680,7 +14723,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Gaarman-1920.jpg"
 },
 {
 "artist": "Chad & The Chain Gang (UK/DK)",
@@ -14703,7 +14746,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "2026-12-01",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Marc%20%20Chad.jpg"
 },
 {
 "artist": "Dengue Dengue Dengue PE",
@@ -14744,7 +14787,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -14782,7 +14825,7 @@ let D=[
 "price_min": 180,
 "price_max": 180,
 "price_text": "180 kr.",
-"genre": "jazz",
+"genre": "folk",
 "sold_out": false,
 "url": "https://brugbyen.kk.dk/det-sker/jomi-pia-raug-med-frihedskaemperne",
 "id": "f82b67a54b",
@@ -14795,7 +14838,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%252818%2529.png.avif?itok=tEcpniVN"
 },
 {
 "artist": "Toner fra Badehotellet",
@@ -14864,7 +14907,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6ad5dc5a660b5c7c53c9d918/1792401713583/header-tcc.jpg?format=1500w"
 },
 {
 "artist": "Stone Sober + Raw Umbra",
@@ -14882,12 +14925,12 @@ let D=[
 "listeners": 65,
 "fans": 65,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 137250682,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Main%2520Photo%2520_0.jpg.avif?itok=8oGncu7i"
 },
 {
 "artist": "Dead Poet Society",
@@ -15002,7 +15045,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Jan-Harbeck-1920.jpg"
 },
 {
 "artist": "Blanco White",
@@ -15012,7 +15055,7 @@ let D=[
 "price_min": null,
 "price_max": null,
 "price_text": null,
-"genre": "rock",
+"genre": "folk",
 "sold_out": true,
 "url": "https://www.drkoncerthuset.dk/kalender/2027/blanco-white/blanco-white/",
 "id": "661cfc9d25",
@@ -15071,7 +15114,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Brett%20Perkins.jpg"
 },
 {
 "artist": "Saint Etienne – Farewell European Tour",
@@ -15150,7 +15193,7 @@ let D=[
 "price_min": 340,
 "price_max": 340,
 "price_text": "340 kr. inkl. gebyr",
-"genre": "pop",
+"genre": "soul/funk",
 "sold_out": false,
 "url": "https://pumpehuset.dk/koncerter/sasha-keable/",
 "id": "c8ab7bbd68",
@@ -15186,7 +15229,7 @@ let D=[
 "deezer_id": 13681561,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/25a2a8b6_Wishy%20by%20Rian%20Archer%2064%401x_1-1.jpg?itok=F7Xrreb2"
 },
 {
 "artist": "This Is Lorelei",
@@ -15255,7 +15298,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Hjemmeside-coverbillede%2520-%25201400x552%2520%25281%2529.jpg.avif?itok=CsfUZcag"
 },
 {
 "artist": "Mike Andersen - Solo",
@@ -15278,7 +15321,7 @@ let D=[
 "deezer_id": 434525,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Mike%20Andersen%202027%202.jpeg"
 },
 {
 "artist": "60 minutes of The Savage Rose",
@@ -15347,7 +15390,7 @@ let D=[
 "deezer_id": 381397891,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_84c63182272e4b7a9e59330838be82af~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/club_coyote_SQ.jpg"
 },
 {
 "artist": "Cooper Alan",
@@ -15416,7 +15459,7 @@ let D=[
 "deezer_id": 94166992,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/12/2027.03.03-Funky-Times-800x1000.png"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -15462,7 +15505,7 @@ let D=[
 "deezer_id": 56333,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Kid%20Francescoli_2027-1200x630.jpg"
 },
 {
 "artist": "Caroline Bugala/Thomas Fonnesbæk trio",
@@ -15480,12 +15523,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/10/CarolineB-1920.jpg"
 },
 {
 "artist": "SLAGGER LUND",
@@ -15508,7 +15551,7 @@ let D=[
 "deezer_id": 53433642,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/image2-Foto-Adam%20Amsinck.jpg?itok=qhCYXdJa"
 },
 {
 "artist": "Jam Session",
@@ -15577,7 +15620,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/program_billeder/B-Joes%20Blues%20Joint.jpg"
 },
 {
 "artist": "Graveyard & Blues Pills",
@@ -15587,7 +15630,7 @@ let D=[
 "price_min": 360,
 "price_max": 380,
 "price_text": "Forsalg 360 kr. / dørsalg 380 kr.",
-"genre": "metal",
+"genre": "rock",
 "sold_out": false,
 "url": "https://ab-b.dk/k/graveyard-blues-pills/",
 "id": "88daa4d7ce",
@@ -15618,12 +15661,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/809258885_1770638155071526_4049922644465952248_n_0.jpg.avif?itok=NaNQyn2E"
 },
 {
 "artist": "Luisi & Igor Levit",
@@ -15692,7 +15735,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_739b8eb006a740d98dc1c496e73bbd28~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/bob_rockwell_SQ.jpg"
 },
 {
 "artist": "Brujeria [MX/US] + Special Guest: Criminal [CL]",
@@ -15715,7 +15758,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6ab3823e375e334a9b0c9b5c/1790150446274/header-brujeriacriminal.jpg?format=1500w"
 },
 {
 "artist": "Fenja",
@@ -15738,7 +15781,7 @@ let D=[
 "deezer_id": 4772057,
 "area": "Amager",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/fenja%2520web_0.png.avif?itok=_mbOkzwH"
 },
 {
 "artist": "MADSEN",
@@ -15779,12 +15822,12 @@ let D=[
 "listeners": 5316,
 "fans": 5316,
 "pic": "https://cdn-images.dzcdn.net/images/artist/fb2326bcf52b3ed85e23301f3809fbae/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 133632762,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/2027.03.04-Sam-Quealy-800x1000.png"
 },
 {
 "artist": "Sulaf SD",
@@ -15856,29 +15899,6 @@ let D=[
 "img": "https://payload.vega.dk/media/VEGA_Kalender_SlushEyes_2027-1200x630.jpg"
 },
 {
-"artist": "mini SPOILR",
-"venue": "Union",
-"date": "2027-03-05",
-"time": "16:00",
-"price_min": 0,
-"price_max": 0,
-"price_text": "Gratis",
-"genre": "andet",
-"sold_out": false,
-"url": "https://brugbyen.kk.dk/det-sker/mini-spoilr",
-"id": "6b42512333",
-"q": "mini SPOILR",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Nørrebro",
-"seen": "",
-"img": null
-},
-{
 "artist": "60 minutes of The Savage Rose",
 "venue": "Konservatoriets Koncertsal",
 "date": "2027-03-05",
@@ -15922,7 +15942,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/925405893_1696915462221396_1011991874231226524_n.jpg.avif?itok=ThPRdpkn"
 },
 {
 "artist": "Luisi & Igor Levit",
@@ -15991,7 +16011,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_739b8eb006a740d98dc1c496e73bbd28~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/bob_rockwell_SQ.jpg"
 },
 {
 "artist": "KALEO",
@@ -16037,7 +16057,7 @@ let D=[
 "deezer_id": 366562572,
 "area": "Amager",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/karstenskovgaardtrio_fb_0.jpg.avif?itok=KFzjx8XL"
 },
 {
 "artist": "LAY",
@@ -16106,7 +16126,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/Blaze27_banner_FB-EVENT.jpg?itok=XepVnwAv"
 },
 {
 "artist": "INSIDE STRAIGHT",
@@ -16129,7 +16149,7 @@ let D=[
 "deezer_id": 389647,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/10/claus-1920.jpg"
 },
 {
 "artist": "Jersey",
@@ -16221,7 +16241,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-09/foto-niels-hougaard.jpg?h=b473242d&itok=eqb0mHvc"
 },
 {
 "artist": "Workshopkoncert - Mozarts Requiem",
@@ -16290,7 +16310,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/925405893_1696915462221396_1011991874231226524_n.jpg.avif?itok=ThPRdpkn"
 },
 {
 "artist": "Bianca Steck (ES)",
@@ -16300,7 +16320,7 @@ let D=[
 "price_min": 160,
 "price_max": 160,
 "price_text": "160 kr.",
-"genre": "pop",
+"genre": "folk",
 "sold_out": false,
 "url": "https://www.ticketmaster.dk/event/833160764",
 "id": "305a35b2b0",
@@ -16313,7 +16333,7 @@ let D=[
 "deezer_id": 67614582,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/2027.03.06-Bianca-Steck-800x1000.png"
 },
 {
 "artist": "Emma Sehested Høeg",
@@ -16323,7 +16343,7 @@ let D=[
 "price_min": null,
 "price_max": null,
 "price_text": null,
-"genre": "rock",
+"genre": "pop",
 "sold_out": true,
 "url": "https://www.royalarena.dk/all-events/emma-sehested-høeg-tickets-ae1524379",
 "id": "7dd3076c92",
@@ -16405,7 +16425,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_5a2cc2a218fb45d9ab22046356201fb2~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/mandipiri_SQ.jpg"
 },
 {
 "artist": "REZN [US] + Special Guest: Coltaine [DE]",
@@ -16428,7 +16448,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6a6b2a500738ed62ef0b9ba3/1789990796260/header-rezn.jpg?format=1500w"
 },
 {
 "artist": "60 minutes of Mona Moroni",
@@ -16474,7 +16494,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/JE1-1920.jpg"
 },
 {
 "artist": "Mozarts Requiem",
@@ -16553,7 +16573,7 @@ let D=[
 "price_min": null,
 "price_max": null,
 "price_text": null,
-"genre": "rock",
+"genre": "folk",
 "sold_out": false,
 "url": "https://www.drkoncerthuset.dk/kalender/2027/hazlett/hazlett/",
 "id": "ebb0739d69",
@@ -16607,12 +16627,12 @@ let D=[
 "listeners": 9198,
 "fans": 9198,
 "pic": "https://cdn-images.dzcdn.net/images/artist/8fbdae8c4a7ace78a306cfc196cefa48/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 467,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/PaulaEU03.png"
 },
 {
 "artist": "Teddy Swims - The UGLY Tour",
@@ -16658,7 +16678,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/09/Jan-Harbeck-1920.jpg"
 },
 {
 "artist": "Smote + Phil Langero + Poul Erik Nielsen",
@@ -16676,12 +16696,12 @@ let D=[
 "listeners": 710,
 "fans": 710,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 286459,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Pp3.jpg.avif?itok=u9xbu_Ew"
 },
 {
 "artist": "Heather Nova – 2027 The Orchard Tour",
@@ -16760,7 +16780,7 @@ let D=[
 "price_min": 195,
 "price_max": 195,
 "price_text": "195 kr.",
-"genre": "blues",
+"genre": "folk",
 "sold_out": false,
 "url": "https://mojo.dk/comming-events/james-felice-will-lawrense-duo-us",
 "id": "3f6be11c3b",
@@ -16865,7 +16885,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Design%2520uden%2520navn%2520%252822%2529_5.png.avif?itok=fIx0-V56"
 },
 {
 "artist": "The Rocket Man",
@@ -16934,7 +16954,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_4cd271f46dc643aead9f10c0198835ac~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/chris_potter_SQ.jpg"
 },
 {
 "artist": "Dina Ögon",
@@ -17044,12 +17064,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/08/SteffanP-1920.jpg"
 },
 {
 "artist": "Charlotte Adigéry & Bolis Pupul",
@@ -17059,7 +17079,7 @@ let D=[
 "price_min": 270,
 "price_max": 270,
 "price_text": "270 kr. inkl. gebyr",
-"genre": "pop",
+"genre": "elektronisk",
 "sold_out": false,
 "url": "https://vega.dk/event/charlotte-adigery-and-bolis-pupul-2027-03-10",
 "id": "72866a6a0b",
@@ -17072,7 +17092,7 @@ let D=[
 "deezer_id": 417577522,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Charlotte%20Adige%C3%8Cry%20&%20Bolis%20Pupul_2027-1200x630.jpg"
 },
 {
 "artist": "Tjeknavorian & Symphonie Fantastique",
@@ -17164,7 +17184,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_4cd271f46dc643aead9f10c0198835ac~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/chris_potter_SQ.jpg"
 },
 {
 "artist": "Isam B – Institution (20-års jubilæumskoncert)",
@@ -17233,7 +17253,7 @@ let D=[
 "deezer_id": 66365,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/etzel2_markholthusen%202017%20promo%20pic%202%20%281%29.jpg?itok=UrGGLReB"
 },
 {
 "artist": "Chanpan",
@@ -17302,7 +17322,7 @@ let D=[
 "deezer_id": null,
 "area": "Frederiksberg",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/784903538_1049514277842187_3857399748552202898_n.jpg.avif?itok=SVvwo4Im"
 },
 {
 "artist": "INGA BARI + Signal",
@@ -17325,7 +17345,7 @@ let D=[
 "deezer_id": 338775051,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/WEB%2520%252B%2520BILLETTO_4_0.png.avif?itok=aptuUq6w"
 },
 {
 "artist": "Wacken Metal Battle 2027",
@@ -17348,7 +17368,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6af59f8f4400871452fabd2a/1794482933960/KBH-EVENT.jpg?format=1500w"
 },
 {
 "artist": "DR Big Band & Folkemusik Galla – En Nordisk Odyssé",
@@ -17389,12 +17409,12 @@ let D=[
 "listeners": 5,
 "fans": 5,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 346487391,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/2_4.jpg.avif?itok=O-aQC9_d"
 },
 {
 "artist": "Chris Potter Trio feat. Matt Brewer & Kendrick Scott",
@@ -17417,7 +17437,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_4cd271f46dc643aead9f10c0198835ac~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/chris_potter_SQ.jpg"
 },
 {
 "artist": "Getdown Services",
@@ -17463,7 +17483,7 @@ let D=[
 "deezer_id": 955,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/11/2027.03.12-Mad-Caddies-Feed-800x1000.png"
 },
 {
 "artist": "Michael® Starring Ben - Direct From The West End",
@@ -17504,12 +17524,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nordvest",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/punk-rock-riot-1400x552.png.avif?itok=CJrSwVEe"
 },
 {
 "artist": "Simone Tang",
@@ -17532,7 +17552,7 @@ let D=[
 "deezer_id": 8542094,
 "area": "Brønshøj",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/simone_tang_1200_554.png.avif?itok=Tk7D4lBF"
 },
 {
 "artist": "Coco Zhao",
@@ -17555,7 +17575,7 @@ let D=[
 "deezer_id": 260970,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/10/Coco-1920.jpg"
 },
 {
 "artist": "Tjeknavorian & Symphonie Fantastique",
@@ -17619,12 +17639,12 @@ let D=[
 "listeners": 5,
 "fans": 5,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Facebook%2520header%2520%25284%2529_0.jpg.avif?itok=wacotGzQ"
 },
 {
 "artist": "Oh Hiroshima (SE) + TÖRZS (HU)",
@@ -17647,7 +17667,7 @@ let D=[
 "deezer_id": 1491684,
 "area": "Frederiksberg",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Oh%2520Hi%2520Promo%252002%25202026.jpg.avif?itok=506HC5Qe"
 },
 {
 "artist": "Artigeardit",
@@ -17762,16 +17782,16 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_1d3a9f5127fa414385508d1ce6b5bc22~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/korb3_SQ.jpg"
 },
 {
 "artist": "MOSHPIT MAYHEM 5: Social Decline + Terrorpy + Sola Mortem + Mite",
 "venue": "Ungdomshuset",
 "date": "2027-03-13",
 "time": "20:00",
-"price_min": null,
-"price_max": null,
-"price_text": "80",
+"price_min": 80,
+"price_max": 80,
+"price_text": "80 kr.",
 "genre": "rock",
 "sold_out": false,
 "url": "https://www.ungdomshuset.dk/kalender/0425324174011902893514",
@@ -17780,7 +17800,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Nordvest",
@@ -17854,7 +17874,7 @@ let D=[
 "deezer_id": 96635632,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.03.13-Tomode1-800x1000.png"
 },
 {
 "artist": "Frederik Ø",
@@ -17900,7 +17920,7 @@ let D=[
 "deezer_id": 260970,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/10/Coco-1920.jpg"
 },
 {
 "artist": "Fuglen Pippin og den musikalske samling",
@@ -17923,7 +17943,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Sk%25C3%25A6rmbillede%25202026-11-26%2520kl.%252013.09.02_0.png.avif?itok=RCZcW938"
 },
 {
 "artist": "Forårsfornemmelser og tidens ende",
@@ -18038,7 +18058,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/11/Janus_1920.jpg"
 },
 {
 "artist": "Babykoncert med Malene Kjærgaard",
@@ -18153,7 +18173,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-03/split_fischer_avdeeva.jpg?h=908b9669&itok=elxBTPKT"
 },
 {
 "artist": "Inge Andersen Trio",
@@ -18268,7 +18288,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6abd6eee833d0a17bd94251d/1790800282259/header-thulcandra.png?format=1500w"
 },
 {
 "artist": "Alberte Winding & Danmarks Underholdningsorkester",
@@ -18314,7 +18334,7 @@ let D=[
 "deezer_id": 1634629,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/09/1080_1350-800x1000.png"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -18383,7 +18403,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/01/Kjeldv2_1920.jpg"
 },
 {
 "artist": "DR Vokalensemblets påskekoncert",
@@ -18429,7 +18449,7 @@ let D=[
 "deezer_id": 154257272,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/web%2520skabelon_0_5.jpg.avif?itok=pPCfG3aF"
 },
 {
 "artist": "LARS VIRKLI & F L E M M I N G – MELLEM OS TOUR",
@@ -18447,12 +18467,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/1400%2520x%2520552%2520%25283%2529_2.png.avif?itok=-g_4KCnX"
 },
 {
 "artist": "Prokofjev & Piazzolla",
@@ -18493,7 +18513,7 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
@@ -18590,7 +18610,7 @@ let D=[
 "deezer_id": 11870749,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://payload.vega.dk/media/VEGA_Kalender_Ruby%20Haunt_2026-1200x630.jpg"
 },
 {
 "artist": "Soft Analog (TR)",
@@ -18613,7 +18633,7 @@ let D=[
 "deezer_id": 75900882,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/12/2027.03.18-Soft-Analog-800x1000.png"
 },
 {
 "artist": "Wolfgang Muthspiel Chamber Trio",
@@ -18636,7 +18656,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_bb27c08e3dd14f1fa06225c580e6995b~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/wolfgang2_SQ.jpg"
 },
 {
 "artist": "John Carroll Kirby – Piano Works Europe Tour 2027",
@@ -18682,7 +18702,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/01/Kjeldv2_1920.jpg"
 },
 {
 "artist": "Nessa Barrett",
@@ -18728,7 +18748,7 @@ let D=[
 "deezer_id": null,
 "area": "Vesterbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/BeatDage2027_SoMe001_web_03_0.jpg.avif?itok=altj4vL9"
 },
 {
 "artist": "Nielsens 5.",
@@ -18792,7 +18812,7 @@ let D=[
 "listeners": 18396,
 "fans": 18396,
 "pic": "https://cdn-images.dzcdn.net/images/artist/111e1c77050634d4bef2425da264441c/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 632970,
 "area": "Amager",
@@ -18843,7 +18863,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_bb27c08e3dd14f1fa06225c580e6995b~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/wolfgang2_SQ.jpg"
 },
 {
 "artist": "Fimiguerrero",
@@ -18912,7 +18932,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/01/Kjeldv2_1920.jpg"
 },
 {
 "artist": "Tip On In med Oscar Mukherjee",
@@ -18935,7 +18955,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Tip%20On%20In.jpg"
 },
 {
 "artist": "Ulla Abdullas CocobongoBand: Sille Krokodille-show (3-9 år)",
@@ -18953,12 +18973,12 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": true,
+"deal": false,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Brønshøj",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/ulla_abdulla_hjemmeside.png.avif?itok=L4BfbKfc"
 },
 {
 "artist": "Bjørn Eidsvåg med band",
@@ -19027,7 +19047,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://static1.squarespace.com/static/5a967f653c3a538b735efaa4/5a9ea53cec212d0cc09ee048/6b25977da47f4814c95f0402/1797626095221/header-ff.jpg?format=1500w"
 },
 {
 "artist": "Hermanos Gutiérrez",
@@ -19073,7 +19093,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/10/2027.03.20-ACDC-Powerjam-800x1000.png"
 },
 {
 "artist": "Søren Bebe Trio",
@@ -19096,7 +19116,7 @@ let D=[
 "deezer_id": 301564,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://static.wixstatic.com/media/0171dd_8d7a514c33e74e61a6119f42a89eb3d7~mv2.jpg/v1/fill/w_748,h_748,al_c,q_85/bebe-trio_SQ.jpg"
 },
 {
 "artist": "Trentemøller",
@@ -19165,7 +19185,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2025/10/zapolskadesign_snorre-1920.jpg"
 },
 {
 "artist": "THREE FOR SILVER",
@@ -19188,7 +19208,7 @@ let D=[
 "deezer_id": 6397102,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://loppen.dk/sites/default/files/styles/wide-image/public/DSC04138.jpg?itok=XjUqYdXy"
 },
 {
 "artist": "Trepac",
@@ -19234,7 +19254,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://mojo.dk/images/com_eventbooking/Umberto%20Porcaro%20Band%202.jpg"
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -19257,7 +19277,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Hjemmeside%2520%2528Nyt%2520format%2529%2520%25282%2529_0.png.avif?itok=L1QbTFjB"
 },
 {
 "artist": "Klassiske Minikoncerter",
@@ -19280,7 +19300,7 @@ let D=[
 "deezer_id": null,
 "area": "Østerbro",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/Hjemmeside%2520%2528Nyt%2520format%2529%2520%25282%2529_0.png.avif?itok=L1QbTFjB"
 },
 {
 "artist": "Bjørn Eidsvåg med band",
@@ -19326,7 +19346,7 @@ let D=[
 "deezer_id": 13429791,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/12/2027.03.21-Solemn-Brigham-800x1000-1.png"
 },
 {
 "artist": "Hermanos Gutiérrez",
@@ -19395,7 +19415,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2023/08/Andreas-1920.jpg"
 },
 {
 "artist": "Chase Matthew",
@@ -19464,7 +19484,7 @@ let D=[
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.kb.dk/sites/default/files/styles/rdl_social_media/public/2026-03/trio-con-brio-2023-by-nikolaj-lund-13.jpg?h=ba9ba60e&itok=5S7YL9-o"
 },
 {
 "artist": "Alizade",
@@ -19528,12 +19548,12 @@ let D=[
 "listeners": 19401,
 "fans": 19401,
 "pic": "https://cdn-images.dzcdn.net/images/artist/b2032dd2e5f538c803b16be568ec6085/250x250-000000-80-0-0.jpg",
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": 1709547,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/12/2027.03.23-Slow-Magic-Feed-799x999.png"
 },
 {
 "artist": "Bryggen Synger Sammen",
@@ -19556,7 +19576,7 @@ let D=[
 "deezer_id": null,
 "area": "Amager",
 "seen": "",
-"img": null
+"img": "https://brugbyen.kk.dk/sites/default/files/styles/event_hero_desktop/public/F%25C3%25A6llessang_0.png.avif?itok=iDxMVQG_"
 },
 {
 "artist": "Carcass",
@@ -19589,7 +19609,7 @@ let D=[
 "price_min": null,
 "price_max": null,
 "price_text": null,
-"genre": "andet",
+"genre": "hiphop",
 "sold_out": false,
 "url": "https://www.ticketmaster.dk/event/bexblu--paul-stephan-uk--billetter/940402651",
 "id": "22d8e4e51c",
@@ -19602,7 +19622,7 @@ let D=[
 "deezer_id": null,
 "area": "Nørrebro",
 "seen": "",
-"img": null
+"img": "https://rust.dk/wp-content/uploads/2026/12/2027.03.24-Bexblu-Paul-Stephan-800x1000-1.png"
 },
 {
 "artist": "Jam Night @ The Drop",
@@ -19689,15 +19709,15 @@ let D=[
 "listeners": null,
 "fans": null,
 "pic": null,
-"deal": false,
+"deal": true,
 "spotify_id": null,
 "deezer_id": null,
 "area": "Indre By",
 "seen": "",
-"img": null
+"img": "https://www.lafontaine.dk/wp-content/uploads/2024/09/Fini-1920.jpg"
 }
 ];
-const SNAP="23. december 2026 kl. 16:22";
+const SNAP="23. december 2026 kl. 21:10";
 const START="2026-12-23",END="2027-03-24";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19710,7 +19730,17 @@ const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
 const vb=e=>e.venue.split(' – ')[0];
 const free=e=>e.price_min===0&&!e.price_max;
-const ptxt=e=>free(e)?'Gratis':e.price_min!=null?(e.price_max&&e.price_max>e.price_min?'fra '+kr(e.price_min):kr(e.price_min)):'Pris kan ikke hentes';
+// Anonym statistik hos GoatCounter: ingen cookies, intet gemt på enheden, og aldrig navne, søgeord eller favoritter.
+// GC er kontoens kode (fx 'kbhlive' for kbhlive.goatcounter.com). Tom = der sendes intet.
+const GC='';
+const COUNTS=GC&&location.hostname.endsWith('.github.io')&&!navigator.globalPrivacyControl;
+function tael(navn,side){
+ if(!COUNTS)return;
+ const i=new Image();i.referrerPolicy='no-referrer';
+ i.src=`https://${GC}.goatcounter.com/count?p=${encodeURIComponent(navn)}${side?'':'&e=true'}&rnd=${Math.random().toString(36).slice(2)}`;
+}
+tael(navigator.standalone===true||matchMedia('(display-mode:standalone)').matches?'/app':'/browser',true);
+const ptxt=e=>free(e)?'Gratis':e.price_min!=null?(e.price_max&&e.price_max>e.price_min?'fra '+kr(e.price_min):kr(e.price_min)):e.sold_out?'Udsolgt':'Pris kan ikke hentes';
 const pnote=e=>{const n=free(e)||e.price_text===ptxt(e)?'':priceNote(e.price_text,e.price_min);return n?`<small>${esc(n)}</small>`:''};
 const longd=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+'. '+MO[d.getMonth()]};
 // "I dag" regnes i København, uanset enhedens tidszone
@@ -19740,7 +19770,25 @@ const genres=Object.keys(gc).sort((a,b)=>(a==='andet')-(b==='andet')||gc[b]-gc[a
 const MONTHS=[];for(let d=new Date(pd(FROM).getFullYear(),pd(FROM).getMonth(),1);iso(d)<=END;d.setMonth(d.getMonth()+1))MONTHS.push(iso(d).slice(0,7));
 const mname=k=>{const[y,m]=k.split('-').map(Number);return cap(MO[m-1])+' '+y};
 $('sum').textContent=cap(longd(TODAY));
-$('snap').textContent='Opdateret '+SNAP;$('copy').textContent='KBH/LIVE © '+TODAY.slice(0,4);
+// "Gem som app": kun på telefon i en browser. Knappen tager datoens plads; i selve appen er datoen tilbage
+{const ua=navigator.userAgent,ios=/iPhone|iPod/.test(ua),and=/Android.*Mobile/.test(ua);
+ const app=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,inde=/FBAN|FBAV|FB_IAB|Instagram/.test(ua);
+ if((ios||and)&&!app){
+  const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const L=[];
+  if(inde)L.push([`Åbn siden i ${ios?'Safari':'Chrome'} via menuen her i appen`,'']);
+  if(ios)L.push(['Tryk på <b>Del</b>. Kan du ikke se den, så tryk på <b>···</b> først',ic('<path d="M12 3v12M8 7l4-4 4 4M8 10.5H5.5v10h13v-10H16"/>')],
+   ['Rul ned, og vælg <b>Føj til hjemmeskærm</b>',ic('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/>')],['Tryk på <b>Tilføj</b>','']);
+  else L.push(['Tryk på browserens menu',ic('<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="3.6"/>')],['Vælg <b>Føj til startskærm</b>',ic('<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 8.5v7M8.5 12h7"/>')],['Bekræft','']);
+  $('gbl').innerHTML=L.map(([s,i])=>`<li><span>${s}</span>${i}</li>`).join('');
+  if(ios)$('gbn').textContent='Favoritter fra browseren følger ikke med over i appen.';
+  $('sum').hidden=true;$('gem').hidden=false;
+  const gb=$('gb');
+  $('gem').addEventListener('click',()=>{tael('gem-som-app');gb.showModal()});
+  $('gbx').addEventListener('click',()=>gb.close());
+  gb.addEventListener('click',ev=>{if(ev.target!==gb)return;const r=gb.getBoundingClientRect();if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right)gb.close()});
+ }}
+$('stat').hidden=!GC;$('snap').textContent='Opdateret '+SNAP;$('copy').textContent='KBH/LIVE © '+TODAY.slice(0,4);
 
 // Fanen (view) bestemmer, hvad man ser; de øvrige felter er filtre, der snævrer ind i alle faner.
 const st={view:'home',time:'',deals:false,favs:false,ann:false,q:'',genres:[],venues:[],month:'',day:'',maxPrice:'',hideSold:false,noKids:false,noChurch:false,noOther:false};
@@ -19784,6 +19832,7 @@ function syncTabs(){
 }
 // Skift fane. push: læg den i historikken, så Tilbage går til forrige fane i stedet for væk fra siden
 function setView(v,push){
+ if(push)tael('fane-'+v);
  if(hv==='deals'&&v!=='deals'||v==='home')st.deals=false;
  st.view=v==='week'||v==='deals'?'all':v;Object.assign(st,viewFlags(v));if(v==='deals')st.deals=true;if(st.time)st.day=st.month='';hv=v;
  if(push){if(cpOpen()){cpPushed=false;hideCp(true)}shared=null;const h=v==='home'?location.pathname+location.search:'#v='+v;if(location.hash!==(v==='home'?'':'#v='+v))history.pushState(null,'',h)}
@@ -19978,7 +20027,7 @@ function acts(e){
   (/^https?:\/\//i.test(e.url||'')?`<a class="btn tix" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Billetter til ${n}">Billetter${ARR}</a>`:'')+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></div>`;
 }
-const badges=e=>(NEW.has(e.id)?'<span class="bd new" title="Ny siden dit sidste besøg">Ny</span>':'')+(e.deal?'<span class="bd deal">God pris</span>':'')+(e.sold_out?'<span class="bd out">Udsolgt</span>':'');
+const badges=e=>(NEW.has(e.id)?'<span class="bd new" title="Ny siden dit sidste besøg">Ny</span>':'')+(e.deal?'<span class="bd deal">God pris</span>':'')+(e.sold_out&&e.price_min!=null?'<span class="bd out">Udsolgt</span>':'');
 const gattr=(g,e)=>`data-id="${esc(e.id)}" data-ids="${esc(g.events.map(x=>x.id).join(' '))}"`;
 // Registerrække: TID · KUNSTNER · SPILLESTED · GENRE · PRIS + handlinger. På smalle skærme to linjer.
 // grouped: under en dagsoverskrift viser venstre kolonne klokkeslæt i stedet for dato.
@@ -20027,7 +20076,7 @@ function tile(g,e,day){
  return `<li class="tile${e.sold_out?' out':''}${past(e)?' past':''}" ${gattr(g,e)}>${hero(e)}${day===e.date?(e.time?`<span class="tdate">${esc(e.time)}</span>`:''):`<span class="tdate">${d.getDate()}. ${MO[d.getMonth()].slice(0,3)} <small>${WD[d.getDay()].slice(0,3)}${e.time?' '+esc(e.time):''}</small></span>`}`+
   `<button class="btn fav" type="button" data-fav="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="Favorit: ${n}">${HEART}</button>`+
   `<h3><button type="button" data-open="${esc(e.id)}" aria-haspopup="dialog">${n}</button></h3><p class="tv">${esc(vb(e))}${more?` · <span class="nw">+${more} ${more===1?'dato':'datoer'}</span>`:''}</p>`+
-  `<p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span>${e.deal&&!st.deals?'<span class="bd deal">God pris</span>':''}${e.sold_out?'<span class="bd out">Udsolgt</span>':''}</p>`+
+  `<p class="tp ${e.price_min==null?'unk':''}">${gtag(e.genre)}<span>${esc(ptxt(e))}</span>${e.deal&&!st.deals?'<span class="bd deal">God pris</span>':''}${e.sold_out&&e.price_min!=null?'<span class="bd out">Udsolgt</span>':''}</p>`+
   `<button class="btn mo" type="button" data-more="${esc(e.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="km" aria-label="Flere valg for ${n}">${MORE}</button></li>`;
 }
 // Forsidens hovednavn: billede og navnet som plakat
@@ -20059,13 +20108,16 @@ function drawHome(P,S){
   if(own&&S.tonight.total>T.length)h+=`<div class="nx">${see('tonight',S.tonight.total,'koncerter i dag').replace('Se alle (','Alle i dag (')}</div>`;
   h+='</section>';
  }
+ // Dine egne kommende koncerter: grunden til at kigge forbi igen. Kun, når man har nogen
+ const mine=D.filter(e=>favs.has(e.id)),near=mine.filter(e=>e.date<=iso(add(pd(TODAY),14))).slice(0,4);
+ if(near.length&&!filterCount(st))h+=sec('favs','Dine koncerter','De næste to uger',asTiles()?tiles(near.map(e=>({events:[e]})),best):`<ol class="ev">${near.map(e=>row(e)).join('')}</ol>`,mine.length,'favoritter');
  if(week.length)h+=sec('week','Denne uge','',rows(byWhen(week)),S.week.total,'koncerter de næste 7 dage');
- if(S.deals.items.length)h+=sec('deals','God pris','Kendte navne til lav pris og billige aftener på små scener',rows(byWhen(asTiles()?S.deals.items.slice(0,4):S.deals.items)),S.deals.total,'koncerter til god pris');
+ if(S.deals.items.length)h+=sec('deals','God pris','Kendte navne til lav pris og billige aftener',rows(byWhen(asTiles()?S.deals.items.slice(0,4):S.deals.items)),S.deals.total,'koncerter til god pris');
  if(!h&&!P.length){$('list').innerHTML=emptyHtml();return}
  h+=allLink(S.all.total);
  $('list').innerHTML=h;
  // Skiftet mellem liste og billeder står ved den første liste, det gælder for
- const hd=$('list').querySelector('[aria-labelledby=h-week] .sech,[aria-labelledby=h-deals] .sech');if(hd)hd.append($('lay'));else $('lay').hidden=true;
+ const hd=$('list').querySelector('[aria-labelledby=h-favs] .sech,[aria-labelledby=h-week] .sech,[aria-labelledby=h-deals] .sech');if(hd)hd.append($('lay'));else $('lay').hidden=true;
 }
 // Kolonneoverskrift og dagsoverskrift med stort dagstal
 const colh=t=>`<div class="colh" aria-hidden="true"><span>${t}</span><span>Kunstner</span><span>Spillested</span><span>Genre</span><span>Pris</span></div>`;
@@ -20128,9 +20180,10 @@ function pickDate(li,id){
  t.innerHTML=li.classList.contains('card')?card(g,e):li.classList.contains('tile')?tile(g,e):row(e,li.dataset.gr||false,g);
  const n=t.content.firstElementChild;li.replaceWith(n);return n;
 }
+let q0T=0;
 function setQ(v){$('q').value=st.q=v;$('qx').hidden=!v}
 let qT=0; // vent, til man holder en kort pause, så lange lister ikke tegnes om for hvert tastetryk
-$('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;clearTimeout(qT);qT=setTimeout(draw,120)});
+$('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;clearTimeout(qT);qT=setTimeout(draw,120);clearTimeout(q0T);q0T=setTimeout(()=>{if(st.q.trim().length>2&&!$('list').querySelector('[data-open]'))tael('soegning-uden-hit')},2000)});
 $('q').addEventListener('keydown',ev=>{if(ev.key==='Enter')$('q').blur()});
 $('qx').addEventListener('click',()=>{setQ('');draw();$('q').focus()});
 // "/" fokuserer søgefeltet, men ikke mens man skriver i et felt
@@ -20153,11 +20206,12 @@ $('list').addEventListener('click',ev=>{
  toggleFav(b.dataset.fav,b);
 });
 function toggleFav(id,b){
- favs.has(id)?favs.delete(id):favs.add(id);saveFavs();
+ favs.has(id)?favs.delete(id):(favs.add(id),tael('favorit'));saveFavs();
  if(st.favs){const i=b?[...$('list').querySelectorAll('[data-fav]')].indexOf(b):-1;draw();if(b)($('list').querySelectorAll('[data-fav]')[i]||curTab()).focus()}
  else{syncTabs();shareUi()}
  for(const x of document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`))x.setAttribute('aria-pressed',favs.has(id));
 }
+document.addEventListener('click',ev=>{if(ev.target.closest?.('a.tix'))tael('billetter')},true);
 // "Se alle" på forsiden: åbn den fulde liste med det tilsvarende filter
 function seeAll(k){
  if(k==='tomorrow'){setView('all',true);st.day=iso(add(pd(TODAY),1))}else setView(k,true);
@@ -20301,7 +20355,7 @@ km.addEventListener('click',ev=>{
  const act=a.dataset.act;
  if(act==='lyt')listen(e,liOf(e.id));
  else if(act==='spot')window.open(spotifyUrl(e.q||e.artist),'_blank','noopener');
- else if(act==='tix')window.open(e.url,'_blank','noopener');
+ else if(act==='tix'){tael('billetter');window.open(e.url,'_blank','noopener');}
  else if(act==='cal')addToCal(e);
  else if(act==='share')shareK(e);
  else copyLink(kUrl(e));
@@ -20320,6 +20374,7 @@ function dlIcs(name,text){
  return true;
 }
 function addToCal(e){
+ tael('kalender');
  if(dlIcs((e.artist.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,40)||'koncert')+'-'+e.date+'.ics',icsText(e,icsStamp(new Date()))))say(CHECK+'<span>Kalenderfil hentet</span>');
 }
 // Alle favoritter i én kalenderfil, i datoorden
@@ -20328,6 +20383,7 @@ function favsToCal(){
  if(dlIcs('kbhlive-favoritter.ics',icsCalendar(xs,icsStamp(new Date()))))say(CHECK+`<span>Kalenderfil med ${xs.length} ${xs.length===1?'koncert':'koncerter'} hentet</span>`);
 }
 function shareK(e){
+ tael('del');
  const url=kUrl(e);
  // Kaldes direkte i klikket, så browseren ser det som brugerhandling
  navigator.share({title:e.artist+' · KBH/LIVE',text:e.artist+' · '+vb(e)+' · '+cap(longd(e.date))+(e.time?' kl. '+e.time:''),url}).catch(err=>{if(err&&err.name!=='AbortError')copyLink(url)});
@@ -20389,6 +20445,7 @@ function cpNav(){
 WIDE.addEventListener('change',()=>{if(cpOpen()&&cpSide&&!WIDE.matches){cpMode(false);cpSync()}});
 // Lyt: på brede skærme i sidepanelet, ellers i det lille panel nederst
 function listen(e,li){
+ tael('lyt');
  if(!WIDE.matches){openLp(e);return}
  if(cpId!==e.id)openCp(e.id,li);
  if(cpId===e.id){const b=cpc.querySelector('[data-play]');if(b)b.parentNode.innerHTML=player(e);cpc.querySelector('.cpl')?.scrollIntoView({block:'nearest'})}
@@ -20452,6 +20509,7 @@ function showCp(id,play,li,step){
  morph(h,go,()=>cpc.querySelector('.cpi'));
 }
 function openCp(id,li){
+ tael('koncert-aabnet');
  // Browseren må ikke selv rulle listen, når man går tilbage: den husker stedet fra før, siden skiftede bredde
  if(!cpOpen())history.scrollRestoration='manual';
  if(cpOpen()){history.replaceState(null,'',kHash(id));showCp(id,true);return}
