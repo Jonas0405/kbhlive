@@ -445,10 +445,14 @@ body.lpo .foot{padding-bottom:calc(var(--lph,0px) + 28px)}
 .cards{list-style:none;margin:0;padding:0}
 /* Billede. Bag det (og i stedet for det, når der intet er) ligger en trykt plakat: navnet sat i linjer på genrens farve */
 .hero{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--pc);color:#000;border:1px solid var(--line)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .5s}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .5s,opacity .25s}
 @media(hover:hover){.tile:hover .hero img{transform:scale(1.03)}}
 .tile:focus-within .hero img{transform:scale(1.03)}
 .hero img.bad{display:none}
+/* Mens billedet hentes: en rolig mørk flade, som billedet toner frem på. Plakaten vises kun, når der intet billede er */
+.hero.pic{background:var(--hover)}
+.hero.pic .pst{visibility:hidden}
+.hero.pic:not(.ok) img{opacity:0}
 .pst{display:block;width:100%;height:100%;font-family:var(--sans);font-weight:900;fill:currentColor}
 .hero .pst{position:absolute;inset:0;padding:44px 12px 12px}
 /* Hver anden plakat er trykt omvendt, så en aften med ens genre ikke bliver én flade */
@@ -1193,29 +1197,6 @@ if (typeof module !== 'undefined') module.exports = { ticketLinks, upcoming, wee
 
 {
 let D=[
-{
-"artist": "Christmas Blues Jam w/ Alain Apaloo",
-"venue": "Mojo Blues Bar",
-"date": "2026-12-24",
-"time": "23:00",
-"price_min": 0,
-"price_max": 0,
-"price_text": "Gratis",
-"genre": "blues",
-"sold_out": false,
-"url": "https://mojo.dk/comming-events/christmas-blues-jam-w-alain-apaloo",
-"id": "873afba9cd",
-"q": "Christmas Blues Jam w/ Alain Apaloo",
-"listeners": null,
-"fans": null,
-"pic": null,
-"deal": false,
-"spotify_id": null,
-"deezer_id": null,
-"area": "Indre By",
-"seen": "2026-12-01",
-"img": "https://mojo.dk/images/com_eventbooking/program_billeder/mojo%20julebillede.webp"
-},
 {
 "artist": "Delta Blues Band opv Jake Green",
 "venue": "Mojo Blues Bar",
@@ -2356,7 +2337,7 @@ let D=[
 "price_max": 1495,
 "price_text": "255 - 1.495 kr. inkl. serviceomkostninger",
 "genre": "klassisk",
-"sold_out": true,
+"sold_out": false,
 "url": "https://www.kglteater.dk/koncert/2627/nytaarskoncert-i-operaen-2026/",
 "id": "c66fd37fe9",
 "q": "Nytårskoncert i Operaen 2026",
@@ -38341,8 +38322,8 @@ let D=[
 "img": "https://www.kglteater.dk/media/sawhu5wz/blichfeldt-2.jpeg?width=1200&height=630&format=webp&v=1dd8d47dd4c1c10"
 }
 ];
-const SNAP="24. december 2026 kl. 15:45";
-const START="2026-12-24",END="2027-12-24";
+const SNAP="25. december 2026 kl. 12:11";
+const START="2026-12-25",END="2027-12-25";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -38678,8 +38659,23 @@ function row(e,grouped,g){
   `<div class="m"><div class="v">${esc(e.venue)}</div>${gtag(e.genre)?`<div class="gn">${gtag(e.genre)}</div>`:''}<div class="p ${pr}"><span class="pv">${esc(ptxt(e))}</span>${det}</div></div>`+
   acts(e)+(ds?`<div class="dsw">${ds}</div>`:'')+`</li>`;
 }
-// Billeder, der ikke kan hentes, skjules, så plakaten bagved står tilbage
-document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('hero'))t.classList.add('bad')},true);
+// Billeder, der ikke kan hentes, skjules, så plakaten bagved kommer frem. Hentede toner ind (.ok)
+const GOTPIC=new Set(); // hentet før: vises med det samme, når listen tegnes om
+for(const ty of ['load','error'])document.addEventListener(ty,ev=>{
+ const t=ev.target,h=t&&t.tagName==='IMG'&&t.parentNode;if(!h||!h.classList?.contains('hero'))return;
+ if(ty==='load'){GOTPIC.add(t.getAttribute('src'));h.classList.add('ok')}else{t.classList.add('bad');h.classList.remove('pic')}
+},true);
+// Listens billeder hentes i god tid, før man når dem: én skærm frem fra start og fire, når man er begyndt at rulle.
+// Browserens egen loading=lazy venter for længe på telefoner. Kortet (li) iagttages, for indholdet er slået fra uden for skærmen
+let picIo=null,picAhead=100;
+const loadPic=i=>{i.src=i.dataset.src;i.removeAttribute('data-src')};
+function watchPics(){
+ picIo?.disconnect();
+ const io=picIo=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){io.unobserve(x.target);x.target.querySelectorAll('img[data-src]').forEach(loadPic)}},{rootMargin:`100% 0px ${picAhead}% 0px`});
+ $('list').querySelectorAll('img[data-src]').forEach(i=>io.observe(i.closest('li')));
+}
+new MutationObserver(watchPics).observe($('list'),{childList:true,subtree:true});
+addEventListener('scroll',()=>{picAhead=400;watchPics()},{once:true,passive:true});
 // Plakat: navnet sat i linjer, der fylder bredden (posterLines i logic.js). h: højde i forhold til bredden 100.
 const POSTER=new Map();
 function poster(e,h,cls){
@@ -38691,10 +38687,12 @@ function poster(e,h,cls){
 const pcol=e=>gcol(e.genre||'andet')===GCOL.andet?'#dcdcdc':gcol(e.genre);
 const isUrl=u=>/^https:\/\//.test(u||'');
 const hasImg=e=>isUrl(e.img)||isUrl(e.pic); // spillestedets billede, ellers Deezers (kun ved sikkert match)
-// Pynt: aria-hidden. Plakaten ligger bag billedet, så feltet aldrig står tomt, mens det hentes, eller hvis det fejler
+// Pynt: aria-hidden. Plakaten ligger bag billedet og kommer frem, hvis det fejler. I listen venter adressen i data-src (watchPics)
+// Sanity leverer selv en mindre udgave (0,2 MB i stedet for 2)
+const thumb=u=>/^https:\/\/cdn\.sanity\.io\/[^?]+$/.test(u)?u+'?w=1000&auto=format':u;
 function hero(e,cls,h){
- const src=isUrl(e.img)?e.img:isUrl(e.pic)?e.pic:'',neg=!src&&parseInt(e.id.slice(-2),16)%5<2;
- return `<span class="hero${neg?' neg':''}${cls?' '+cls:''}" aria-hidden="true" style="--pc:${pcol(e)}">${poster(e,h||62)}${src?`<img src="${esc(src)}" alt="" ${cls==='cpi'?'':'loading="lazy" '}decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
+ const src=thumb(isUrl(e.img)?e.img:isUrl(e.pic)?e.pic:''),got=GOTPIC.has(src),neg=!src&&parseInt(e.id.slice(-2),16)%5<2;
+ return `<span class="hero${neg?' neg':''}${src?' pic':''}${got?' ok':''}${cls?' '+cls:''}" aria-hidden="true" style="--pc:${pcol(e)}">${poster(e,h||62)}${src?`<img ${cls==='cpi'||got?'':'data-'}src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
 }
 // Plakatkort til billedvisningen: billede, dato og hjerte i hjørnerne, navn, sted og pris. Tryk åbner koncerten.
 // day: står kortet under en dagsoverskrift, vises kun klokkeslættet
@@ -39106,6 +39104,7 @@ function drawCp(e,play){
   ['cal',canShare?'share':'copy'].map(a=>`<button class="btn" type="button" data-cpa="${a}" aria-label="${{cal:'Tilføj til kalender',share:'Del koncert',copy:'Kopiér link'}[a]}" title="${{cal:'Tilføj til kalender',share:'Del koncert',copy:'Kopiér link'}[a]}">${km.querySelector(`[data-act=${a}] svg`).outerHTML}</button>`).join('')+`</div>`+
   `<div class="cpl">${has?(play?player(e):`<button class="play" type="button" data-play>${PLAY}Lyt til ${L>24?'kunstneren':n}</button>`):`<div class="lpf">Ingen afspiller fundet for denne kunstner<a class="lps" href="${esc(spotifyUrl(e.q||e.artist))}" target="_blank" rel="noopener">Søg på Spotify<span class="sr"> (åbner i ny fane)</span></a></div>`}</div>`+
   `</div></div>`+(sim.length?`<section class="cps"><h3 class="sh">Hvis du kan lide den her</h3><ol class="tiles">${sim.map(x=>tile(x,firstOpen(x))).join('')}</ol></section>`:'');
+ cpc.querySelectorAll('img[data-src]').forEach(loadPic);
  cpNav();
  document.title=e.artist+' · KBH/LIVE';
 }
